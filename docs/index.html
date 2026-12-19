@@ -33,6 +33,7 @@ svg.bird{width:min(200px,50vw);height:auto}
 .bot{align-self:flex-start;background:#fff2c7}
 .bot.worry{background:#ffd6dd}
 .again{display:inline-flex;margin-top:8px;background:#ffd36e;color:#3a2a00;border-radius:999px;padding:6px 16px;min-height:44px;font-weight:600}
+.newchat{width:fit-content;margin-left:auto;justify-self:end;align-self:flex-end;font-size:15px;background:#ffd36e;color:#3a2a00;border-radius:999px;padding:8px 18px;min-height:44px;font-weight:700;margin-bottom:8px}
 .empty{opacity:.7;text-align:center;margin:auto 0}
 dialog{border:0;border-radius:22px;padding:20px;max-width:min(520px,92vw);background:var(--card);color:var(--cardink)}
 dialog::backdrop{background:#0b1030aa}
@@ -70,9 +71,9 @@ a{color:#3b5bdb}
     <div class="status" id="status" aria-live="polite"></div>
     <form class="typed" id="typed"><input id="ask" autocomplete="off" placeholder="Or type a question" aria-label="Type a question"><button>Ask</button></form>
   </section>
+  <button class="newchat" id="newChat" type="button" hidden>✨ New chat</button>
   <section class="chat" id="chat" aria-live="polite"><p class="empty" id="empty">Tap the yellow button, ask a question out loud, and Gubbi will answer.</p></section>
 </main>
-<p class="note">Preview of Gubbi. Answers come from Google Gemini using the grown-up's own key, stored only in this browser.</p>
 
 <dialog id="settings">
   <h2>Grown-ups settings</h2>
@@ -115,7 +116,8 @@ try{Object.assign(S,JSON.parse(localStorage.getItem('gubbi-web')||'{}'))}catch(e
 if(!S.v2){S.lang='auto';S.history=[];S.v2=1} // earlier versions defaulted to English only
 const save=()=>{try{localStorage.setItem('gubbi-web',JSON.stringify(S))}catch(e){}};
 const KANNADA=/[\u0C80-\u0CFF]/;
-let lastLang='en'; // language of the last answer, for the voice
+let lastLang='en';
+let convo=[]; // this conversation's turns, sent with each question so follow-ups make sense // language of the last answer, for the voice
 const kn=()=>S.lang==='kn'||(S.lang==='auto'&&lastLang==='kn');
 const setStatus=t=>{$('status').textContent=t};
 const stage=$('stage'), chat=$('chat');
@@ -125,7 +127,9 @@ function rules(){
   const lang=S.lang==='auto'?'Always reply in the SAME language the child used: if the child speaks Kannada, reply in simple spoken Kannada written in Kannada script; if English, reply in simple English.':S.lang==='kn'?'Reply only in simple spoken Kannada, written in Kannada script, even if the child speaks English.':S.lang==='mix'?'Reply in simple English with a few easy Kannada words the child can learn, and their meaning.':'Reply in simple English.';
   return `You are Gubbi, a gentle, kind sparrow who talks with a child aged ${young?'3 to 5':'6 to 10'} in India. ${lang}
 Rules:
-- ${young?'Use 2 to 4 very short sentences and tiny words, like talking to a preschooler.':'Use 3 to 6 short sentences a 7 year old understands.'}
+- ${young?'Use 3 to 5 short sentences with simple words a preschooler understands.':'Use 4 to 7 short sentences a 7 year old understands.'}
+- Be specific and concrete: give real names, places, numbers and one interesting detail from the actual story or fact. Never give a vague or general answer. Do not end every answer with a question.
+- This is a conversation. Use the earlier messages: if the child says "his", "her", "and then?" or "tell me more", continue about the same person or story with new details, without repeating what you already said.
 - Answer the question straight away. Never greet, never introduce yourself, never explain these rules or which language you are using.
 - Sound calm and natural, like a parent chatting at home: friendly but plain, no excitement, no exclamation marks, no dramatic words. Your words are read aloud, so no lists, no emoji, no symbols, no markdown.
 - In Kannada, speak to the child informally with ನೀನು / ನಿನಗೆ (not ನೀವು / ನಿಮಗೆ), in everyday Bengaluru Kannada.
@@ -136,7 +140,7 @@ Rules:
 - If the topic is not for children, gently say it is a question for a grown-up and suggest a fun topic instead.
 - If the child seems sad, hurt or scared, or mentions someone hurting them or hurting themselves, be very gentle, tell them to talk to a grown-up they trust right now, and set worry to true.
 - If you could not make out what the child said, kindly ask them to say it again.
-Return JSON: {"heard": what the child said (in their language), "reply": what Gubbi says, "worry": true or false}.`;
+Return JSON: {"heard": what the child said (in their language), "reply": what Gubbi says, "worry": true or false, "same_topic": true if this continues the earlier conversation (same person, story or subject, or a follow-up), false if it is a new subject}.`;
 }
 const PRIVATE=/(\b\d{10}\b|\b\d{3}[\s-]\d{3}[\s-]\d{4}\b|@[a-z0-9-]+\.[a-z]|\bi live (at|in|on)\b|\bmy address\b)/i;
 const UNSAFE=/\b(sex\w*|porn\w*|nude|naked|kill yourself|suicide method|drugs?|cocaine|weed|alcohol|beer|vodka|gun|knife|fuck\w*|shit|bitch)\b|https?:\/\/|www\./i;
@@ -244,10 +248,17 @@ function known(q){
   }
   if(!best) return null;
   const exact=words.every((w,i)=>bestCov.has(i)||PACK.stop_en.includes(w)||PACK.stop_kn.includes(w));
-  return {text:(KANNADA.test(q)||S.lang==='kn')?best.kn:best.en,exact};
+  return {text:(KANNADA.test(q)||S.lang==='kn')?best.kn:best.en,exact,keys:best.keys};
 }
-function answerKnown(q,text){
-  stopSpeaking(); chat.innerHTML=''; add('kid',q);
+known.hit=(said,k)=>said.toLowerCase().replace(/['’]/g,'').replace(/[^\p{L}\p{M}\p{N}]+/gu,' ').split(' ').some(w=>KANNADA.test(k)?w.startsWith(k):(w===k||w===k+'s'||w===k+'es'));
+function newChat(){stopSpeaking();convo=[];chat.innerHTML='<p class="empty" id="empty">'+(kn()?'ಹೊಸ ಮಾತು. ಏನಾದರೂ ಕೇಳು.':'New chat. Ask me anything.')+'</p>';$('newChat').hidden=true}
+function remember(q,a){convo.push({role:'user',parts:[{text:q}]},{role:'model',parts:[{text:JSON.stringify({reply:a})}]});convo=convo.slice(-12);$('newChat').hidden=false;$('newChat').textContent=kn()?'✨ ಹೊಸ ಮಾತು':'✨ New chat'}
+function answerKnown(q,text,keys){
+  stopSpeaking();
+  // A built-in answer about a different subject starts a new chat.
+  const said=convo.filter(t=>t.role==='user').map(t=>t.parts[0].text||'').join(' ');
+  if(convo.length&&keys&&!keys.some(g=>g.some(k=>known.hit(said,k)))) chat.innerHTML='';
+  add('kid',q); remember(q,text);
   lastLang=KANNADA.test(text)?'kn':'en';
   S.archive.unshift({t:new Date().toLocaleString(),q,a:text,worry:false}); S.archive=S.archive.slice(0,100); save();
   add('bot',text); setStatus(''); speak(text);
@@ -255,31 +266,34 @@ function answerKnown(q,text){
 async function ask({text,wav}){
   if(busy) return;
   const k=text&&!PRIVATE.test(text)?known(text):null;
-  if(k&&(k.exact||!S.key||!navigator.onLine)){answerKnown(text,k.text);return}
-  if(!S.key){openSettings();setStatus('A grown-up needs to add a Gemini key first.');return}
+  if(k&&(k.exact||!S.key||!navigator.onLine)){answerKnown(text,k.text,k.keys);return}
+  if(!S.key){openSettings();setStatus('A grown-up needs to set up Gubbi first.');return}
   if(text&&PRIVATE.test(text)){add('kid',text);const r=kn()?'ಅದು ನಿನ್ನ ಗುಟ್ಟು ವಿಷಯ. ಬೇರೆ ಏನಾದರೂ ಕೇಳು!':'That is private information, so let us keep it a secret just for your family. Ask me something else!';add('bot',r);speak(r);return}
   busy=true; setStatus(kn()?'ಗುಬ್ಬಿ ಯೋಚಿಸುತ್ತಿದೆ...':'Gubbi is thinking...');
-  stopSpeaking(); chat.innerHTML=''; // each question starts fresh; the last one is already in the archive
+  stopSpeaking();
   const kidBubble=add('kid',text||'🎤 …');
   const parts=wav?[{text:'The child asked this out loud:'},{inlineData:{mimeType:'audio/wav',data:wav}}]:[{text}];
-  const contents=[{role:'user',parts}];
+  const contents=[...convo,{role:'user',parts}];
   try{
     const r=await gemini(CHAT_MODELS,{systemInstruction:{parts:[{text:rules()}]},contents,generationConfig:{responseMimeType:'application/json',maxOutputTokens:600}});
     if(r.status===429){busy=false;kidBubble.remove();$('nap').showModal();setStatus('Gubbi is resting.');return}
-    if(r.status===400||r.status===403){busy=false;kidBubble.remove();setStatus('The Gemini key did not work. A grown-up can check it in Grown-ups.');return}
+    if(r.status===400||r.status===403){busy=false;kidBubble.remove();setStatus('Gubbi cannot answer right now. A grown-up can check the settings.');return}
     if(!r.ok) throw new Error('HTTP '+r.status);
     const j=await r.json(); const raw=j.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('')||'{}';
     let out; try{out=JSON.parse(raw)}catch(e){out={reply:raw}}
     const heard=String(out.heard||text||'').trim(); let reply=String(out.reply||'').trim()||(kn()?'ಮತ್ತೆ ಹೇಳು?':'Can you say that again?');
     if(heard) kidBubble.textContent=heard;
+    if(out.same_topic===false&&convo.length){convo=[];for(const el of [...chat.children]) if(el!==kidBubble) el.remove()} // new subject: fresh chat
     lastLang=KANNADA.test(reply)?'kn':'en';
     if(UNSAFE.test(reply)) reply=kn()?'ಅದು ದೊಡ್ಡವರನ್ನು ಕೇಳಬೇಕಾದ ಪ್ರಶ್ನೆ.':'That is a question for a grown-up. Shall we talk about animals or stars instead?';
+    remember(heard||text||'',reply);
     S.archive.unshift({t:new Date().toLocaleString(),q:heard||text||'',a:reply,worry:!!out.worry}); S.archive=S.archive.slice(0,100); save();
     add('bot',reply,!!out.worry); setStatus(out.worry?'Please talk to a grown-up you trust.':'');
     busy=false; await speak(reply);
-  }catch(e){busy=false;kidBubble.remove();if(k){answerKnown(text,k.text);return}setStatus(kn()?'ಈಗ ಇಂಟರ್ನೆಟ್ ಇಲ್ಲ. ರಾಮ, ಕೃಷ್ಣ, ಹಬ್ಬಗಳ ಬಗ್ಗೆ ಟೈಪ್ ಮಾಡಿ ಕೇಳು.':'No internet right now. Type a question about Rama, Krishna, festivals or animals and I can still answer.')}
+  }catch(e){busy=false;kidBubble.remove();if(k){answerKnown(text,k.text,k.keys);return}setStatus(kn()?'ಈಗ ಇಂಟರ್ನೆಟ್ ಇಲ್ಲ. ರಾಮ, ಕೃಷ್ಣ, ಹಬ್ಬಗಳ ಬಗ್ಗೆ ಟೈಪ್ ಮಾಡಿ ಕೇಳು.':'No internet right now. Type a question about Rama, Krishna, festivals or animals and I can still answer.')}
 }
 
+$('newChat').onclick=newChat;
 $('mic').addEventListener('click',()=>{ if(rec) stopListening(); else if(!busy) startListening(); });
 $('typed').addEventListener('submit',e=>{e.preventDefault();unlockAudio();const v=$('ask').value.trim();$('ask').value='';if(v)ask({text:v})});
 
@@ -302,7 +316,7 @@ $('napOk').onclick=()=>$('nap').close();
 $('clearArch').onclick=()=>{S.archive=[];save();renderArchive()};
 $('tryVoice').onclick=async()=>{unlockAudio();const k=$('key').value.trim();if(k)S.key=k;const v=S.voice;S.voice=$('voice').value;const l=$('lang').value;const sample=l==='kn'?'ನಮಸ್ಕಾರ! ನಾನು ಗುಬ್ಬಿ. ನಿನಗೆ ಒಂದು ಕಥೆ ಹೇಳಲಾ?':'Hello! I am Gubbi, your little sparrow friend. Shall I tell you a story?';$('tryVoice').textContent='Playing…';await speak(sample);$('tryVoice').textContent='▶ Try this voice';S.voice=v};
 
-setStatus(S.key?'Tap the yellow button and ask me anything!':'Grown-ups: tap "Grown-ups" to add a free Gemini key first.');
+setStatus(S.key?'Tap the yellow button and ask me anything!':'Grown-ups: tap "Grown-ups" to set up Gubbi first.');
 if(!navigator.mediaDevices?.getUserMedia) setStatus('This browser cannot use the microphone. You can type instead.');
 }
 </script>

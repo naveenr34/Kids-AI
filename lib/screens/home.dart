@@ -52,6 +52,16 @@ class _HomeScreenState extends State<HomeScreen> {
     status = kn ? 'ಹಳದಿ ಬಟನ್ ಒತ್ತಿ ಏನಾದರೂ ಕೇಳು!' : 'Tap the yellow button and ask me anything!';
   }
 
+  /// Start a fresh conversation: Gubbi forgets the current topic.
+  void _newChat() {
+    voice.stopSpeaking();
+    brain.history.clear();
+    setState(() {
+      lines.clear();
+      status = kn ? 'ಹೊಸ ಮಾತು. ಏನಾದರೂ ಕೇಳು.' : 'New chat. Ask me anything.';
+    });
+  }
+
   Future<void> _ask(String q) async {
     q = q.trim();
     if (q.isEmpty || thinking) return;
@@ -246,6 +256,13 @@ class _HomeScreenState extends State<HomeScreen> {
                 label: Text(c, style: const TextStyle(fontSize: 18)),
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
                 onPressed: () => _ask(c),
+              ),
+            if (lines.isNotEmpty)
+              ActionChip(
+                avatar: const Icon(Icons.auto_awesome, size: 20),
+                label: Text(kn ? 'ಹೊಸ ಮಾತು' : 'New chat', style: const TextStyle(fontSize: 18)),
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                onPressed: thinking ? null : _newChat,
               ),
           ],
         ),

@@ -88,6 +88,20 @@ void main() {
     expect(sent['system'], contains('Never ask for or repeat personal details'));
   });
 
+  testWidgets('follow-ups keep the conversation; New chat starts fresh', (t) async {
+    final (ai, _) = await boot(t);
+    await askTyped(t, 'Tell me a story about Hanuman');
+    await askTyped(t, 'And what did he do next?');
+    final second = jsonDecode(ai.calls.last.body) as Map;
+    expect((second['messages'] as List).length, 3); // question, answer, follow-up
+    await t.tap(find.text('New chat'));
+    await t.pumpAndSettle();
+    expect(find.text('And what did he do next?'), findsNothing);
+    await askTyped(t, 'Why do cats purr?');
+    final third = jsonDecode(ai.calls.last.body) as Map;
+    expect((third['messages'] as List).length, 1);
+  });
+
   testWidgets('works on a small phone screen too', (t) async {
     final (ai, _) = await boot(t);
     t.view.physicalSize = const Size(320, 640);
