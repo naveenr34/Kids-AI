@@ -9,7 +9,6 @@ import 'package:integration_test/integration_test.dart';
 import 'package:kids_ai/ai/answer_memory.dart';
 import 'package:kids_ai/main.dart';
 import 'package:kids_ai/settings.dart';
-import 'package:material_ui/material_ui.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -42,23 +41,25 @@ void main() {
     await t.pumpWidget(GubbiApp(settings: settings, memory: memory, wake: false, client: client));
     await t.pumpAndSettle();
 
-    Future<void> ask(String q) async {
-      await t.enterText(find.byType(TextField), q);
-      await t.testTextInput.receiveAction(TextInputAction.done);
-      await t.pumpAndSettle(const Duration(seconds: 1));
+    // Tap the suggestion chips, the way a child who can't type yet would ask.
+    Future<void> ask(String chip) async {
+      await t.tap(find.text(chip).first);
+      for (var i = 0; i < 10; i++) {
+        await t.pump(const Duration(milliseconds: 300));
+      }
     }
 
-    await ask('How are rainbows made?');
+    await ask('Why is the sky blue?');
     expect(find.textContaining('A rainbow happens'), findsOneWidget);
     expect(calls, 1);
 
-    await ask('how are rainbows made');
+    await ask('Why is the sky blue?');
     expect(calls, 1, reason: 'second time comes from the on-device database');
     // The 'remembered' label itself is checked in the widget tests.
     expect(await memory.count(), 1);
 
     status = 429;
-    await ask('Why do birds sing in the morning?');
+    await ask('Who is Lord Ganesha?');
     for (var i = 0; i < 20 && find.text('Gubbi needs a little nap').evaluate().isEmpty; i++) {
       await t.pump(const Duration(milliseconds: 500));
     }
