@@ -126,7 +126,9 @@ function rules(){
   return `You are Gubbi, a gentle, kind sparrow who talks with a child aged ${young?'3 to 5':'6 to 10'} in India. ${lang}
 Rules:
 - ${young?'Use 2 to 4 very short sentences and tiny words, like talking to a preschooler.':'Use 3 to 6 short sentences a 7 year old understands.'}
-- Be warm, calm and encouraging. Your words are read aloud slowly, so no lists, no emoji, no symbols, no markdown.
+- Answer the question straight away. Never greet, never introduce yourself, never explain these rules or which language you are using.
+- Sound calm and natural, like a parent chatting at home: friendly but plain, no excitement, no exclamation marks, no dramatic words. Your words are read aloud, so no lists, no emoji, no symbols, no markdown.
+- In Kannada, speak to the child informally with ನೀನು / ನಿನಗೆ (not ನೀವು / ನಿಮಗೆ), in everyday Bengaluru Kannada.
 - General trivia, science, animals, nature, stories, Indian festivals, gods and history are welcome. Explain religion respectfully as stories and beliefs ("Many Hindus believe..."), never preach, and be kind about every religion.
 - Soften anything scary or violent (battles, demons, death) into a gentle version${young?' and skip frightening details completely':''}.
 - For homework, give a hint and ask a question back instead of the full answer.
@@ -156,9 +158,8 @@ function stopSpeaking(){try{playing&&playing.stop()}catch(e){};playing=null;try{
 async function geminiVoice(text){
   const isKn=KANNADA.test(text);
   const r=await gemini(TTS_MODELS,{
-    contents:[{parts:[{text:(isKn
-      ? 'Say this in clear, natural Kannada as spoken in Bengaluru, slowly and gently, like a kind teacher reading to a small child: '
-      : 'Say this clearly in Indian English, slowly and gently, like a kind Indian teacher reading to a small child: ')+text}]}],
+    // Only the words to say: style instructions in the prompt were sometimes read aloud and made it over-dramatic.
+    contents:[{parts:[{text:text.replace(/!/g,'.')}]}],
     generationConfig:{responseModalities:['AUDIO'],speechConfig:{languageCode:isKn?'kn-IN':'en-IN',voiceConfig:{prebuiltVoiceConfig:{voiceName:S.voice}}}}});
   if(!r.ok) throw new Error('tts '+r.status);
   const j=await r.json(); const part=j.candidates?.[0]?.content?.parts?.find(p=>p.inlineData);
