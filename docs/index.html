@@ -84,8 +84,11 @@ a{color:#3b5bdb}
   <label for="lang">Language</label>
   <select id="lang"><option value="auto">Same as she speaks (English or ಕನ್ನಡ)</option><option value="en">English</option><option value="kn">ಕನ್ನಡ (Kannada)</option><option value="mix">English and Kannada mixed</option></select>
   <label for="voice">Voice</label>
-  <select id="voice"><option value="Sulafat">Warm (Gemini)</option><option value="Achernar">Soft (Gemini)</option><option value="Vindemiatrix">Gentle (Gemini)</option><option value="device">Phone's own voice</option></select>
-  <div class="row"><button class="btn" id="save">Save</button><button class="btn alt" id="clearKey">Remove key</button></div>
+  <select id="voice"><option value="Sulafat">Warm lady</option><option value="Achernar">Soft lady</option><option value="Leda">Young and bright</option><option value="Vindemiatrix">Gentle lady</option><option value="Achird">Friendly man</option><option value="device">Phone's own voice (English only)</option></select>
+  <div class="row"><button class="btn alt" id="tryVoice" type="button">▶ Try this voice</button></div>
+  <label>Past questions</label>
+  <div id="archive" style="max-height:200px;overflow:auto;font-size:15px;background:#22264a0d;border-radius:12px;padding:8px 12px"></div>
+  <div class="row"><button class="btn" id="save">Save</button><button class="btn alt" id="clearArch" type="button">Clear past questions</button><button class="btn alt" id="clearKey">Remove key</button></div>
 </dialog>
 
 <dialog id="nap">
@@ -98,7 +101,7 @@ a{color:#3b5bdb}
 {
 const $=id=>document.getElementById(id);
 // Flash-Lite models answer fastest; the bigger ones are the fallback.
-const CHAT_MODELS=['gemini-3.5-flash-lite','gemini-3.8-flash'], TTS_MODELS=['gemini-3.8-flash-lite-tts','gemini-3.8-flash-tts'];
+const CHAT_MODELS=['gemini-3.5-flash-lite','gemini-3.8-flash'], TTS_MODELS=['gemini-3.8-flash-tts','gemini-3.8-flash-lite-tts']; // full model first: clearer pronunciation
 async function gemini(models,body){
   let last;
   for(const m of models){
@@ -107,7 +110,7 @@ async function gemini(models,body){
   }
   return last;
 }
-const S={key:'',age:'young',lang:'auto',voice:'Sulafat',history:[]};
+const S={key:'',age:'young',lang:'auto',voice:'Sulafat',history:[],archive:[]};
 try{Object.assign(S,JSON.parse(localStorage.getItem('gubbi-web')||'{}'))}catch(e){}
 if(!S.v2){S.lang='auto';S.history=[];S.v2=1} // earlier versions defaulted to English only
 const save=()=>{try{localStorage.setItem('gubbi-web',JSON.stringify(S))}catch(e){}};
@@ -153,8 +156,10 @@ function stopSpeaking(){try{playing&&playing.stop()}catch(e){};playing=null;try{
 async function geminiVoice(text){
   const isKn=KANNADA.test(text);
   const r=await gemini(TTS_MODELS,{
-    contents:[{parts:[{text:`Read this aloud to a small child in a calm, warm, gentle storyteller voice${isKn?', in natural Kannada':''}: ${text}`}]}],
-    generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:S.voice}}}}});
+    contents:[{parts:[{text:(isKn
+      ? 'Say this in clear, natural Kannada as spoken in Bengaluru, slowly and gently, like a kind teacher reading to a small child: '
+      : 'Say this clearly in Indian English, slowly and gently, like a kind Indian teacher reading to a small child: ')+text}]}],
+    generationConfig:{responseModalities:['AUDIO'],speechConfig:{languageCode:isKn?'kn-IN':'en-IN',voiceConfig:{prebuiltVoiceConfig:{voiceName:S.voice}}}}});
   if(!r.ok) throw new Error('tts '+r.status);
   const j=await r.json(); const part=j.candidates?.[0]?.content?.parts?.find(p=>p.inlineData);
   if(!part) throw new Error('no audio');
@@ -227,9 +232,10 @@ async function ask({text,wav}){
   if(!S.key){openSettings();setStatus('A grown-up needs to add a Gemini key first.');return}
   if(text&&PRIVATE.test(text)){add('kid',text);const r=kn()?'ಅದು ನಿನ್ನ ಗುಟ್ಟು ವಿಷಯ. ಬೇರೆ ಏನಾದರೂ ಕೇಳು!':'That is private information, so let us keep it a secret just for your family. Ask me something else!';add('bot',r);speak(r);return}
   busy=true; setStatus(kn()?'ಗುಬ್ಬಿ ಯೋಚಿಸುತ್ತಿದೆ...':'Gubbi is thinking...');
+  stopSpeaking(); chat.innerHTML=''; // each question starts fresh; the last one is already in the archive
   const kidBubble=add('kid',text||'🎤 …');
   const parts=wav?[{text:'The child asked this out loud:'},{inlineData:{mimeType:'audio/wav',data:wav}}]:[{text}];
-  const contents=[...S.history.slice(-8),{role:'user',parts}];
+  const contents=[{role:'user',parts}];
   try{
     const r=await gemini(CHAT_MODELS,{systemInstruction:{parts:[{text:rules()}]},contents,generationConfig:{responseMimeType:'application/json',maxOutputTokens:600}});
     if(r.status===429){busy=false;kidBubble.remove();$('nap').showModal();setStatus('Gubbi is resting.');return}
@@ -241,7 +247,7 @@ async function ask({text,wav}){
     if(heard) kidBubble.textContent=heard;
     lastLang=KANNADA.test(reply)?'kn':'en';
     if(UNSAFE.test(reply)) reply=kn()?'ಅದು ದೊಡ್ಡವರನ್ನು ಕೇಳಬೇಕಾದ ಪ್ರಶ್ನೆ.':'That is a question for a grown-up. Shall we talk about animals or stars instead?';
-    S.history.push({role:'user',parts:[{text:heard||'(spoken question)'}]},{role:'model',parts:[{text:reply}]}); S.history=S.history.slice(-8); save();
+    S.archive.unshift({t:new Date().toLocaleString(),q:heard||text||'',a:reply,worry:!!out.worry}); S.archive=S.archive.slice(0,100); save();
     add('bot',reply,!!out.worry); setStatus(out.worry?'Please talk to a grown-up you trust.':'');
     busy=false; await speak(reply);
   }catch(e){busy=false;kidBubble.remove();setStatus('Hmm, Gubbi got stuck. Check the internet and try again.')}
@@ -257,10 +263,17 @@ function gate(a,b){
   document.body.append(d);d.showModal();const [ok,no]=d.querySelectorAll('button');
   no.onclick=()=>d.remove(); ok.onclick=()=>{if(+d.querySelector('input').value===a*b){d.remove();openSettings()}else d.querySelector('p').textContent='Not quite. Ask a grown-up to help.'};
 }
-function openSettings(){$('key').value='';$('key').placeholder=S.key?'Key saved (paste to replace)':'Paste your key';for(const k of['age','lang','voice'])$(k).value=S[k];$('settings').showModal()}
+function renderArchive(){
+  const el=$('archive'); el.textContent='';
+  if(!S.archive.length){el.textContent='Nothing yet.';return}
+  for(const x of S.archive){const p=document.createElement('p');p.style.margin='6px 0';p.textContent=`${x.t} · Q: ${x.q} · Gubbi: ${x.a}`;if(x.worry){p.style.color='#a3122f';p.textContent='Needs attention. '+p.textContent}el.append(p)}
+}
+function openSettings(){renderArchive();$('key').value='';$('key').placeholder=S.key?'Key saved (paste to replace)':'Paste your key';for(const k of['age','lang','voice'])$(k).value=S[k];$('settings').showModal()}
 $('save').onclick=()=>{const k=$('key').value.trim();if(k)S.key=k;const lc=$('lang').value!==S.lang;for(const k of['age','lang','voice'])S[k]=$(k).value;if(lc)S.history=[];save();$('settings').close();setStatus(S.key?(kn()?'ಹಳದಿ ಬಟನ್ ಒತ್ತಿ ಕೇಳು!':'All set! Tap the yellow button and ask.'):'')};
 $('clearKey').onclick=()=>{S.key='';save();openSettings()};
 $('napOk').onclick=()=>$('nap').close();
+$('clearArch').onclick=()=>{S.archive=[];save();renderArchive()};
+$('tryVoice').onclick=async()=>{unlockAudio();const k=$('key').value.trim();if(k)S.key=k;const v=S.voice;S.voice=$('voice').value;const l=$('lang').value;const sample=l==='kn'?'ನಮಸ್ಕಾರ! ನಾನು ಗುಬ್ಬಿ. ನಿನಗೆ ಒಂದು ಕಥೆ ಹೇಳಲಾ?':'Hello! I am Gubbi, your little sparrow friend. Shall I tell you a story?';$('tryVoice').textContent='Playing…';await speak(sample);$('tryVoice').textContent='▶ Try this voice';S.voice=v};
 
 setStatus(S.key?'Tap the yellow button and ask me anything!':'Grown-ups: tap "Grown-ups" to add a free Gemini key first.');
 if(!navigator.mediaDevices?.getUserMedia) setStatus('This browser cannot use the microphone. You can type instead.');
