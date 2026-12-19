@@ -88,6 +88,15 @@ void main() {
     expect(sent['system'], contains('Never ask for or repeat personal details'));
   });
 
+  testWidgets('works on a small phone screen too', (t) async {
+    final (ai, _) = await boot(t);
+    t.view.physicalSize = const Size(320, 640);
+    await t.pumpAndSettle();
+    await askTyped(t, 'How are rainbows made?');
+    expect(t.takeException(), isNull);
+    expect(find.text(ai.reply), findsOneWidget);
+  });
+
   testWidgets('the same question again comes from Gubbi\'s memory, not the AI', (t) async {
     final (ai, memory) = await boot(t);
     await askTyped(t, 'Who is Lord Ganesha?');
@@ -165,10 +174,15 @@ void main() {
   });
 
   group('kid-friendly UI checks', () {
-    for (final size in const [Size(1280, 800), Size(800, 1280), Size(1024, 600), Size(600, 1024)]) {
-      testWidgets('fits a ${size.width.toInt()}x${size.height.toInt()} Fire screen with large, clear controls', (
-        t,
-      ) async {
+    for (final size in const [
+      Size(1280, 800),
+      Size(800, 1280),
+      Size(1024, 600),
+      Size(600, 1024),
+      Size(320, 640),
+      Size(360, 740),
+    ]) {
+      testWidgets('fits a ${size.width.toInt()}x${size.height.toInt()} screen with large, clear controls', (t) async {
         final handle = t.ensureSemantics();
         SharedPreferences.setMockInitialValues({});
         FlutterSecureStorage.setMockInitialValues({'key_claude': 'c'});

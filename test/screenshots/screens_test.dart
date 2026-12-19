@@ -40,6 +40,7 @@ void main() {
     ('fire_hd10_landscape', Size(1280, 800), 'en'),
     ('fire_7_portrait', Size(600, 1024), 'en'),
     ('fire_hd10_kannada', Size(1280, 800), 'kn'),
+    ('small_phone', Size(360, 740), 'en'),
   ]) {
     testWidgets('home $name', (t) async {
       SharedPreferences.setMockInitialValues({'lang': lang});

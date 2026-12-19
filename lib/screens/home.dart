@@ -191,33 +191,38 @@ class _HomeScreenState extends State<HomeScreen> {
     final chips = kn
         ? ['ಆಕಾಶ ಏಕೆ ನೀಲಿ?', 'ಗಣೇಶನ ಬಗ್ಗೆ ಹೇಳು', 'ದೀಪಾವಳಿ ಏಕೆ ಆಚರಿಸುತ್ತೇವೆ?', 'ಒಂದು ಕಥೆ ಹೇಳು']
         : ['Why is the sky blue?', 'Who is Lord Ganesha?', 'Why do we celebrate Diwali?', 'Tell me a bedtime story'];
-    final wide = MediaQuery.sizeOf(context).width > 700;
+    final screen = MediaQuery.sizeOf(context);
+    final wide = screen.width > 700;
+    final short = screen.height < 760;
 
     final talk = Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Sparrow(size: wide ? 220 : 150, listening: listening),
+        Sparrow(size: wide ? 220 : (short ? 90 : 150), listening: listening),
         const SizedBox(height: 12),
         GestureDetector(
           onTap: thinking ? null : _mic,
           child: Container(
-            width: 160,
-            height: 160,
+            width: short ? 120 : 160,
+            height: short ? 120 : 160,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: listening ? rose : moon,
               boxShadow: const [BoxShadow(offset: Offset(0, 8), color: Colors.black26)],
             ),
             alignment: Alignment.center,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(listening ? Icons.stop_rounded : Icons.mic_rounded, size: 56, color: Colors.brown.shade900),
-                Text(
-                  listening ? (kn ? 'ಮುಗಿಯಿತು' : 'Done') : (kn ? 'ಮಾತಾಡು' : 'Talk to Gubbi'),
-                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18, color: Colors.brown.shade900),
-                ),
-              ],
+            padding: const EdgeInsets.all(14),
+            child: FittedBox(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(listening ? Icons.stop_rounded : Icons.mic_rounded, size: 56, color: Colors.brown.shade900),
+                  Text(
+                    listening ? (kn ? 'ಮುಗಿಯಿತು' : 'Done') : (kn ? 'ಮಾತಾಡು' : 'Talk to Gubbi'),
+                    style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18, color: Colors.brown.shade900),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -337,10 +342,12 @@ class _HomeScreenState extends State<HomeScreen> {
                   ],
                 )
               : Column(
+                  // Phones and small tablets: the talk area scrolls if it doesn't fit,
+                  // and the answers always keep at least 40% of the height.
                   children: [
-                    talk,
-                    const SizedBox(height: 16),
-                    Expanded(child: chat),
+                    Flexible(flex: 3, child: SingleChildScrollView(child: talk)),
+                    const SizedBox(height: 12),
+                    Expanded(flex: 2, child: chat),
                   ],
                 ),
         ),
