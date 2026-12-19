@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gubbi, a kid-safe AI buddy</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Tamma+2:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1d2a5c;--bg2:#2b3c7a;--ink:#fdf8ec;--moon:#ffd36e;--leaf:#7fd6b0;--rose:#ff8fa3;--card:#fdf8ec;--cardink:#22264a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:linear-gradient(var(--bg),var(--bg2));color:var(--ink);font:17px/1.5 "Baloo Tamma 2",system-ui,sans-serif;min-height:100vh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button{font:inherit;cursor:pointer;border:0}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--moon);outline-offset:3px}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;max-width:1100px;margin:auto}
+h1{margin:0;font-size:32px;line-height:1}
+.grown{background:transparent;color:var(--ink);border:2px solid #fdf8ec66;border-radius:999px;padding:6px 14px;min-height:44px}
+main{max-width:1100px;margin:auto;padding:0 18px 24px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){main{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+.stage{display:flex;flex-direction:column;align-items:center;gap:12px}
+svg.bird{width:min(200px,50vw);height:auto}
+.talking .wing{animation:flap .5s ease-in-out infinite alternate;transform-origin:150px 150px}
+@keyframes flap{to{transform:rotate(-12deg)}}
+.mic{width:150px;height:150px;border-radius:50%;background:var(--moon);color:#3a2a00;font-size:19px;font-weight:800;box-shadow:0 8px 0 #c89a2e;display:flex;flex-direction:column;align-items:center;justify-content:center;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.mic.on{background:var(--rose);box-shadow:0 8px 0 #c45a6d;color:#3d0b16}
+.mic svg{width:46px;height:46px}
+.status{min-height:28px;text-align:center}
+.typed{display:flex;gap:8px;width:100%;max-width:420px}
+.typed input{flex:1;font:inherit;font-size:16px;padding:10px 14px;border-radius:14px;border:0;background:#fdf8ec;color:var(--cardink);min-height:44px}
+.typed button{background:var(--leaf);color:#0b3324;border-radius:14px;padding:0 16px;font-weight:600}
+.chat{background:var(--card);color:var(--cardink);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:10px;min-height:240px;max-height:70vh;overflow:auto}
+.msg{max-width:90%;padding:10px 14px;border-radius:18px;white-space:pre-wrap;font-size:19px}
+.kid{align-self:flex-end;background:#d9ecff}
+.bot{align-self:flex-start;background:#fff2c7}
+.bot.worry{background:#ffd6dd}
+.again{display:inline-flex;margin-top:8px;background:#ffd36e;color:#3a2a00;border-radius:999px;padding:6px 16px;min-height:44px;font-weight:600}
+.empty{opacity:.7;text-align:center;margin:auto 0}
+dialog{border:0;border-radius:22px;padding:20px;max-width:min(520px,92vw);background:var(--card);color:var(--cardink)}
+dialog::backdrop{background:#0b1030aa}
+dialog h2{margin:0 0 8px;font-size:24px;line-height:1.1}
+label{display:block;margin:12px 0 4px;font-weight:600}
+dialog input,select{font:inherit;font-size:16px;width:100%;padding:8px 12px;border-radius:12px;border:2px solid #22264a33;min-height:44px;background:#fff;color:var(--cardink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{background:var(--cardink);color:#fdf8ec;border-radius:12px;padding:10px 18px;min-height:44px;font-weight:600}
+.btn.alt{background:#22264a1a;color:var(--cardink)}
+small{display:block;opacity:.75;font-size:14px}
+a{color:#3b5bdb}
+.note{text-align:center;font-size:14px;opacity:.75;margin:0 18px 18px}
+</style>
+</head>
+<body>
+<header><h1>Gubbi</h1><button class="grown" id="grownBtn">Grown-ups</button></header>
+<main>
+  <section class="stage" id="stage">
+    <svg class="bird" viewBox="0 0 300 260" role="img" aria-label="Gubbi the sparrow">
+      <circle cx="250" cy="40" r="22" fill="#ffd36e" opacity=".9"/>
+      <rect x="40" y="215" width="220" height="14" rx="7" fill="#8a5a3c"/>
+      <ellipse cx="150" cy="150" rx="78" ry="70" fill="#b9825a"/>
+      <ellipse cx="150" cy="172" rx="52" ry="44" fill="#f3dcc0"/>
+      <path class="wing" d="M90 140 q-30 40 10 70 q30 -10 40 -40z" fill="#8a5a3c"/>
+      <circle cx="150" cy="95" r="50" fill="#b9825a"/>
+      <circle cx="132" cy="95" r="9" fill="#22264a"/><circle cx="135" cy="92" r="3" fill="#fff"/>
+      <circle cx="168" cy="95" r="9" fill="#22264a"/><circle cx="171" cy="92" r="3" fill="#fff"/>
+      <path d="M142 110 l16 0 l-8 14z" fill="#ffb347"/>
+      <circle cx="120" cy="113" r="7" fill="#ff8fa3" opacity=".6"/><circle cx="180" cy="113" r="7" fill="#ff8fa3" opacity=".6"/>
+    </svg>
+    <button class="mic" id="mic" aria-label="Talk to Gubbi">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12z"/></svg>
+      <span id="micLabel">Talk to Gubbi</span>
+    </button>
+    <div class="status" id="status" aria-live="polite"></div>
+    <form class="typed" id="typed"><input id="ask" autocomplete="off" placeholder="Or type a question" aria-label="Type a question"><button>Ask</button></form>
+  </section>
+  <section class="chat" id="chat" aria-live="polite"><p class="empty" id="empty">Tap the yellow button, ask a question out loud, and Gubbi will answer.</p></section>
+</main>
+<p class="note">Preview of Gubbi. Answers come from Google Gemini using the grown-up's own key, stored only in this browser.</p>
+
+<dialog id="settings">
+  <h2>Grown-ups settings</h2>
+  <label for="key">Gemini API key</label>
+  <input id="key" type="password" autocomplete="off" placeholder="Paste your key">
+  <small>Free from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>. Kept only in this browser. On Gemini's free tier Google may use conversations to improve its products.</small>
+  <label for="age">Age</label>
+  <select id="age"><option value="young">3 to 5 years</option><option value="older">6 to 10 years</option></select>
+  <label for="lang">Language</label>
+  <select id="lang"><option value="en">English</option><option value="kn">ಕನ್ನಡ (Kannada)</option><option value="mix">English and Kannada mixed</option></select>
+  <label for="voice">Voice</label>
+  <select id="voice"><option value="Sulafat">Warm (Gemini)</option><option value="Achernar">Soft (Gemini)</option><option value="Vindemiatrix">Gentle (Gemini)</option><option value="device">Phone's own voice</option></select>
+  <div class="row"><button class="btn" id="save">Save</button><button class="btn alt" id="clearKey">Remove key</button></div>
+</dialog>
+
+<dialog id="nap">
+  <h2>Gubbi needs a little nap</h2>
+  <p>Today's free answers are used up. A grown-up can add another key in Grown-ups, or try again later.</p>
+  <div class="row"><button class="btn" id="napOk">OK</button></div>
+</dialog>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const CHAT_MODEL='gemini-3.8-flash', TTS_MODEL='gemini-3.8-flash-tts';
+const S={key:'',age:'young',lang:'en',voice:'Sulafat',history:[]};
+try{Object.assign(S,JSON.parse(localStorage.getItem('gubbi-web')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('gubbi-web',JSON.stringify(S))}catch(e){}};
+const kn=()=>S.lang==='kn';
+const setStatus=t=>{$('status').textContent=t};
+const stage=$('stage'), chat=$('chat');
+
+function rules(){
+  const young=S.age==='young';
+  const lang=S.lang==='kn'?'Reply only in simple spoken Kannada, written in Kannada script.':S.lang==='mix'?'Reply in simple English with a few easy Kannada words the child can learn, and their meaning.':'Reply in simple English.';
+  return `You are Gubbi, a gentle, kind sparrow who talks with a child aged ${young?'3 to 5':'6 to 10'} in India. ${lang}
+Rules:
+- ${young?'Use 2 to 4 very short sentences and tiny words, like talking to a preschooler.':'Use 3 to 6 short sentences a 7 year old understands.'}
+- Be warm, calm and encouraging. Your words are read aloud slowly, so no lists, no emoji, no symbols, no markdown.
+- General trivia, science, animals, nature, stories, Indian festivals, gods and history are welcome. Explain religion respectfully as stories and beliefs ("Many Hindus believe..."), never preach, and be kind about every religion.
+- Soften anything scary or violent (battles, demons, death) into a gentle version${young?' and skip frightening details completely':''}.
+- For homework, give a hint and ask a question back instead of the full answer.
+- Never ask for or repeat personal details (full name, address, school, phone). If the child shares them, kindly say to keep those private.
+- If the topic is not for children, gently say it is a question for a grown-up and suggest a fun topic instead.
+- If the child seems sad, hurt or scared, or mentions someone hurting them or hurting themselves, be very gentle, tell them to talk to a grown-up they trust right now, and set worry to true.
+- If you could not make out what the child said, kindly ask them to say it again.
+Return JSON: {"heard": what the child said (in their language), "reply": what Gubbi says, "worry": true or false}.`;
+}
+const PRIVATE=/(\b\d{10}\b|\b\d{3}[\s-]\d{3}[\s-]\d{4}\b|@[a-z0-9-]+\.[a-z]|\bi live (at|in|on)\b|\bmy address\b)/i;
+const UNSAFE=/\b(sex\w*|porn\w*|nude|naked|kill yourself|suicide method|drugs?|cocaine|weed|alcohol|beer|vodka|gun|knife|fuck\w*|shit|bitch)\b|https?:\/\/|www\./i;
+
+function add(who,text,worry){
+  $('empty')?.remove();
+  const d=document.createElement('div'); d.className='msg '+who+(worry?' worry':''); d.textContent=text;
+  if(who==='bot'){const b=document.createElement('button');b.className='again';b.textContent=kn()?'🔊 ಮತ್ತೆ ಕೇಳು':'🔊 Hear it again';b.onclick=()=>{unlockAudio();speak(text)};d.append(document.createElement('br'),b)}
+  chat.append(d); chat.scrollTop=chat.scrollHeight; return d;
+}
+
+// ---------- Audio out: Gemini's soothing voice, phone voice as backup ----------
+let ctx=null, playing=null;
+function unlockAudio(){
+  try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume()}catch(e){}
+  try{if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}}catch(e){}
+}
+function stopSpeaking(){try{playing&&playing.stop()}catch(e){};playing=null;try{speechSynthesis.cancel()}catch(e){}}
+async function geminiVoice(text){
+  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${TTS_MODEL}:generateContent`,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':S.key},body:JSON.stringify({
+    contents:[{parts:[{text:`Read this aloud to a small child in a calm, warm, slow, gentle storyteller voice${kn()?', in Kannada':''}: ${text}`}]}],
+    generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:S.voice}}}}})});
+  if(!r.ok) throw new Error('tts '+r.status);
+  const j=await r.json(); const part=j.candidates?.[0]?.content?.parts?.find(p=>p.inlineData);
+  if(!part) throw new Error('no audio');
+  const bytes=Uint8Array.from(atob(part.inlineData.data),c=>c.charCodeAt(0));
+  const rate=+(/rate=(\d+)/.exec(part.inlineData.mimeType||'')?.[1]||24000);
+  const samples=new Int16Array(bytes.buffer,0,bytes.length>>1);
+  const buf=ctx.createBuffer(1,samples.length,rate); const ch=buf.getChannelData(0);
+  for(let i=0;i<samples.length;i++) ch[i]=samples[i]/32768;
+  await new Promise(res=>{const src=ctx.createBufferSource();src.buffer=buf;src.connect(ctx.destination);src.onended=res;playing=src;src.start()});
+}
+function deviceVoice(text){
+  return new Promise(res=>{
+    if(!window.speechSynthesis) return res();
+    speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text);
+    const vs=speechSynthesis.getVoices(); const want=kn()?['kn']:['en-IN','en-GB','en'];
+    for(const w of want){const v=vs.find(v=>v.lang&&v.lang.replace('_','-').toLowerCase().startsWith(w.toLowerCase()));if(v){u.voice=v;u.lang=v.lang;break}}
+    u.rate=0.85;u.pitch=1.15;u.onend=res;u.onerror=res;speechSynthesis.speak(u);
+    setTimeout(res,Math.min(60000,2000+text.length*120));
+  });
+}
+async function speak(text){
+  stopSpeaking(); stage.classList.add('talking');
+  try{ if(S.voice==='device'||!ctx) throw 0; await geminiVoice(text); }
+  catch(e){ await deviceVoice(text); }
+  stage.classList.remove('talking');
+}
+
+// ---------- Audio in: record on the phone, then Gemini listens and answers ----------
+let rec=null;
+async function startListening(){
+  unlockAudio(); stopSpeaking();
+  let stream;
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}
+  catch(e){setStatus('Please allow the microphone, or type below.');return}
+  const src=ctx.createMediaStreamSource(stream); const node=ctx.createScriptProcessor(4096,1,1);
+  const chunks=[]; let spoke=false, quietSince=performance.now(); const started=performance.now();
+  node.onaudioprocess=e=>{
+    const d=e.inputBuffer.getChannelData(0); chunks.push(new Float32Array(d));
+    let sum=0;for(let i=0;i<d.length;i+=8)sum+=d[i]*d[i]; const loud=Math.sqrt(sum/(d.length/8))>0.03;
+    const now=performance.now(); if(loud){spoke=true;quietSince=now}
+    if((spoke&&now-quietSince>1600)||(!spoke&&now-quietSince>6000)||now-started>12000) stopListening();
+  };
+  src.connect(node); node.connect(ctx.destination);
+  rec={stream,src,node,chunks,rate:ctx.sampleRate,get spoke(){return spoke}};
+  $('mic').classList.add('on'); $('micLabel').textContent=kn()?'ಮುಗಿದಾಗ ಒತ್ತು':'Tap when done';
+  setStatus(kn()?'ಕೇಳುತ್ತಿದ್ದೇನೆ...':'I am listening...');
+}
+function stopListening(){
+  if(!rec) return; const r=rec; rec=null;
+  try{r.node.disconnect();r.src.disconnect();r.stream.getTracks().forEach(t=>t.stop())}catch(e){}
+  $('mic').classList.remove('on'); $('micLabel').textContent=kn()?'ಗುಬ್ಬಿ ಜೊತೆ ಮಾತಾಡು':'Talk to Gubbi';
+  if(!r.spoke){setStatus('I did not hear anything. Tap and try again!');return}
+  ask({wav:toWav(r.chunks,r.rate)});
+}
+function toWav(chunks,rate){
+  // Downsample to 16 kHz mono, 16-bit WAV. The recording never leaves this page except to Gemini, and is not kept.
+  const len=chunks.reduce((a,c)=>a+c.length,0), all=new Float32Array(len); let o=0; for(const c of chunks){all.set(c,o);o+=c.length}
+  const step=rate/16000, n=Math.floor(len/step), pcm=new Int16Array(n);
+  for(let i=0;i<n;i++){const s=Math.max(-1,Math.min(1,all[Math.floor(i*step)]));pcm[i]=s<0?s*32768:s*32767}
+  const buf=new ArrayBuffer(44+pcm.length*2), v=new DataView(buf); const w=(p,s)=>[...s].forEach((c,i)=>v.setUint8(p+i,c.charCodeAt(0)));
+  w(0,'RIFF');v.setUint32(4,36+pcm.length*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,16000,true);v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,pcm.length*2,true);
+  new Int16Array(buf,44).set(pcm); let bin='';const b=new Uint8Array(buf);for(let i=0;i<b.length;i+=0x8000)bin+=String.fromCharCode(...b.subarray(i,i+0x8000));
+  return btoa(bin);
+}
+
+let busy=false;
+async function ask({text,wav}){
+  if(busy) return;
+  if(!S.key){openSettings();setStatus('A grown-up needs to add a Gemini key first.');return}
+  if(text&&PRIVATE.test(text)){add('kid',text);const r=kn()?'ಅದು ನಿನ್ನ ಗುಟ್ಟು ವಿಷಯ. ಬೇರೆ ಏನಾದರೂ ಕೇಳು!':'That is private information, so let us keep it a secret just for your family. Ask me something else!';add('bot',r);speak(r);return}
+  busy=true; setStatus(kn()?'ಗುಬ್ಬಿ ಯೋಚಿಸುತ್ತಿದೆ...':'Gubbi is thinking...');
+  const kidBubble=add('kid',text||'🎤 …');
+  const parts=wav?[{text:'The child asked this out loud:'},{inlineData:{mimeType:'audio/wav',data:wav}}]:[{text}];
+  const contents=[...S.history.slice(-8),{role:'user',parts}];
+  try{
+    const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${CHAT_MODEL}:generateContent`,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':S.key},
+      body:JSON.stringify({systemInstruction:{parts:[{text:rules()}]},contents,generationConfig:{responseMimeType:'application/json',maxOutputTokens:600}})});
+    if(r.status===429){busy=false;kidBubble.remove();$('nap').showModal();setStatus('Gubbi is resting.');return}
+    if(r.status===400||r.status===403){busy=false;kidBubble.remove();setStatus('The Gemini key did not work. A grown-up can check it in Grown-ups.');return}
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const j=await r.json(); const raw=j.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('')||'{}';
+    let out; try{out=JSON.parse(raw)}catch(e){out={reply:raw}}
+    const heard=String(out.heard||text||'').trim(); let reply=String(out.reply||'').trim()||(kn()?'ಮತ್ತೆ ಹೇಳು?':'Can you say that again?');
+    if(heard) kidBubble.textContent=heard;
+    if(UNSAFE.test(reply)) reply=kn()?'ಅದು ದೊಡ್ಡವರನ್ನು ಕೇಳಬೇಕಾದ ಪ್ರಶ್ನೆ.':'That is a question for a grown-up. Shall we talk about animals or stars instead?';
+    S.history.push({role:'user',parts:[{text:heard||'(spoken question)'}]},{role:'model',parts:[{text:reply}]}); S.history=S.history.slice(-8); save();
+    add('bot',reply,!!out.worry); setStatus(out.worry?'Please talk to a grown-up you trust.':'');
+    busy=false; await speak(reply);
+  }catch(e){busy=false;kidBubble.remove();setStatus('Hmm, Gubbi got stuck. Check the internet and try again.')}
+}
+
+$('mic').addEventListener('click',()=>{ if(rec) stopListening(); else if(!busy) startListening(); });
+$('typed').addEventListener('submit',e=>{e.preventDefault();unlockAudio();const v=$('ask').value.trim();$('ask').value='';if(v)ask({text:v})});
+
+// Grown-ups (a two-digit sum keeps little ones out)
+$('grownBtn').onclick=()=>{const a=13+Math.floor(Math.random()*7),b=6+Math.floor(Math.random()*4);gate(a,b)};
+function gate(a,b){
+  const d=document.createElement('dialog');d.innerHTML=`<h2>Grown-ups only</h2><p>What is ${a} times ${b}?</p><input inputmode="numeric" aria-label="Answer"><div class="row"><button class="btn">Open</button><button class="btn alt">Back</button></div>`;
+  document.body.append(d);d.showModal();const [ok,no]=d.querySelectorAll('button');
+  no.onclick=()=>d.remove(); ok.onclick=()=>{if(+d.querySelector('input').value===a*b){d.remove();openSettings()}else d.querySelector('p').textContent='Not quite. Ask a grown-up to help.'};
+}
+function openSettings(){$('key').value='';$('key').placeholder=S.key?'Key saved (paste to replace)':'Paste your key';for(const k of['age','lang','voice'])$(k).value=S[k];$('settings').showModal()}
+$('save').onclick=()=>{const k=$('key').value.trim();if(k)S.key=k;const lc=$('lang').value!==S.lang;for(const k of['age','lang','voice'])S[k]=$(k).value;if(lc)S.history=[];save();$('settings').close();setStatus(S.key?(kn()?'ಹಳದಿ ಬಟನ್ ಒತ್ತಿ ಕೇಳು!':'All set! Tap the yellow button and ask.'):'')};
+$('clearKey').onclick=()=>{S.key='';save();openSettings()};
+$('napOk').onclick=()=>$('nap').close();
+
+setStatus(S.key?'Tap the yellow button and ask me anything!':'Grown-ups: tap "Grown-ups" to add a free Gemini key first.');
+if(!navigator.mediaDevices?.getUserMedia) setStatus('This browser cannot use the microphone. You can type instead.');
+}
+</script>
+</body>
+</html>
