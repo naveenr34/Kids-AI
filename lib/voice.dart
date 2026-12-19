@@ -1,20 +1,32 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:audioplayers/audioplayers.dart';
+import 'package:crypto/crypto.dart';
 import 'package:flutter_tts/flutter_tts.dart';
+import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
 
+import 'ai/speech.dart';
 import 'settings.dart';
 
 /// Records the child's voice and speaks Gubbi's replies in a slow, calm voice.
 class Voice {
+  Voice([this.client]);
+  final http.Client? client;
   late final _rec = AudioRecorder(); // created on first use
   final _tts = FlutterTts();
+  late final _player = AudioPlayer();
+  bool _playerUsed = false;
+  bool _ready = false;
   String? _path;
 
   Future<void> init() async {
+    if (_ready) return;
+    _ready = true;
     await _tts.awaitSpeakCompletion(true);
     await _tts.setPitch(1.1); // a little higher and softer, friendlier for small kids
   }
@@ -66,19 +78,59 @@ class Voice {
     return bytes;
   }
 
-  Future<void> speak(String text, AppSettings s) async {
+  /// Speaks [text]. Uses Gubbi's natural cloud voice when a Gemini key is set
+  /// (saved on the tablet, so a repeated answer plays again offline), and the
+  /// tablet's own voice otherwise. Returns false when nothing could be spoken,
+  /// for example Kannada on a Fire tablet without a Gemini key.
+  Future<bool> speak(String text, AppSettings s) async {
+    await stopSpeaking();
+    final kannada = kannadaScript.hasMatch(text);
     try {
-      await _tts.setLanguage(RegExp(r'[\u0C80-\u0CFF]').hasMatch(text) ? 'kn-IN' : 'en-IN');
+      final audio = await _cloudAudio(text, s);
+      if (audio != null) {
+        _playerUsed = true;
+        final done = _player.onPlayerComplete.first;
+        await _player.play(DeviceFileSource(audio.path));
+        await done;
+        return true;
+      }
+    } catch (_) {}
+    try {
+      await init();
+      final lang = kannada ? 'kn-IN' : 'en-IN';
+      if (kannada && await _tts.isLanguageAvailable(lang) != true) return false; // would only read the dots
+      await _tts.setLanguage(lang);
       await _tts.setSpeechRate(s.speechRate);
       await _tts.speak(text);
+      return true;
     } catch (_) {
-      // No voice engine (or no Kannada voice): the answer is still on screen.
+      return false; // no voice engine: the answer is still on screen
     }
+  }
+
+  /// Cloud voice audio for [text], from the tablet's cache or freshly made.
+  Future<File?> _cloudAudio(String text, AppSettings s) async {
+    final dir = Directory('${(await getApplicationSupportDirectory()).path}/voice');
+    final name = sha1.convert(utf8.encode('$defaultVoice|$text')).toString();
+    final file = File('${dir.path}/$name.wav');
+    if (await file.exists()) return file;
+    final key = s.key(ProviderId.gemini);
+    if (key == null) return null;
+    final wav = await geminiSpeech(text, apiKey: key, client: client);
+    if (wav == null) return null;
+    await dir.create(recursive: true);
+    await file.writeAsBytes(wav);
+    return file;
   }
 
   Future<void> stopSpeaking() async {
     try {
       await _tts.stop();
     } catch (_) {}
+    if (_playerUsed) {
+      try {
+        await _player.stop();
+      } catch (_) {}
+    }
   }
 }

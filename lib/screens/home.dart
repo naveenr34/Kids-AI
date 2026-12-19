@@ -52,6 +52,14 @@ class _HomeScreenState extends State<HomeScreen> {
     status = kn ? 'ಹಳದಿ ಬಟನ್ ಒತ್ತಿ ಏನಾದರೂ ಕೇಳು!' : 'Tap the yellow button and ask me anything!';
   }
 
+  Future<void> _sayAgain(String text) async {
+    if (!await voice.speak(text, widget.settings) && mounted) {
+      setState(
+        () => status = 'Gubbi cannot speak Kannada on this tablet yet. A grown-up can add a Gemini key in settings.',
+      );
+    }
+  }
+
   /// Start a fresh conversation: Gubbi forgets the current topic.
   void _newChat() {
     voice.stopSpeaking();
@@ -80,7 +88,11 @@ class _HomeScreenState extends State<HomeScreen> {
         thinking = false; // she can ask the next question while Gubbi talks
       });
       _down();
-      await voice.speak(r.text, widget.settings);
+      if (!await voice.speak(r.text, widget.settings) && mounted) {
+        setState(
+          () => status = 'Gubbi cannot speak Kannada on this tablet yet. A grown-up can add a Gemini key in settings.',
+        );
+      }
     } on NoKeys {
       _openParent('Add at least one AI key so Gubbi can answer.');
     } on AllProvidersExhausted {
@@ -304,7 +316,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   Align(
                     alignment: l.fromChild ? Alignment.centerRight : Alignment.centerLeft,
                     child: GestureDetector(
-                      onTap: l.fromChild ? null : () => voice.speak(l.text, widget.settings),
+                      onTap: l.fromChild ? null : () => _sayAgain(l.text),
                       child: Container(
                         margin: const EdgeInsets.symmetric(vertical: 6),
                         padding: const EdgeInsets.all(14),
