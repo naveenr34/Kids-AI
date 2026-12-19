@@ -59,6 +59,10 @@ void main() {
 
     status = 429;
     await ask('Why do birds sing in the morning?');
+    for (var i = 0; i < 20 && find.text('Gubbi needs a little nap').evaluate().isEmpty; i++) {
+      await t.pump(const Duration(milliseconds: 500));
+    }
+    expect(calls, 2, reason: 'the third question reached the AI and was refused for quota');
     expect(find.text('Gubbi needs a little nap'), findsOneWidget);
   });
 }
