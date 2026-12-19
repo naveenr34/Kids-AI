@@ -1,0 +1,208 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../ai/brain.dart';
+import '../settings.dart';
+import '../voice.dart';
+import 'parent.dart';
+
+class Line {
+  Line(this.fromChild, this.text, {this.worry = false});
+  final bool fromChild;
+  final String text;
+  final bool worry;
+}
+
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key, required this.settings});
+  final AppSettings settings;
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  late final brain = Brain(widget.settings);
+  final voice = Voice();
+  final lines = <Line>[];
+  final typed = TextEditingController();
+  final scroll = ScrollController();
+  bool listening = false, thinking = false;
+  String status = '';
+
+  bool get kn => widget.settings.lang == Lang.kn;
+
+  @override
+  void initState() {
+    super.initState();
+    voice.init();
+    status = kn ? 'ಹಳದಿ ಬಟನ್ ಒತ್ತಿ ಏನಾದರೂ ಕೇಳು!' : 'Tap the yellow button and ask me anything!';
+  }
+
+  Future<void> _ask(String q) async {
+    q = q.trim();
+    if (q.isEmpty || thinking) return;
+    setState(() {
+      lines.add(Line(true, q));
+      thinking = true;
+      status = kn ? 'ಗುಬ್ಬಿ ಯೋಚಿಸುತ್ತಿದೆ...' : 'Gubbi is thinking...';
+    });
+    _down();
+    try {
+      final r = await brain.ask(q);
+      setState(() {
+        lines.add(Line(false, r.text, worry: r.worry));
+        status = r.worry ? 'Please talk to a grown-up.' : '';
+      });
+      _down();
+      await voice.speak(r.text, widget.settings);
+    } on NoKeys {
+      _openParent('Add at least one AI key so Gubbi can answer.');
+    } on AllProvidersExhausted {
+      setState(() => status = kn ? 'ಗುಬ್ಬಿ ಸ್ವಲ್ಪ ಮಲಗಿದೆ.' : 'Gubbi needs a little nap.');
+      _nap();
+    } catch (e) {
+      setState(() => status = 'Hmm, something went wrong. Try again?');
+    } finally {
+      if (mounted) setState(() => thinking = false);
+    }
+  }
+
+  Future<void> _mic() async {
+    if (listening) {
+      setState(() => listening = false);
+      final wav = await voice.stopListening();
+      if (wav == null) return;
+      setState(() => status = kn ? 'ಕೇಳಿಸಿಕೊಳ್ಳುತ್ತಿದ್ದೇನೆ...' : 'Let me hear that...');
+      final text = await brain.listen(wav);
+      if (text == null || text.isEmpty) {
+        setState(() => status = 'I could not hear that. Try again, or type.');
+        return;
+      }
+      await _ask(text);
+    } else {
+      final ok = await voice.startListening();
+      setState(() {
+        listening = ok;
+        status = ok ? (kn ? 'ಕೇಳುತ್ತಿದ್ದೇನೆ... ಮುಗಿದಾಗ ಒತ್ತು' : 'I am listening... tap when done') : 'The microphone is off. You can type instead.';
+      });
+    }
+  }
+
+  void _nap() => showDialog(
+        context: context,
+        builder: (c) => AlertDialog(
+          title: const Text('Gubbi needs a little nap'),
+          content: const Text('Today\'s free answers are used up. A grown-up can sign in to another AI helper or add a key.'),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(c), child: const Text('Later')),
+            FilledButton(
+                onPressed: () {
+                  Navigator.pop(c);
+                  _openParent('A key ran out. Add or top up another AI helper below.');
+                },
+                child: const Text('I\'m a grown-up')),
+          ],
+        ),
+      );
+
+  Future<void> _openParent([String? reason]) async {
+    if (!await parentGate(context) || !mounted) return;
+    await Navigator.push(context, MaterialPageRoute(builder: (_) => ParentScreen(settings: widget.settings, reason: reason)));
+    brain.exhausted.clear();
+    setState(() {});
+  }
+
+  void _down() => WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (scroll.hasClients) scroll.animateTo(scroll.position.maxScrollExtent, duration: const Duration(milliseconds: 300), curve: Curves.easeOut);
+      });
+
+  @override
+  Widget build(BuildContext context) {
+    const bg = Color(0xFF1D2A5C), moon = Color(0xFFFFD36E), rose = Color(0xFFFF8FA3), card = Color(0xFFFDF8EC);
+    final chips = kn
+        ? ['ಆಕಾಶ ಏಕೆ ನೀಲಿ?', 'ಗಣೇಶನ ಬಗ್ಗೆ ಹೇಳು', 'ದೀಪಾವಳಿ ಏಕೆ ಆಚರಿಸುತ್ತೇವೆ?', 'ಒಂದು ಕಥೆ ಹೇಳು']
+        : ['Why is the sky blue?', 'Who is Lord Ganesha?', 'Why do we celebrate Diwali?', 'Tell me a bedtime story'];
+    final wide = MediaQuery.sizeOf(context).width > 700;
+
+    final talk = Column(mainAxisSize: MainAxisSize.min, children: [
+      Text('🐦', style: TextStyle(fontSize: wide ? 120 : 80)),
+      const SizedBox(height: 12),
+      GestureDetector(
+        onTap: thinking ? null : _mic,
+        child: Container(
+          width: 160,
+          height: 160,
+          decoration: BoxDecoration(shape: BoxShape.circle, color: listening ? rose : moon, boxShadow: const [BoxShadow(offset: Offset(0, 8), color: Colors.black26)]),
+          alignment: Alignment.center,
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Icon(listening ? Icons.stop_rounded : Icons.mic_rounded, size: 56, color: Colors.brown.shade900),
+            Text(listening ? (kn ? 'ಮುಗಿಯಿತು' : 'Done') : (kn ? 'ಮಾತಾಡು' : 'Talk to Gubbi'),
+                style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18, color: Colors.brown.shade900)),
+          ]),
+        ),
+      ),
+      const SizedBox(height: 12),
+      Text(status, textAlign: TextAlign.center, style: const TextStyle(color: card, fontSize: 18)),
+      const SizedBox(height: 12),
+      Wrap(spacing: 8, runSpacing: 8, alignment: WrapAlignment.center, children: [
+        for (final c in chips) ActionChip(label: Text(c), onPressed: () => _ask(c)),
+      ]),
+      const SizedBox(height: 12),
+      SizedBox(
+        width: 420,
+        child: TextField(
+          controller: typed,
+          style: const TextStyle(fontSize: 18),
+          decoration: InputDecoration(filled: true, fillColor: card, hintText: kn ? 'ಅಥವಾ ಇಲ್ಲಿ ಬರೆ' : 'Or type a question', border: OutlineInputBorder(borderRadius: BorderRadius.circular(16))),
+          onSubmitted: (v) {
+            typed.clear();
+            _ask(v);
+          },
+        ),
+      ),
+    ]);
+
+    final chat = Container(
+      decoration: BoxDecoration(color: card, borderRadius: BorderRadius.circular(28)),
+      padding: const EdgeInsets.all(16),
+      child: lines.isEmpty
+          ? const Center(child: Text('Gubbi\'s answers will appear here.'))
+          : ListView(controller: scroll, children: [
+              for (final l in lines)
+                Align(
+                  alignment: l.fromChild ? Alignment.centerRight : Alignment.centerLeft,
+                  child: GestureDetector(
+                    onTap: l.fromChild ? null : () => voice.speak(l.text, widget.settings),
+                    child: Container(
+                      margin: const EdgeInsets.symmetric(vertical: 6),
+                      padding: const EdgeInsets.all(14),
+                      constraints: const BoxConstraints(maxWidth: 520),
+                      decoration: BoxDecoration(
+                        color: l.worry ? const Color(0xFFFFD6DD) : (l.fromChild ? const Color(0xFFD9ECFF) : const Color(0xFFFFF2C7)),
+                        borderRadius: BorderRadius.circular(18),
+                      ),
+                      child: Text(l.text, style: const TextStyle(fontSize: 20, height: 1.4)),
+                    ),
+                  ),
+                ),
+            ]),
+    );
+
+    return Scaffold(
+      backgroundColor: bg,
+      appBar: AppBar(
+        backgroundColor: bg,
+        foregroundColor: card,
+        title: const Text('Gubbi', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 30)),
+        actions: [TextButton(onPressed: () => _openParent(), child: const Text('Grown-ups', style: TextStyle(color: card)))],
+      ),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: wide
+              ? Row(children: [Expanded(child: SingleChildScrollView(child: talk)), const SizedBox(width: 16), Expanded(child: chat)])
+              : Column(children: [talk, const SizedBox(height: 16), Expanded(child: chat)]),
+        ),
+      ),
+    );
+  }
+}
