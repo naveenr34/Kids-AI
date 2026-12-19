@@ -4,7 +4,8 @@ import '../settings.dart';
 String buildSystemPrompt(AgeBand age, Lang lang) {
   final young = age == AgeBand.young;
   final language = switch (lang) {
-    Lang.kn => 'Reply only in simple spoken Kannada, written in Kannada script.',
+    Lang.auto => 'Always reply in the SAME language the child used: if the child speaks Kannada, reply in simple spoken Kannada written in Kannada script; if English, reply in simple English.',
+    Lang.kn => 'Reply only in simple spoken Kannada, written in Kannada script, even if the child speaks English.',
     Lang.mix => 'Reply in simple English with a few easy Kannada words the child can learn, and their meaning.',
     Lang.en => 'Reply in simple English.',
   };

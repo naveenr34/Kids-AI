@@ -17,6 +17,10 @@ void main() {
     expect(buildSystemPrompt(AgeBand.older, Lang.en), allOf(contains('6 to 10'), contains('simple English')));
   });
 
+  test('auto language replies in the language she speaks', () {
+    expect(buildSystemPrompt(AgeBand.young, Lang.auto), contains('SAME language'));
+  });
+
   test('memory matches the same question asked differently', () {
     expect(
       keyFor('Why is the sky BLUE?', Lang.en, AgeBand.young),

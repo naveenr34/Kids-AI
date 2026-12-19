@@ -91,6 +91,7 @@ class _ParentScreenState extends State<ParentScreen> {
             initialValue: s.lang,
             decoration: const InputDecoration(labelText: 'Language Gubbi speaks'),
             items: const [
+              DropdownMenuItem(value: Lang.auto, child: Text('Same as she speaks (English or ಕನ್ನಡ)')),
               DropdownMenuItem(value: Lang.en, child: Text('English')),
               DropdownMenuItem(value: Lang.kn, child: Text('ಕನ್ನಡ (Kannada)')),
               DropdownMenuItem(value: Lang.mix, child: Text('English and Kannada mixed')),

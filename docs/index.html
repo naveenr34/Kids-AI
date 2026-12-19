@@ -82,7 +82,7 @@ a{color:#3b5bdb}
   <label for="age">Age</label>
   <select id="age"><option value="young">3 to 5 years</option><option value="older">6 to 10 years</option></select>
   <label for="lang">Language</label>
-  <select id="lang"><option value="en">English</option><option value="kn">ಕನ್ನಡ (Kannada)</option><option value="mix">English and Kannada mixed</option></select>
+  <select id="lang"><option value="auto">Same as she speaks (English or ಕನ್ನಡ)</option><option value="en">English</option><option value="kn">ಕನ್ನಡ (Kannada)</option><option value="mix">English and Kannada mixed</option></select>
   <label for="voice">Voice</label>
   <select id="voice"><option value="Sulafat">Warm (Gemini)</option><option value="Achernar">Soft (Gemini)</option><option value="Vindemiatrix">Gentle (Gemini)</option><option value="device">Phone's own voice</option></select>
   <div class="row"><button class="btn" id="save">Save</button><button class="btn alt" id="clearKey">Remove key</button></div>
@@ -97,17 +97,29 @@ a{color:#3b5bdb}
 <script>
 {
 const $=id=>document.getElementById(id);
-const CHAT_MODEL='gemini-3.8-flash', TTS_MODEL='gemini-3.8-flash-tts';
-const S={key:'',age:'young',lang:'en',voice:'Sulafat',history:[]};
+// Flash-Lite models answer fastest; the bigger ones are the fallback.
+const CHAT_MODELS=['gemini-3.5-flash-lite','gemini-3.8-flash'], TTS_MODELS=['gemini-3.8-flash-lite-tts','gemini-3.8-flash-tts'];
+async function gemini(models,body){
+  let last;
+  for(const m of models){
+    last=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':S.key},body:JSON.stringify(body)});
+    if(last.status!==404) return last; // model not available: try the next one
+  }
+  return last;
+}
+const S={key:'',age:'young',lang:'auto',voice:'Sulafat',history:[]};
 try{Object.assign(S,JSON.parse(localStorage.getItem('gubbi-web')||'{}'))}catch(e){}
+if(!S.v2){S.lang='auto';S.history=[];S.v2=1} // earlier versions defaulted to English only
 const save=()=>{try{localStorage.setItem('gubbi-web',JSON.stringify(S))}catch(e){}};
-const kn=()=>S.lang==='kn';
+const KANNADA=/[\u0C80-\u0CFF]/;
+let lastLang='en'; // language of the last answer, for the voice
+const kn=()=>S.lang==='kn'||(S.lang==='auto'&&lastLang==='kn');
 const setStatus=t=>{$('status').textContent=t};
 const stage=$('stage'), chat=$('chat');
 
 function rules(){
   const young=S.age==='young';
-  const lang=S.lang==='kn'?'Reply only in simple spoken Kannada, written in Kannada script.':S.lang==='mix'?'Reply in simple English with a few easy Kannada words the child can learn, and their meaning.':'Reply in simple English.';
+  const lang=S.lang==='auto'?'Always reply in the SAME language the child used: if the child speaks Kannada, reply in simple spoken Kannada written in Kannada script; if English, reply in simple English.':S.lang==='kn'?'Reply only in simple spoken Kannada, written in Kannada script, even if the child speaks English.':S.lang==='mix'?'Reply in simple English with a few easy Kannada words the child can learn, and their meaning.':'Reply in simple English.';
   return `You are Gubbi, a gentle, kind sparrow who talks with a child aged ${young?'3 to 5':'6 to 10'} in India. ${lang}
 Rules:
 - ${young?'Use 2 to 4 very short sentences and tiny words, like talking to a preschooler.':'Use 3 to 6 short sentences a 7 year old understands.'}
@@ -139,9 +151,10 @@ function unlockAudio(){
 }
 function stopSpeaking(){try{playing&&playing.stop()}catch(e){};playing=null;try{speechSynthesis.cancel()}catch(e){}}
 async function geminiVoice(text){
-  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${TTS_MODEL}:generateContent`,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':S.key},body:JSON.stringify({
-    contents:[{parts:[{text:`Read this aloud to a small child in a calm, warm, slow, gentle storyteller voice${kn()?', in Kannada':''}: ${text}`}]}],
-    generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:S.voice}}}}})});
+  const isKn=KANNADA.test(text);
+  const r=await gemini(TTS_MODELS,{
+    contents:[{parts:[{text:`Read this aloud to a small child in a calm, warm, gentle storyteller voice${isKn?', in natural Kannada':''}: ${text}`}]}],
+    generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:S.voice}}}}});
   if(!r.ok) throw new Error('tts '+r.status);
   const j=await r.json(); const part=j.candidates?.[0]?.content?.parts?.find(p=>p.inlineData);
   if(!part) throw new Error('no audio');
@@ -156,7 +169,7 @@ function deviceVoice(text){
   return new Promise(res=>{
     if(!window.speechSynthesis) return res();
     speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text);
-    const vs=speechSynthesis.getVoices(); const want=kn()?['kn']:['en-IN','en-GB','en'];
+    const vs=speechSynthesis.getVoices(); const want=KANNADA.test(text)?['kn']:['en-IN','en-GB','en'];
     for(const w of want){const v=vs.find(v=>v.lang&&v.lang.replace('_','-').toLowerCase().startsWith(w.toLowerCase()));if(v){u.voice=v;u.lang=v.lang;break}}
     u.rate=0.85;u.pitch=1.15;u.onend=res;u.onerror=res;speechSynthesis.speak(u);
     setTimeout(res,Math.min(60000,2000+text.length*120));
@@ -218,8 +231,7 @@ async function ask({text,wav}){
   const parts=wav?[{text:'The child asked this out loud:'},{inlineData:{mimeType:'audio/wav',data:wav}}]:[{text}];
   const contents=[...S.history.slice(-8),{role:'user',parts}];
   try{
-    const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${CHAT_MODEL}:generateContent`,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':S.key},
-      body:JSON.stringify({systemInstruction:{parts:[{text:rules()}]},contents,generationConfig:{responseMimeType:'application/json',maxOutputTokens:600}})});
+    const r=await gemini(CHAT_MODELS,{systemInstruction:{parts:[{text:rules()}]},contents,generationConfig:{responseMimeType:'application/json',maxOutputTokens:600}});
     if(r.status===429){busy=false;kidBubble.remove();$('nap').showModal();setStatus('Gubbi is resting.');return}
     if(r.status===400||r.status===403){busy=false;kidBubble.remove();setStatus('The Gemini key did not work. A grown-up can check it in Grown-ups.');return}
     if(!r.ok) throw new Error('HTTP '+r.status);
@@ -227,6 +239,7 @@ async function ask({text,wav}){
     let out; try{out=JSON.parse(raw)}catch(e){out={reply:raw}}
     const heard=String(out.heard||text||'').trim(); let reply=String(out.reply||'').trim()||(kn()?'ಮತ್ತೆ ಹೇಳು?':'Can you say that again?');
     if(heard) kidBubble.textContent=heard;
+    lastLang=KANNADA.test(reply)?'kn':'en';
     if(UNSAFE.test(reply)) reply=kn()?'ಅದು ದೊಡ್ಡವರನ್ನು ಕೇಳಬೇಕಾದ ಪ್ರಶ್ನೆ.':'That is a question for a grown-up. Shall we talk about animals or stars instead?';
     S.history.push({role:'user',parts:[{text:heard||'(spoken question)'}]},{role:'model',parts:[{text:reply}]}); S.history=S.history.slice(-8); save();
     add('bot',reply,!!out.worry); setStatus(out.worry?'Please talk to a grown-up you trust.':'');

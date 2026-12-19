@@ -68,7 +68,7 @@ class Voice {
 
   Future<void> speak(String text, AppSettings s) async {
     try {
-      await _tts.setLanguage(s.lang == Lang.kn ? 'kn-IN' : 'en-IN');
+      await _tts.setLanguage(RegExp(r'[\u0C80-\u0CFF]').hasMatch(text) ? 'kn-IN' : 'en-IN');
       await _tts.setSpeechRate(s.speechRate);
       await _tts.speak(text);
     } catch (_) {

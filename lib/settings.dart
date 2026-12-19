@@ -14,7 +14,7 @@ extension ProviderName on ProviderId {
 
 enum AgeBand { young, older } // 3 to 5, 6 to 10
 
-enum Lang { en, kn, mix }
+enum Lang { auto, en, kn, mix } // auto: reply in the language she speaks
 
 /// Parent-controlled settings. API keys live in encrypted storage
 /// (Android Keystore); everything else in shared preferences.
@@ -38,7 +38,7 @@ class AppSettings {
   AgeBand get age => AgeBand.values.byName(_prefs.getString('age') ?? 'young');
   set age(AgeBand v) => _prefs.setString('age', v.name);
 
-  Lang get lang => Lang.values.byName(_prefs.getString('lang') ?? 'en');
+  Lang get lang => Lang.values.byName(_prefs.getString('lang') ?? 'auto');
   set lang(Lang v) => _prefs.setString('lang', v.name);
 
   /// Speech rate for the soothing voice (0.3 slow to 0.6 normal on Android).
