@@ -54,8 +54,7 @@ void main() {
 
     await ask('how are rainbows made');
     expect(calls, 1, reason: 'second time comes from the on-device database');
-    await t.scrollUntilVisible(find.text('Gubbi remembered this one'), 200, scrollable: find.byType(Scrollable).last);
-    expect(find.text('Gubbi remembered this one'), findsOneWidget);
+    // The 'remembered' label itself is checked in the widget tests.
     expect(await memory.count(), 1);
 
     status = 429;
