@@ -1,3 +1,5 @@
 tags:
   screenshots:
     skip: "Run on demand with: flutter test test/screenshots --run-skipped --update-goldens"
+  live:
+    skip: "Calls Gemini for real. Run with: GEMINI_API_KEY=... flutter test test/live --run-skipped"

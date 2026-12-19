@@ -12,6 +12,7 @@ import 'package:record/record.dart';
 
 import 'ai/speech.dart';
 import 'settings.dart';
+import 'speech_end.dart';
 
 /// Records the child's voice and speaks Gubbi's replies in a slow, calm voice.
 class Voice {
@@ -31,31 +32,34 @@ class Voice {
     await _tts.setPitch(1.1); // a little higher and softer, friendlier for small kids
   }
 
-  /// Records until the child stops talking (or 8 seconds), for hands-free use
-  /// after the wake word. Returns the audio, or null if nothing was said.
+  Completer<void>? _stopEarly;
+  bool _tapped = false;
+
+  /// Records until the child stops talking (or a tap on the button), then
+  /// returns the audio, or null if nothing was said.
   Future<Uint8List?> listenUntilQuiet() async {
     if (!await startListening()) return null;
-    var spoke = false;
-    var quietSince = DateTime.now();
-    final started = DateTime.now();
-    final done = Completer<void>();
-    final sub = _rec.onAmplitudeChanged(const Duration(milliseconds: 200)).listen((a) {
-      final now = DateTime.now();
-      if (a.current > -35) {
-        spoke = true;
-        quietSince = now;
-      }
-      final quietFor = now.difference(quietSince);
-      if ((spoke && quietFor > const Duration(milliseconds: 1500)) ||
-          (!spoke && quietFor > const Duration(seconds: 5)) ||
-          now.difference(started) > const Duration(seconds: 8)) {
-        if (!done.isCompleted) done.complete();
-      }
+    final detector = SpeechEndDetector();
+    _tapped = false;
+    final done = _stopEarly = Completer<void>();
+    const step = Duration(milliseconds: 100);
+    final sub = _rec.onAmplitudeChanged(step).listen((a) {
+      if (detector.add(a.current, step) && !done.isCompleted) done.complete();
     });
     await done.future;
     await sub.cancel();
+    _stopEarly = null;
     final audio = await stopListening();
-    return spoke ? audio : null;
+    return detector.spoke || _tapped ? audio : null;
+  }
+
+  /// The child tapped the button again: stop listening now and use what was said.
+  void finishListening() {
+    final c = _stopEarly;
+    if (c != null && !c.isCompleted) {
+      _tapped = true;
+      c.complete();
+    }
   }
 
   Future<bool> startListening() async {
@@ -86,12 +90,15 @@ class Voice {
     await stopSpeaking();
     final kannada = kannadaScript.hasMatch(text);
     try {
-      final audio = await _cloudAudio(text, s);
-      if (audio != null) {
-        _playerUsed = true;
-        final done = _player.onPlayerComplete.first;
-        await _player.play(DeviceFileSource(audio.path));
-        await done;
+      // Speak the first sentence as soon as it is ready while the rest is made,
+      // so she hears Gubbi start talking sooner.
+      final parts = splitForSpeech(text);
+      final rest = parts.length > 1 ? _cloudAudio(parts[1], s).catchError((_) => null) : null;
+      final first = await _cloudAudio(parts[0], s);
+      if (first != null) {
+        await _play(first);
+        final second = await rest;
+        if (second != null) await _play(second);
         return true;
       }
     } catch (_) {}
@@ -106,6 +113,13 @@ class Voice {
     } catch (_) {
       return false; // no voice engine: the answer is still on screen
     }
+  }
+
+  Future<void> _play(File f) async {
+    _playerUsed = true;
+    final done = _player.onPlayerComplete.first;
+    await _player.play(DeviceFileSource(f.path));
+    await done;
   }
 
   /// Cloud voice audio for [text], from the tablet's cache or freshly made.
@@ -133,4 +147,13 @@ class Voice {
       } catch (_) {}
     }
   }
+}
+
+/// The first sentence (or two short ones) and the rest, for faster speaking.
+List<String> splitForSpeech(String text) {
+  final ends = RegExp(r'(?<=[.?।])\s+').allMatches(text).map((m) => m.end).toList();
+  for (final e in ends) {
+    if (e >= 40 && e < text.length - 20) return [text.substring(0, e).trim(), text.substring(e).trim()];
+  }
+  return [text];
 }

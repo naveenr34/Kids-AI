@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 
@@ -129,10 +131,7 @@ class _HomeScreenState extends State<HomeScreen> {
     });
     final wav = await voice.listenUntilQuiet();
     setState(() => listening = false);
-    if (wav != null) {
-      final text = await brain.listen(wav);
-      if (text != null && text.isNotEmpty) await _ask(text);
-    }
+    if (wav != null) await _askVoice(wav);
     await wakeWord.resume();
   }
 
@@ -142,26 +141,78 @@ class _HomeScreenState extends State<HomeScreen> {
     super.dispose();
   }
 
+  /// Tap to talk. Gubbi stops listening by itself when the child goes quiet;
+  /// tapping again finishes straight away.
   Future<void> _mic() async {
     if (listening) {
-      setState(() => listening = false);
-      final wav = await voice.stopListening();
-      if (wav == null) return;
-      setState(() => status = kn ? 'ಕೇಳಿಸಿಕೊಳ್ಳುತ್ತಿದ್ದೇನೆ...' : 'Let me hear that...');
-      final text = await brain.listen(wav);
-      if (text == null || text.isEmpty) {
-        setState(() => status = 'I could not hear that. Try again, or type.');
+      voice.finishListening();
+      return;
+    }
+    if (thinking) return;
+    setState(() {
+      listening = true;
+      status = kn ? 'ಕೇಳುತ್ತಿದ್ದೇನೆ... ಹೇಳು' : 'I am listening...';
+    });
+    final wav = await voice.listenUntilQuiet();
+    if (!mounted) return;
+    setState(() => listening = false);
+    if (wav == null) {
+      setState(() => status = kn ? 'ನನಗೆ ಕೇಳಿಸಲಿಲ್ಲ. ಮತ್ತೆ ಹೇಳು.' : 'I could not hear that. Tap and try again.');
+      return;
+    }
+    await _askVoice(wav);
+  }
+
+  /// A spoken question: heard and answered together, then spoken aloud.
+  Future<void> _askVoice(Uint8List wav) async {
+    voice.stopSpeaking();
+    final kid = Line(true, '🎤 …');
+    setState(() {
+      lines.add(kid);
+      thinking = true;
+      status = kn ? 'ಗುಬ್ಬಿ ಯೋಚಿಸುತ್ತಿದೆ...' : 'Gubbi is thinking...';
+    });
+    _down();
+    try {
+      final out = await brain.askVoice(wav);
+      if (!mounted) return;
+      if (out == null) {
+        setState(() {
+          lines.remove(kid);
+          status = kn ? 'ನನಗೆ ಕೇಳಿಸಲಿಲ್ಲ. ಮತ್ತೆ ಹೇಳು.' : 'I could not hear that. Tap and try again.';
+        });
         return;
       }
-      await _ask(text);
-    } else {
-      final ok = await voice.startListening();
+      final r = out.reply;
       setState(() {
-        listening = ok;
-        status = ok
-            ? (kn ? 'ಕೇಳುತ್ತಿದ್ದೇನೆ... ಮುಗಿದಾಗ ಒತ್ತು' : 'I am listening... tap when done')
-            : 'The microphone is off. You can type instead.';
+        final i = lines.indexOf(kid);
+        if (out.heard.isEmpty) {
+          lines.removeAt(i);
+        } else {
+          lines[i] = Line(true, out.heard);
+        }
+        lines.add(Line(false, r.text, worry: r.worry, remembered: r.fromMemory, known: r.fromPack));
+        status = r.worry ? 'Please talk to a grown-up.' : '';
+        thinking = false;
       });
+      _down();
+      await _sayAgain(r.text);
+    } on NoKeys {
+      setState(() => lines.remove(kid));
+      _openParent('Add at least one AI key so Gubbi can answer.');
+    } on AllProvidersExhausted {
+      setState(() {
+        lines.remove(kid);
+        status = kn ? 'ಗುಬ್ಬಿ ಸ್ವಲ್ಪ ಮಲಗಿದೆ.' : 'Gubbi needs a little nap.';
+      });
+      _nap();
+    } catch (e) {
+      setState(() {
+        lines.remove(kid);
+        status = 'Hmm, something went wrong. Try again?';
+      });
+    } finally {
+      if (mounted) setState(() => thinking = false);
     }
   }
 

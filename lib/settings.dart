@@ -59,7 +59,7 @@ class AppSettings {
 
   static String defaultModel(ProviderId p) => switch (p) {
     ProviderId.claude => 'claude-haiku-5-5',
-    ProviderId.gemini => 'gemini-flash-latest',
+    ProviderId.gemini => 'gemini-3.5-flash-lite', // fast; others are tried if this one is not available
     ProviderId.openai => 'gpt-5-mini',
   };
 

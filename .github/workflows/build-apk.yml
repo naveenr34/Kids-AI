@@ -88,6 +88,28 @@ jobs:
           disable-animations: true
           script: flutter test integration_test --timeout 10m
 
+  voice-live:
+    # Real voice round trip against Gemini, with timings. Runs only when the
+    # GEMINI_API_KEY repository secret is set, and only when started by hand
+    # (Actions > Build and test Gubbi > Run workflow), to save free quota.
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Speak, hear, answer and time it
+        if: env.GEMINI_API_KEY != ''
+        run: flutter test test/live --run-skipped --reporter expanded | tee live.txt
+      - name: Timings
+        if: env.GEMINI_API_KEY != ''
+        run: grep '^LIVE' live.txt >> "$GITHUB_STEP_SUMMARY" || true
+
   ios-build:
     # iOS check build without signing (free on public repos).
     runs-on: macos-latest

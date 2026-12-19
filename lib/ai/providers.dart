@@ -25,6 +25,85 @@ class ProviderError implements Exception {
   String toString() => '${provider.label}: $message';
 }
 
+/// Fast Gemini models, newest first. A model the key cannot use (404) is skipped.
+const geminiFast = ['gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-flash-latest'];
+
+Future<http.Response> _gemini(http.Client c, String apiKey, List<String> models, Map<String, dynamic> body) async {
+  late http.Response r;
+  for (final m in {...models}) {
+    r = await c
+        .post(
+          Uri.parse('https://generativelanguage.googleapis.com/v1beta/models/$m:generateContent'),
+          headers: {'x-goog-api-key': apiKey, 'content-type': 'application/json'},
+          body: jsonEncode(body),
+        )
+        .timeout(const Duration(seconds: 25));
+    if (r.statusCode != 404) return r;
+  }
+  return r;
+}
+
+List<Map<String, dynamic>> _geminiHistory(List<ChatMsg> history) => [
+  for (final m in history)
+    {
+      'role': m.fromChild ? 'user' : 'model',
+      'parts': [
+        {'text': m.text},
+      ],
+    },
+];
+
+/// One Gemini call that both hears the child's question (audio) and answers it,
+/// so a spoken question needs one trip to the internet instead of two.
+Future<({String heard, String reply})> askGeminiByVoice({
+  required String apiKey,
+  required String model,
+  required String system,
+  required List<ChatMsg> history,
+  required Uint8List wav,
+  http.Client? client,
+}) async {
+  final c = client ?? http.Client();
+  final r = await _gemini(
+    c,
+    apiKey,
+    [model, ...geminiFast],
+    {
+      'systemInstruction': {
+        'parts': [
+          {
+            'text':
+                '$system\nThe child\'s question is in the audio. It may be English or Kannada. '
+                'Return JSON: {"heard": exactly what the child said, in Kannada script if Kannada, "reply": what Gubbi says}. '
+                'If you cannot make out the words, set heard to "" and kindly ask them to say it again.',
+          },
+        ],
+      },
+      'contents': [
+        ..._geminiHistory(history),
+        {
+          'role': 'user',
+          'parts': [
+            {
+              'inlineData': {'mimeType': 'audio/wav', 'data': base64Encode(wav)},
+            },
+          ],
+        },
+      ],
+      'generationConfig': {'maxOutputTokens': 600, 'responseMimeType': 'application/json'},
+    },
+  );
+  _check(ProviderId.gemini, r);
+  final j = jsonDecode(utf8.decode(r.bodyBytes));
+  final raw = ((j['candidates'] as List).first['content']['parts'] as List).map((x) => x['text'] ?? '').join();
+  try {
+    final out = jsonDecode(raw) as Map<String, dynamic>;
+    return (heard: '${out['heard'] ?? ''}'.trim(), reply: '${out['reply'] ?? ''}'.trim());
+  } catch (_) {
+    return (heard: '', reply: raw.trim());
+  }
+}
+
 /// Sends one conversation to one AI service and returns Gubbi's reply.
 Future<String> askProvider(
   ProviderId p, {
@@ -43,7 +122,7 @@ Future<String> askProvider(
         headers: {'x-api-key': apiKey, 'anthropic-version': '2023-06-01', 'content-type': 'application/json'},
         body: jsonEncode({
           'model': model,
-          'max_tokens': 400,
+          'max_tokens': 600,
           'system': system,
           'messages': [
             for (final m in history) {'role': m.fromChild ? 'user' : 'assistant', 'content': m.text},
@@ -51,26 +130,19 @@ Future<String> askProvider(
         }),
       );
     case ProviderId.gemini:
-      r = await c.post(
-        Uri.parse('https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent'),
-        headers: {'x-goog-api-key': apiKey, 'content-type': 'application/json'},
-        body: jsonEncode({
+      r = await _gemini(
+        c,
+        apiKey,
+        [model, ...geminiFast],
+        {
           'systemInstruction': {
             'parts': [
               {'text': system},
             ],
           },
-          'contents': [
-            for (final m in history)
-              {
-                'role': m.fromChild ? 'user' : 'model',
-                'parts': [
-                  {'text': m.text},
-                ],
-              },
-          ],
-          'generationConfig': {'maxOutputTokens': 400},
-        }),
+          'contents': _geminiHistory(history),
+          'generationConfig': {'maxOutputTokens': 600},
+        },
       );
     case ProviderId.openai:
       r = await c.post(
@@ -101,25 +173,21 @@ Future<String> askProvider(
 Future<String> transcribe(ProviderId p, {required String apiKey, required Uint8List wav, http.Client? client}) async {
   final c = client ?? http.Client();
   if (p == ProviderId.gemini) {
-    final r = await c.post(
-      Uri.parse('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent'),
-      headers: {'x-goog-api-key': apiKey, 'content-type': 'application/json'},
-      body: jsonEncode({
-        'contents': [
-          {
-            'role': 'user',
-            'parts': [
-              {
-                'text': 'Write down exactly what this young child says. It may be English or Kannada (use Kannada script). Reply with only the words.',
-              },
-              {
-                'inlineData': {'mimeType': 'audio/wav', 'data': base64Encode(wav)},
-              },
-            ],
-          },
-        ],
-      }),
-    );
+    final r = await _gemini(c, apiKey, geminiFast, {
+      'contents': [
+        {
+          'role': 'user',
+          'parts': [
+            {
+              'text': 'Write down exactly what this young child says. It may be English or Kannada (use Kannada script). Reply with only the words.',
+            },
+            {
+              'inlineData': {'mimeType': 'audio/wav', 'data': base64Encode(wav)},
+            },
+          ],
+        },
+      ],
+    });
     _check(p, r);
     final j = jsonDecode(utf8.decode(r.bodyBytes));
     return ((j['candidates'] as List).first['content']['parts'] as List).map((x) => x['text'] ?? '').join().trim();
