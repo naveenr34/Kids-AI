@@ -32,6 +32,28 @@ jobs:
           name: gubbi-fire-tablet-apk
           path: build/app/outputs/flutter-apk/app-release.apk
 
+  release:
+    # Every successful push gets a GitHub Release with the APK, so the newest one is always at
+    # https://github.com/<owner>/<repo>/releases/latest/download/Gubbi.apk
+    needs: build
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: gubbi-fire-tablet-apk
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mv app-release.apk Gubbi.apk
+          gh release create "v0.1.${{ github.run_number }}" Gubbi.apk \
+            --repo "${{ github.repository }}" --target "${{ github.sha }}" \
+            --title "Gubbi preview 0.1.${{ github.run_number }}" \
+            --notes "Test build for Fire tablets and Android phones. Download Gubbi.apk below, open it on the tablet, and allow installing from this source. Built from ${{ github.sha }}."
+
   device-test:
     # End-to-end test on an Android 11 emulator (Fire OS 8 is based on Android 11).
     runs-on: ubuntu-latest
