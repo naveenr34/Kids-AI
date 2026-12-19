@@ -22,6 +22,7 @@ jobs:
         with:
           channel: stable
           cache: true
+      - uses: gradle/actions/setup-gradle@v4
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
@@ -50,7 +51,12 @@ jobs:
         with:
           channel: stable
           cache: true
+      - uses: gradle/actions/setup-gradle@v4
       - run: flutter pub get
+      - name: Build the test app first (retries if Maven rate-limits us)
+        run: |
+          for i in 1 2 3; do flutter build apk --debug && break; echo "retry $i"; sleep 30; done
+          test -f build/app/outputs/flutter-apk/app-debug.apk
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 30
