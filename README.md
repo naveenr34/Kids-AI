@@ -7,6 +7,7 @@ Gubbi (ಗುಬ್ಬಿ, "sparrow") is a voice-first AI helper for children ag
 - Two age bands (3 to 5, 6 to 10) shape the answer length and how gently stories are told.
 - Trivia, science, animals, stories, Indian festivals, gods and history, told respectfully.
 - Say "Gubbi" to call it hands-free (wake word runs on the tablet only; needs a free Picovoice key).
+- Knows about 130 topics offline, in English and Kannada (Rama, Krishna, Hanuman, Vishnu's avatars, Shiva, Ganesha, festivals, Karnataka saints and history, India facts, everyday science). These are answered instantly with no internet and no AI key. Edit `tool/knowledge_src.py` and run it to add more.
 - Remembers answers on the tablet, so a repeat question is answered without calling any AI.
 - Works with Claude, Gemini and ChatGPT (OpenAI). A grown-up sets the order; when one key runs out, Gubbi uses the next, and when all are out it asks a grown-up to sign in or add a key.
 

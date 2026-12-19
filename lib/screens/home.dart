@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../ai/answer_memory.dart';
 import '../ai/brain.dart';
+import '../ai/knowledge.dart';
 import '../settings.dart';
 import '../voice.dart';
 import '../wake.dart';
@@ -10,7 +11,8 @@ import 'parent.dart';
 import 'sparrow.dart';
 
 class Line {
-  Line(this.fromChild, this.text, {this.worry = false, this.remembered = false});
+  Line(this.fromChild, this.text, {this.worry = false, this.remembered = false, this.known = false});
+  final bool known;
   final bool fromChild;
   final String text;
   final bool worry;
@@ -18,7 +20,8 @@ class Line {
 }
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key, required this.settings, this.memory, this.wake = true, this.client});
+  const HomeScreen({super.key, required this.settings, this.memory, this.wake = true, this.client, this.knowledge});
+  final KnowledgePack? knowledge;
   final AppSettings settings;
   final http.Client? client;
   final AnswerStore? memory;
@@ -28,7 +31,7 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  late final brain = Brain(widget.settings, widget.memory, widget.client);
+  late final brain = Brain(widget.settings, widget.memory, widget.client, widget.knowledge);
   final voice = Voice();
   final wakeWord = WakeWord();
   final lines = <Line>[];
@@ -62,7 +65,7 @@ class _HomeScreenState extends State<HomeScreen> {
     try {
       final r = await brain.ask(q);
       setState(() {
-        lines.add(Line(false, r.text, worry: r.worry, remembered: r.fromMemory));
+        lines.add(Line(false, r.text, worry: r.worry, remembered: r.fromMemory, known: r.fromPack));
         status = r.worry ? 'Please talk to a grown-up.' : '';
         thinking = false; // she can ask the next question while Gubbi talks
       });
@@ -300,12 +303,12 @@ class _HomeScreenState extends State<HomeScreen> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(l.text, style: const TextStyle(fontSize: 20, height: 1.4)),
-                            if (l.remembered)
-                              const Padding(
-                                padding: EdgeInsets.only(top: 4),
+                            if (l.remembered || l.known)
+                              Padding(
+                                padding: const EdgeInsets.only(top: 4),
                                 child: Text(
-                                  'Gubbi remembered this one',
-                                  style: TextStyle(fontSize: 13, color: Color(0xFF6B5A00)),
+                                  l.known ? 'Gubbi already knew this one' : 'Gubbi remembered this one',
+                                  style: const TextStyle(fontSize: 13, color: Color(0xFF6B5A00)),
                                 ),
                               ),
                           ],

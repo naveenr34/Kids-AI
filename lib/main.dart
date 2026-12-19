@@ -2,6 +2,7 @@ import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 
 import 'ai/answer_memory.dart';
+import 'ai/knowledge.dart';
 import 'screens/home.dart';
 import 'settings.dart';
 
@@ -9,11 +10,13 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final settings = await AppSettings.load();
   final memory = await AnswerMemory.open();
-  runApp(GubbiApp(settings: settings, memory: memory));
+  final knowledge = await KnowledgePack.load();
+  runApp(GubbiApp(settings: settings, memory: memory, knowledge: knowledge));
 }
 
 class GubbiApp extends StatelessWidget {
-  const GubbiApp({super.key, required this.settings, this.memory, this.wake = true, this.client});
+  const GubbiApp({super.key, required this.settings, this.memory, this.wake = true, this.client, this.knowledge});
+  final KnowledgePack? knowledge;
   final AppSettings settings;
   final http.Client? client;
   final AnswerStore? memory;
@@ -28,6 +31,6 @@ class GubbiApp extends StatelessWidget {
       useMaterial3: true,
       fontFamilyFallback: const ['Noto Sans Kannada'],
     ),
-    home: HomeScreen(settings: settings, memory: memory, wake: wake, client: client),
+    home: HomeScreen(settings: settings, memory: memory, wake: wake, client: client, knowledge: knowledge),
   );
 }

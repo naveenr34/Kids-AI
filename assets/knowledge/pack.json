@@ -1,0 +1,2289 @@
+{
+"version": 1,
+"stop_en": [
+"who",
+"what",
+"which",
+"where",
+"when",
+"why",
+"how",
+"is",
+"are",
+"was",
+"were",
+"am",
+"be",
+"been",
+"the",
+"a",
+"an",
+"of",
+"to",
+"for",
+"about",
+"tell",
+"me",
+"us",
+"story",
+"stories",
+"please",
+"gubbi",
+"do",
+"does",
+"did",
+"many",
+"much",
+"in",
+"on",
+"at",
+"and",
+"or",
+"his",
+"her",
+"their",
+"its",
+"it",
+"called",
+"name",
+"named",
+"you",
+"know",
+"can",
+"could",
+"i",
+"we",
+"there",
+"this",
+"that",
+"one",
+"some",
+"lord",
+"god",
+"sri",
+"shri",
+"say",
+"said",
+"explain",
+"give",
+"with",
+"from",
+"was",
+"have",
+"has",
+"had",
+"any",
+"so",
+"very",
+"really",
+"hey",
+"hello",
+"hi",
+"ok",
+"okay"
+],
+"stop_kn": [
+"ಯಾರು",
+"ಯಾರ",
+"ಏನು",
+"ಯಾವ",
+"ಯಾವುದು",
+"ಎಷ್ಟು",
+"ಎಲ್ಲಿ",
+"ಯಾವಾಗ",
+"ಏಕೆ",
+"ಯಾಕೆ",
+"ಹೇಗೆ",
+"ಹೇಳು",
+"ಹೇಳಿ",
+"ಹೇಳ್ತೀಯಾ",
+"ಬಗ್ಗೆ",
+"ಕಥೆ",
+"ಒಂದು",
+"ಇದೆ",
+"ಇವೆ",
+"ಇತ್ತು",
+"ಅಂದರೆ",
+"ಎಂದರೆ",
+"ಅಂದ್ರೆ",
+"ಅವರ",
+"ಅವನ",
+"ಅವಳ",
+"ಅವನು",
+"ಅವಳು",
+"ಅವರು",
+"ನನಗೆ",
+"ನಂಗೆ",
+"ಗುಬ್ಬಿ",
+"ದೇವರು",
+"ಶ್ರೀ",
+"ಏನದು",
+"ಅದು",
+"ಇದು",
+"ಮತ್ತು",
+"ಹಾಗೂ",
+"ಆ",
+"ಈ",
+"ಏನಾದ್ರು",
+"ಸ್ವಲ್ಪ",
+"ಗೊತ್ತಾ",
+"ಹೇಳ್ತೀಯ",
+"ಕೊಡು",
+"ಮಾಡಿದ",
+"ಮಾಡಿದರು",
+"ಆಗಿದ್ದ",
+"ಆದ",
+"ಇರುತ್ತೆ",
+"ಇರುತ್ತದೆ",
+"ಹೆಸರು",
+"ಹೆಸರೇನು",
+"ಕೇಳು",
+"ಹಾಯ್",
+"ನಮಸ್ಕಾರ",
+"ಬಂದ",
+"ಬಂದರು",
+"ಹೋದ",
+"ಹೋದರು"
+],
+"entries": [
+{
+"id": 0,
+"keys": [
+[
+"you",
+"your",
+"yourself",
+"ನೀನು",
+"ನಿನ್ನ",
+"ನಿನಗೆ"
+],
+[
+"who",
+"name",
+"ಯಾರು",
+"ಹೆಸರು"
+]
+],
+"en": "I am Gubbi, your little sparrow friend. Gubbi means sparrow in Kannada. You can ask me about animals, stars, stories and gods, and I will tell you what I know.",
+"kn": "ನಾನು ಗುಬ್ಬಿ, ನಿನ್ನ ಪುಟ್ಟ ಗುಬ್ಬಚ್ಚಿ ಗೆಳೆಯ. ನೀನು ಪ್ರಾಣಿಗಳು, ನಕ್ಷತ್ರಗಳು, ಕಥೆಗಳು, ದೇವರುಗಳ ಬಗ್ಗೆ ಕೇಳಬಹುದು. ನನಗೆ ಗೊತ್ತಿರೋದನ್ನ ಹೇಳ್ತೀನಿ."
+},
+{
+"id": 1,
+"keys": [
+[
+"rama",
+"raam",
+"ram",
+"sriram",
+"shriram",
+"ramachandra",
+"ರಾಮ",
+"ಶ್ರೀರಾಮ"
+]
+],
+"en": "Rama is a much loved hero in Hindu stories, and many Hindus believe he is an avatar of Lord Vishnu. He was a kind prince of Ayodhya who always kept his promises and was fair to everyone. His story is called the Ramayana.",
+"kn": "ರಾಮ ಹಿಂದೂ ಕಥೆಗಳಲ್ಲಿ ಎಲ್ಲರಿಗೂ ಇಷ್ಟವಾದ ದೇವರು. ಅವನು ವಿಷ್ಣುವಿನ ಅವತಾರ ಅಂತ ಅನೇಕರು ನಂಬುತ್ತಾರೆ. ಅವನು ಅಯೋಧ್ಯೆಯ ಒಳ್ಳೆಯ ರಾಜಕುಮಾರ, ಕೊಟ್ಟ ಮಾತನ್ನು ಯಾವಾಗಲೂ ಉಳಿಸಿಕೊಳ್ಳುತ್ತಿದ್ದ. ಅವನ ಕಥೆಗೆ ರಾಮಾಯಣ ಅಂತಾರೆ."
+},
+{
+"id": 2,
+"keys": [
+[
+"rama",
+"raam",
+"ram",
+"sriram",
+"shriram",
+"ramachandra",
+"ರಾಮ",
+"ಶ್ರೀರಾಮ"
+],
+[
+"father",
+"dad",
+"daddy",
+"appa",
+"pita",
+"ತಂದೆ",
+"ಅಪ್ಪ"
+]
+],
+"en": "Rama's father was King Dasharatha of Ayodhya. Dasharatha had four sons: Rama, Lakshmana, Bharata and Shatrughna.",
+"kn": "ರಾಮನ ತಂದೆ ಅಯೋಧ್ಯೆಯ ರಾಜ ದಶರಥ. ದಶರಥನಿಗೆ ನಾಲ್ಕು ಮಕ್ಕಳು: ರಾಮ, ಲಕ್ಷ್ಮಣ, ಭರತ ಮತ್ತು ಶತ್ರುಘ್ನ."
+},
+{
+"id": 3,
+"keys": [
+[
+"rama",
+"raam",
+"ram",
+"sriram",
+"shriram",
+"ramachandra",
+"ರಾಮ",
+"ಶ್ರೀರಾಮ"
+],
+[
+"mother",
+"mom",
+"mum",
+"mummy",
+"amma",
+"mata",
+"ತಾಯಿ",
+"ಅಮ್ಮ"
+]
+],
+"en": "Rama's mother was Queen Kausalya. She was gentle and loving, and she was very proud of her kind son.",
+"kn": "ರಾಮನ ತಾಯಿ ರಾಣಿ ಕೌಸಲ್ಯೆ. ಅವಳು ತುಂಬಾ ಪ್ರೀತಿಯ, ಶಾಂತ ಸ್ವಭಾವದ ತಾಯಿ."
+},
+{
+"id": 4,
+"keys": [
+[
+"rama",
+"raam",
+"ram",
+"sriram",
+"shriram",
+"ramachandra",
+"ರಾಮ",
+"ಶ್ರೀರಾಮ"
+],
+[
+"wife",
+"married",
+"marry",
+"ಹೆಂಡತಿ",
+"ಪತ್ನಿ",
+"ಮದುವೆ"
+]
+],
+"en": "Rama's wife was Sita, the daughter of King Janaka of Mithila. Sita was brave, kind and very wise.",
+"kn": "ರಾಮನ ಹೆಂಡತಿ ಸೀತೆ. ಅವಳು ಮಿಥಿಲೆಯ ರಾಜ ಜನಕನ ಮಗಳು. ಸೀತೆ ತುಂಬಾ ಧೈರ್ಯವಂತೆ ಮತ್ತು ದಯಾಳು."
+},
+{
+"id": 5,
+"keys": [
+[
+"rama",
+"raam",
+"ram",
+"sriram",
+"shriram",
+"ramachandra",
+"ರಾಮ",
+"ಶ್ರೀರಾಮ"
+],
+[
+"brother",
+"sibling",
+"ತಮ್ಮ",
+"ಅಣ್ಣ",
+"ಸಹೋದರ"
+]
+],
+"en": "Rama had three brothers: Lakshmana, Bharata and Shatrughna. Lakshmana went with Rama to the forest, and Bharata looked after the kingdom while Rama was away.",
+"kn": "ರಾಮನಿಗೆ ಮೂರು ಜನ ತಮ್ಮಂದಿರು: ಲಕ್ಷ್ಮಣ, ಭರತ ಮತ್ತು ಶತ್ರುಘ್ನ. ಲಕ್ಷ್ಮಣ ರಾಮನ ಜೊತೆ ಕಾಡಿಗೆ ಹೋದ. ರಾಮ ಇಲ್ಲದಾಗ ಭರತ ರಾಜ್ಯ ನೋಡಿಕೊಂಡ."
+},
+{
+"id": 6,
+"keys": [
+[
+"rama",
+"raam",
+"ram",
+"sriram",
+"shriram",
+"ramachandra",
+"ರಾಮ",
+"ಶ್ರೀರಾಮ"
+],
+[
+"born",
+"birth",
+"birthday",
+"birthplace",
+"ಹುಟ್ಟ",
+"ಜನನ",
+"ಜನ್ಮ"
+]
+],
+"en": "Rama was born in Ayodhya, a city on the banks of the Sarayu river. His birthday is celebrated as Rama Navami, in spring.",
+"kn": "ರಾಮ ಹುಟ್ಟಿದ್ದು ಸರಯೂ ನದಿಯ ದಡದಲ್ಲಿರುವ ಅಯೋಧ್ಯೆಯಲ್ಲಿ. ಅವನ ಹುಟ್ಟುಹಬ್ಬವನ್ನು ರಾಮನವಮಿ ಅಂತ ಆಚರಿಸುತ್ತೇವೆ."
+},
+{
+"id": 7,
+"keys": [
+[
+"rama",
+"raam",
+"ram",
+"sriram",
+"shriram",
+"ramachandra",
+"ರಾಮ",
+"ಶ್ರೀರಾಮ"
+],
+[
+"forest",
+"exile",
+"vanvas",
+"vanavas",
+"vanavasa",
+"ಕಾಡು",
+"ಕಾಡಿಗೆ",
+"ವನವಾಸ"
+]
+],
+"en": "Rama went to the forest for fourteen years to keep his father's promise to Queen Kaikeyi. Sita and Lakshmana lovingly went with him. He lived simply and helped many people and animals there.",
+"kn": "ತಂದೆ ಕೈಕೇಯಿಗೆ ಕೊಟ್ಟ ಮಾತನ್ನು ಉಳಿಸಲು ರಾಮ ಹದಿನಾಲ್ಕು ವರ್ಷ ಕಾಡಿಗೆ ಹೋದ. ಸೀತೆ ಮತ್ತು ಲಕ್ಷ್ಮಣ ಕೂಡ ಪ್ರೀತಿಯಿಂದ ಅವನ ಜೊತೆ ಹೋದರು. ಅಲ್ಲಿ ಅವನು ಸರಳವಾಗಿ ಬದುಕಿ ಎಲ್ಲರಿಗೂ ಸಹಾಯ ಮಾಡಿದ."
+},
+{
+"id": 8,
+"keys": [
+[
+"sita",
+"seeta",
+"sitha",
+"ಸೀತೆ",
+"ಸೀತಾ",
+"ಸೀತಮ್ಮ"
+]
+],
+"en": "Sita is Rama's wife in the Ramayana. She was the daughter of King Janaka, and she was brave, patient and kind. Many Hindus believe she is a form of Goddess Lakshmi.",
+"kn": "ಸೀತೆ ರಾಮಾಯಣದಲ್ಲಿ ರಾಮನ ಹೆಂಡತಿ. ಅವಳು ರಾಜ ಜನಕನ ಮಗಳು. ತುಂಬಾ ಧೈರ್ಯ, ತಾಳ್ಮೆ ಮತ್ತು ಕರುಣೆ ಇದ್ದವಳು. ಅವಳು ಲಕ್ಷ್ಮಿಯ ರೂಪ ಅಂತ ಅನೇಕರು ನಂಬುತ್ತಾರೆ."
+},
+{
+"id": 9,
+"keys": [
+[
+"lakshmana",
+"lakshman",
+"laxman",
+"ಲಕ್ಷ್ಮಣ"
+]
+],
+"en": "Lakshmana was Rama's younger brother. He loved Rama so much that he went with him to the forest for fourteen years and always protected him and Sita.",
+"kn": "ಲಕ್ಷ್ಮಣ ರಾಮನ ತಮ್ಮ. ರಾಮನನ್ನು ತುಂಬಾ ಪ್ರೀತಿಸುತ್ತಿದ್ದ, ಅದಕ್ಕೇ ಹದಿನಾಲ್ಕು ವರ್ಷ ಅವನ ಜೊತೆ ಕಾಡಿಗೆ ಹೋಗಿ ರಾಮ ಮತ್ತು ಸೀತೆಯನ್ನು ಕಾಪಾಡಿದ."
+},
+{
+"id": 10,
+"keys": [
+[
+"hanuman",
+"hanumanta",
+"hanumantha",
+"anjaneya",
+"maruti",
+"maruthi",
+"bajrangbali",
+"ಹನುಮ",
+"ಆಂಜನೇಯ",
+"ಮಾರುತಿ"
+]
+],
+"en": "Hanuman is a strong and gentle monkey god, and Rama's most loving helper. He could fly and grow very big or very small. People pray to him for courage and strength.",
+"kn": "ಹನುಮಂತ ಶಕ್ತಿಶಾಲಿ ಮತ್ತು ಸೌಮ್ಯವಾದ ವಾನರ ದೇವರು, ರಾಮನ ಅತ್ಯಂತ ಪ್ರೀತಿಯ ಭಕ್ತ. ಅವನು ಹಾರಬಲ್ಲ, ತುಂಬಾ ದೊಡ್ಡದಾಗಿ ಅಥವಾ ಚಿಕ್ಕದಾಗಿ ಆಗಬಲ್ಲ. ಧೈರ್ಯ ಮತ್ತು ಶಕ್ತಿಗಾಗಿ ಜನ ಅವನನ್ನು ಪೂಜಿಸುತ್ತಾರೆ."
+},
+{
+"id": 11,
+"keys": [
+[
+"hanuman",
+"hanumanta",
+"hanumantha",
+"anjaneya",
+"maruti",
+"maruthi",
+"bajrangbali",
+"ಹನುಮ",
+"ಆಂಜನೇಯ",
+"ಮಾರುತಿ"
+],
+[
+"mother",
+"mom",
+"mum",
+"mummy",
+"amma",
+"mata",
+"ತಾಯಿ",
+"ಅಮ್ಮ",
+"father",
+"dad",
+"daddy",
+"appa",
+"pita",
+"ತಂದೆ",
+"ಅಪ್ಪ",
+"parents",
+"ಅಪ್ಪಅಮ್ಮ"
+]
+],
+"en": "Hanuman's mother was Anjana and his father was Kesari, a monkey king. He is also called the son of Vayu, the wind god, which is why he could fly so fast.",
+"kn": "ಹನುಮಂತನ ತಾಯಿ ಅಂಜನಾ, ತಂದೆ ವಾನರ ರಾಜ ಕೇಸರಿ. ಅವನನ್ನು ವಾಯುದೇವನ ಮಗ ಅಂತಲೂ ಕರೆಯುತ್ತಾರೆ, ಅದಕ್ಕೇ ಅವನು ಗಾಳಿಯಂತೆ ವೇಗವಾಗಿ ಹಾರುತ್ತಿದ್ದ. ಅವನನ್ನು ಆಂಜನೇಯ ಅಂತಲೂ ಕರೆಯುತ್ತಾರೆ."
+},
+{
+"id": 12,
+"keys": [
+[
+"hanuman",
+"hanumanta",
+"hanumantha",
+"anjaneya",
+"maruti",
+"maruthi",
+"bajrangbali",
+"ಹನುಮ",
+"ಆಂಜನೇಯ",
+"ಮಾರುತಿ"
+],
+[
+"lanka",
+"ocean",
+"sea",
+"jump",
+"jumped",
+"fly",
+"flew",
+"ಲಂಕೆ",
+"ಲಂಕಾ",
+"ಸಮುದ್ರ",
+"ಹಾರ"
+]
+],
+"en": "Hanuman made one giant leap across the ocean to Lanka to find Sita. He found her in a garden, gave her Rama's ring, and told her that Rama was coming.",
+"kn": "ಸೀತೆಯನ್ನು ಹುಡುಕಲು ಹನುಮಂತ ಒಂದೇ ಜಿಗಿತದಲ್ಲಿ ಸಮುದ್ರ ದಾಟಿ ಲಂಕೆಗೆ ಹೋದ. ತೋಟದಲ್ಲಿ ಸೀತೆಯನ್ನು ಕಂಡು ರಾಮನ ಉಂಗುರ ಕೊಟ್ಟು, ರಾಮ ಬರುತ್ತಾನೆ ಅಂತ ಸಮಾಧಾನ ಹೇಳಿದ."
+},
+{
+"id": 13,
+"keys": [
+[
+"ravana",
+"ravan",
+"ರಾವಣ"
+]
+],
+"en": "Ravana was the king of Lanka in the Ramayana. He was very clever and had ten heads, but he became proud and took Sita away. In the end Rama won, which reminds us that goodness wins over pride.",
+"kn": "ರಾವಣ ರಾಮಾಯಣದಲ್ಲಿ ಲಂಕೆಯ ರಾಜ. ಅವನಿಗೆ ಹತ್ತು ತಲೆಗಳು, ತುಂಬಾ ಬುದ್ಧಿ ಇತ್ತು, ಆದರೆ ಅಹಂಕಾರದಿಂದ ಸೀತೆಯನ್ನು ಕರೆದುಕೊಂಡು ಹೋದ. ಕೊನೆಗೆ ರಾಮ ಗೆದ್ದ. ಒಳ್ಳೆಯತನವೇ ಗೆಲ್ಲುತ್ತದೆ ಅನ್ನೋದು ಇದರ ಪಾಠ."
+},
+{
+"id": 14,
+"keys": [
+[
+"ramayana",
+"ramayan",
+"ರಾಮಾಯಣ"
+]
+],
+"en": "The Ramayana is the story of Prince Rama, his wife Sita, his brother Lakshmana and his friend Hanuman. It teaches us to be truthful, kind and brave. It was first told by the sage Valmiki.",
+"kn": "ರಾಮಾಯಣ ರಾಜಕುಮಾರ ರಾಮ, ಸೀತೆ, ಲಕ್ಷ್ಮಣ ಮತ್ತು ಹನುಮಂತನ ಕಥೆ. ಸತ್ಯ, ಕರುಣೆ ಮತ್ತು ಧೈರ್ಯದಿಂದ ಇರಬೇಕು ಅಂತ ಇದು ಕಲಿಸುತ್ತದೆ. ಇದನ್ನು ಮೊದಲು ವಾಲ್ಮೀಕಿ ಮಹರ್ಷಿ ಬರೆದರು."
+},
+{
+"id": 15,
+"keys": [
+[
+"ramayana",
+"ramayan",
+"ರಾಮಾಯಣ"
+],
+[
+"wrote",
+"write",
+"written",
+"author",
+"poet",
+"ಬರೆದ",
+"ಕವಿ"
+]
+],
+"en": "The Ramayana was written by the sage Valmiki, long, long ago, in Sanskrit. In Kannada, the poet Kuvempu wrote a famous Ramayana called Sri Ramayana Darshanam.",
+"kn": "ರಾಮಾಯಣವನ್ನು ಬಹಳ ಹಿಂದೆ ವಾಲ್ಮೀಕಿ ಮಹರ್ಷಿ ಸಂಸ್ಕೃತದಲ್ಲಿ ಬರೆದರು. ಕನ್ನಡದಲ್ಲಿ ಕುವೆಂಪು ಅವರು ಶ್ರೀ ರಾಮಾಯಣ ದರ್ಶನಂ ಅನ್ನೋ ಪ್ರಸಿದ್ಧ ಕಾವ್ಯ ಬರೆದರು."
+},
+{
+"id": 16,
+"keys": [
+[
+"valmiki",
+"ವಾಲ್ಮೀಕಿ"
+]
+],
+"en": "Valmiki was a wise sage who wrote the Ramayana. He is often called the first poet. Sita and her twin sons Lava and Kusha lived in his peaceful forest home for a while.",
+"kn": "ವಾಲ್ಮೀಕಿ ರಾಮಾಯಣ ಬರೆದ ಮಹರ್ಷಿ. ಅವರನ್ನು ಆದಿಕವಿ, ಅಂದರೆ ಮೊದಲ ಕವಿ ಅಂತ ಕರೆಯುತ್ತಾರೆ. ಸೀತೆ ಮತ್ತು ಅವಳ ಅವಳಿ ಮಕ್ಕಳು ಲವ ಕುಶ ಸ್ವಲ್ಪ ಕಾಲ ಅವರ ಆಶ್ರಮದಲ್ಲಿ ಇದ್ದರು."
+},
+{
+"id": 17,
+"keys": [
+[
+"squirrel",
+"ಅಳಿಲು",
+"ಅಳಿಲ"
+]
+],
+"en": "When Rama's friends were building a bridge to Lanka, a tiny squirrel helped by rolling in sand and carrying little stones. Rama gently stroked its back, and people say that is why squirrels have stripes. Even small help matters.",
+"kn": "ರಾಮನ ಸೈನ್ಯ ಲಂಕೆಗೆ ಸೇತುವೆ ಕಟ್ಟುವಾಗ ಒಂದು ಪುಟ್ಟ ಅಳಿಲು ಮರಳಲ್ಲಿ ಉರುಳಿ ಸಣ್ಣ ಕಲ್ಲುಗಳನ್ನು ತಂದು ಸಹಾಯ ಮಾಡಿತು. ರಾಮ ಪ್ರೀತಿಯಿಂದ ಅದರ ಬೆನ್ನು ಸವರಿದ, ಅದಕ್ಕೇ ಅಳಿಲಿಗೆ ಪಟ್ಟೆಗಳು ಇವೆ ಅಂತಾರೆ. ಚಿಕ್ಕ ಸಹಾಯವೂ ದೊಡ್ಡದೇ."
+},
+{
+"id": 18,
+"keys": [
+[
+"shabari",
+"sabari",
+"ಶಬರಿ"
+]
+],
+"en": "Shabari was an old lady who waited many years to meet Rama. She tasted each berry first to give him only the sweet ones. Rama happily ate them, because he cared about her love, not about rules.",
+"kn": "ಶಬರಿ ರಾಮನನ್ನು ನೋಡಲು ಅನೇಕ ವರ್ಷ ಕಾದ ಒಬ್ಬ ಅಜ್ಜಿ. ಸಿಹಿಯಾದ ಹಣ್ಣುಗಳನ್ನೇ ಕೊಡಲು ಪ್ರತಿ ಹಣ್ಣನ್ನು ರುಚಿ ನೋಡಿ ಕೊಟ್ಟಳು. ರಾಮ ಅವಳ ಪ್ರೀತಿಯನ್ನು ನೋಡಿ ಸಂತೋಷದಿಂದ ತಿಂದ."
+},
+{
+"id": 19,
+"keys": [
+[
+"krishna",
+"krishn",
+"kanha",
+"kanhaiya",
+"gopala",
+"ಕೃಷ್ಣ",
+"ಶ್ರೀಕೃಷ್ಣ",
+"ಗೋಪಾಲ"
+]
+],
+"en": "Krishna is a much loved Hindu god, and many Hindus believe he is an avatar of Lord Vishnu. As a child he was playful, loved butter and played the flute. When he grew up he gave wise advice, called the Bhagavad Gita.",
+"kn": "ಕೃಷ್ಣ ಎಲ್ಲರಿಗೂ ಇಷ್ಟವಾದ ಹಿಂದೂ ದೇವರು. ಅವನು ವಿಷ್ಣುವಿನ ಅವತಾರ ಅಂತ ಅನೇಕರು ನಂಬುತ್ತಾರೆ. ಚಿಕ್ಕವನಿದ್ದಾಗ ತುಂಟ, ಬೆಣ್ಣೆ ಅಂದರೆ ತುಂಬಾ ಇಷ್ಟ, ಕೊಳಲು ನುಡಿಸುತ್ತಿದ್ದ. ದೊಡ್ಡವನಾದ ಮೇಲೆ ಭಗವದ್ಗೀತೆ ಅನ್ನೋ ಜ್ಞಾನದ ಮಾತುಗಳನ್ನು ಹೇಳಿದ."
+},
+{
+"id": 20,
+"keys": [
+[
+"krishna",
+"krishn",
+"kanha",
+"kanhaiya",
+"gopala",
+"ಕೃಷ್ಣ",
+"ಶ್ರೀಕೃಷ್ಣ",
+"ಗೋಪಾಲ"
+],
+[
+"father",
+"dad",
+"daddy",
+"appa",
+"pita",
+"ತಂದೆ",
+"ಅಪ್ಪ"
+]
+],
+"en": "Krishna's father was Vasudeva. Krishna grew up in Gokula with Nanda, who loved him like his own son.",
+"kn": "ಕೃಷ್ಣನ ತಂದೆ ವಸುದೇವ. ಕೃಷ್ಣ ಗೋಕುಲದಲ್ಲಿ ನಂದಗೋಪನ ಮನೆಯಲ್ಲಿ ಬೆಳೆದ. ನಂದ ಅವನನ್ನು ಸ್ವಂತ ಮಗನಂತೆ ಪ್ರೀತಿಸಿದ."
+},
+{
+"id": 21,
+"keys": [
+[
+"krishna",
+"krishn",
+"kanha",
+"kanhaiya",
+"gopala",
+"ಕೃಷ್ಣ",
+"ಶ್ರೀಕೃಷ್ಣ",
+"ಗೋಪಾಲ"
+],
+[
+"mother",
+"mom",
+"mum",
+"mummy",
+"amma",
+"mata",
+"ತಾಯಿ",
+"ಅಮ್ಮ"
+]
+],
+"en": "Krishna was born to Devaki, and he was lovingly raised by Yashoda in Gokula. So Krishna had two mothers who loved him very much.",
+"kn": "ಕೃಷ್ಣನಿಗೆ ಜನ್ಮ ಕೊಟ್ಟವಳು ದೇವಕಿ. ಗೋಕುಲದಲ್ಲಿ ಅವನನ್ನು ಪ್ರೀತಿಯಿಂದ ಬೆಳೆಸಿದವಳು ಯಶೋದೆ. ಹಾಗಾಗಿ ಕೃಷ್ಣನಿಗೆ ಇಬ್ಬರು ಅಮ್ಮಂದಿರು."
+},
+{
+"id": 22,
+"keys": [
+[
+"krishna",
+"krishn",
+"kanha",
+"kanhaiya",
+"gopala",
+"ಕೃಷ್ಣ",
+"ಶ್ರೀಕೃಷ್ಣ",
+"ಗೋಪಾಲ"
+],
+[
+"born",
+"birth",
+"birthday",
+"birthplace",
+"ಹುಟ್ಟ",
+"ಜನನ",
+"ಜನ್ಮ"
+]
+],
+"en": "Krishna was born in Mathura, at midnight. His father Vasudeva carried baby Krishna in a basket across the Yamuna river to Gokula, where he would be safe. His birthday is Krishna Janmashtami.",
+"kn": "ಕೃಷ್ಣ ಮಥುರೆಯಲ್ಲಿ ಮಧ್ಯರಾತ್ರಿ ಹುಟ್ಟಿದ. ಅವನ ತಂದೆ ವಸುದೇವ ಪುಟ್ಟ ಕೃಷ್ಣನನ್ನು ಬುಟ್ಟಿಯಲ್ಲಿಟ್ಟು ಯಮುನಾ ನದಿ ದಾಟಿ ಗೋಕುಲಕ್ಕೆ ಕರೆದುಕೊಂಡು ಹೋದ. ಅವನ ಹುಟ್ಟುಹಬ್ಬ ಕೃಷ್ಣ ಜನ್ಮಾಷ್ಟಮಿ, ಗೋಕುಲಾಷ್ಟಮಿ."
+},
+{
+"id": 23,
+"keys": [
+[
+"krishna",
+"krishn",
+"kanha",
+"kanhaiya",
+"gopala",
+"ಕೃಷ್ಣ",
+"ಶ್ರೀಕೃಷ್ಣ",
+"ಗೋಪಾಲ"
+],
+[
+"butter",
+"makhan",
+"makkhan",
+"benne",
+"ಬೆಣ್ಣೆ"
+]
+],
+"en": "Little Krishna loved butter so much that he and his friends would sneak into homes and eat it from high pots. That is why he is lovingly called Makhan Chor, the butter thief. Mother Yashoda would pretend to be cross, but she always forgave him.",
+"kn": "ಪುಟ್ಟ ಕೃಷ್ಣನಿಗೆ ಬೆಣ್ಣೆ ಅಂದರೆ ತುಂಬಾ ಇಷ್ಟ. ಗೆಳೆಯರ ಜೊತೆ ಸೇರಿ ಎತ್ತರದಲ್ಲಿ ನೇತುಹಾಕಿದ್ದ ಮಡಕೆಯಿಂದ ಬೆಣ್ಣೆ ಕದ್ದು ತಿನ್ನುತ್ತಿದ್ದ. ಅದಕ್ಕೇ ಅವನನ್ನು ಬೆಣ್ಣೆ ಕಳ್ಳ ಅಂತ ಪ್ರೀತಿಯಿಂದ ಕರೆಯುತ್ತಾರೆ. ಯಶೋದೆ ಸುಮ್ಮನೆ ಕೋಪ ಮಾಡಿದ ಹಾಗೆ ಮಾಡಿ ಕ್ಷಮಿಸುತ್ತಿದ್ದಳು."
+},
+{
+"id": 24,
+"keys": [
+[
+"krishna",
+"krishn",
+"kanha",
+"kanhaiya",
+"gopala",
+"ಕೃಷ್ಣ",
+"ಶ್ರೀಕೃಷ್ಣ",
+"ಗೋಪಾಲ"
+],
+[
+"flute",
+"bansuri",
+"kolalu",
+"ಕೊಳಲು"
+]
+],
+"en": "Krishna played a bamboo flute called a bansuri. His music was so sweet that cows, birds and all the people of Gokula would stop to listen.",
+"kn": "ಕೃಷ್ಣ ಬಿದಿರಿನ ಕೊಳಲು ನುಡಿಸುತ್ತಿದ್ದ. ಅವನ ಸಂಗೀತ ಎಷ್ಟು ಸಿಹಿ ಅಂದರೆ ಹಸುಗಳು, ಹಕ್ಕಿಗಳು, ಗೋಕುಲದ ಜನರೆಲ್ಲಾ ನಿಂತು ಕೇಳುತ್ತಿದ್ದರು."
+},
+{
+"id": 25,
+"keys": [
+[
+"krishna",
+"krishn",
+"kanha",
+"kanhaiya",
+"gopala",
+"ಕೃಷ್ಣ",
+"ಶ್ರೀಕೃಷ್ಣ",
+"ಗೋಪಾಲ",
+"rama",
+"raam",
+"ram",
+"sriram",
+"shriram",
+"ramachandra",
+"ರಾಮ",
+"ಶ್ರೀರಾಮ",
+"vishnu",
+"narayana",
+"ವಿಷ್ಣು",
+"ನಾರಾಯಣ"
+],
+[
+"blue",
+"neela",
+"ನೀಲಿ",
+"ನೀಲ",
+"colour",
+"color",
+"ಬಣ್ಣ",
+"skin"
+]
+],
+"en": "Krishna, Rama and Vishnu are often shown with blue skin. Blue is the colour of the big sky and the deep ocean, so it shows that God is endless and everywhere.",
+"kn": "ಕೃಷ್ಣ, ರಾಮ, ವಿಷ್ಣುವನ್ನು ನೀಲಿ ಬಣ್ಣದಲ್ಲಿ ತೋರಿಸುತ್ತಾರೆ. ಆಕಾಶ ಮತ್ತು ಸಮುದ್ರದ ಬಣ್ಣ ನೀಲಿ. ದೇವರು ಆಕಾಶದಂತೆ ಎಲ್ಲೆಲ್ಲೂ ಇದ್ದಾನೆ ಅಂತ ಅದು ತೋರಿಸುತ್ತದೆ."
+},
+{
+"id": 26,
+"keys": [
+[
+"radha",
+"ರಾಧೆ",
+"ರಾಧಾ"
+]
+],
+"en": "Radha was Krishna's dearest friend in Vrindavan. Their friendship is a symbol of pure love and devotion, and they are often prayed to together as Radha Krishna.",
+"kn": "ರಾಧೆ ವೃಂದಾವನದಲ್ಲಿ ಕೃಷ್ಣನ ಅತ್ಯಂತ ಪ್ರೀತಿಯ ಗೆಳತಿ. ಅವರ ಸ್ನೇಹ ನಿಷ್ಕಲ್ಮಷ ಪ್ರೀತಿ ಮತ್ತು ಭಕ್ತಿಯ ಸಂಕೇತ. ರಾಧಾಕೃಷ್ಣ ಅಂತ ಇಬ್ಬರನ್ನೂ ಒಟ್ಟಿಗೆ ಪೂಜಿಸುತ್ತಾರೆ."
+},
+{
+"id": 27,
+"keys": [
+[
+"sudama",
+"kuchela",
+"ಸುದಾಮ",
+"ಕುಚೇಲ"
+]
+],
+"en": "Sudama was Krishna's poor childhood friend. He visited Krishna with only a small packet of beaten rice, avalakki, as a gift. Krishna ate it with joy and hugged him, showing that true friends care about love, not money.",
+"kn": "ಸುದಾಮ ಅಥವಾ ಕುಚೇಲ ಕೃಷ್ಣನ ಬಾಲ್ಯದ ಬಡ ಗೆಳೆಯ. ಕೃಷ್ಣನನ್ನು ನೋಡಲು ಒಂದು ಹಿಡಿ ಅವಲಕ್ಕಿ ಮಾತ್ರ ತಂದ. ಕೃಷ್ಣ ಅದನ್ನು ಖುಷಿಯಿಂದ ತಿಂದು ಅವನನ್ನು ಅಪ್ಪಿಕೊಂಡ. ನಿಜವಾದ ಸ್ನೇಹಕ್ಕೆ ಹಣ ಮುಖ್ಯ ಅಲ್ಲ."
+},
+{
+"id": 28,
+"keys": [
+[
+"krishna",
+"krishn",
+"kanha",
+"kanhaiya",
+"gopala",
+"ಕೃಷ್ಣ",
+"ಶ್ರೀಕೃಷ್ಣ",
+"ಗೋಪಾಲ"
+],
+[
+"brother",
+"sibling",
+"ತಮ್ಮ",
+"ಅಣ್ಣ",
+"ಸಹೋದರ",
+"balarama",
+"balaram",
+"ಬಲರಾಮ"
+]
+],
+"en": "Krishna's elder brother was Balarama. He was very strong and carried a plough. The two brothers grew up together in Gokula and loved each other very much.",
+"kn": "ಕೃಷ್ಣನ ಅಣ್ಣ ಬಲರಾಮ. ಅವನು ತುಂಬಾ ಬಲಶಾಲಿ, ಕೈಯಲ್ಲಿ ನೇಗಿಲು ಹಿಡಿದಿರುತ್ತಾನೆ. ಇಬ್ಬರೂ ಗೋಕುಲದಲ್ಲಿ ಒಟ್ಟಿಗೆ ಬೆಳೆದರು."
+},
+{
+"id": 29,
+"keys": [
+[
+"govardhan",
+"govardhana",
+"govardhanagiri",
+"ಗೋವರ್ಧನ"
+]
+],
+"en": "Once a huge rainstorm came to Gokula. Krishna lifted Govardhan hill on his little finger like an umbrella, and all the people and cows stayed dry under it for seven days.",
+"kn": "ಒಮ್ಮೆ ಗೋಕುಲದಲ್ಲಿ ಭಾರಿ ಮಳೆ ಬಂತು. ಕೃಷ್ಣ ಗೋವರ್ಧನ ಬೆಟ್ಟವನ್ನು ತನ್ನ ಕಿರುಬೆರಳಲ್ಲಿ ಕೊಡೆಯಂತೆ ಎತ್ತಿ ಹಿಡಿದ. ಜನರು, ಹಸುಗಳು ಏಳು ದಿನ ಅದರ ಕೆಳಗೆ ಸುರಕ್ಷಿತವಾಗಿ ಇದ್ದರು."
+},
+{
+"id": 30,
+"keys": [
+[
+"krishna",
+"krishn",
+"kanha",
+"kanhaiya",
+"gopala",
+"ಕೃಷ್ಣ",
+"ಶ್ರೀಕೃಷ್ಣ",
+"ಗೋಪಾಲ"
+],
+[
+"udupi",
+"ಉಡುಪಿ"
+]
+],
+"en": "Udupi in Karnataka has a famous Krishna temple started by Sri Madhvacharya. The saint poet Kanakadasa prayed outside, and people say Krishna turned around to see him through a small window, now called Kanakana Kindi.",
+"kn": "ಉಡುಪಿಯಲ್ಲಿ ಶ್ರೀ ಮಧ್ವಾಚಾರ್ಯರು ಸ್ಥಾಪಿಸಿದ ಪ್ರಸಿದ್ಧ ಕೃಷ್ಣ ದೇವಸ್ಥಾನ ಇದೆ. ಕನಕದಾಸರು ಹೊರಗೆ ನಿಂತು ಪ್ರಾರ್ಥಿಸಿದಾಗ ಕೃಷ್ಣ ತಿರುಗಿ ಕಿಟಕಿಯಿಂದ ದರ್ಶನ ಕೊಟ್ಟ ಅಂತ ಕಥೆ. ಆ ಕಿಟಕಿಗೆ ಕನಕನ ಕಿಂಡಿ ಅಂತಾರೆ."
+},
+{
+"id": 31,
+"keys": [
+[
+"gita",
+"geeta",
+"geetha",
+"gitopadesha",
+"ಗೀತೆ",
+"ಗೀತಾ",
+"ಭಗವದ್ಗೀತೆ"
+]
+],
+"en": "The Bhagavad Gita is the advice Krishna gave to his friend Arjuna before a big battle. He taught him to do his duty well, to be brave, and not to worry too much about the result.",
+"kn": "ಭಗವದ್ಗೀತೆ ಕೃಷ್ಣ ಯುದ್ಧಕ್ಕೆ ಮುಂಚೆ ಗೆಳೆಯ ಅರ್ಜುನನಿಗೆ ಹೇಳಿದ ಬುದ್ಧಿಮಾತು. ನಿನ್ನ ಕೆಲಸವನ್ನು ಚೆನ್ನಾಗಿ ಮಾಡು, ಧೈರ್ಯವಾಗಿರು, ಫಲದ ಬಗ್ಗೆ ಹೆಚ್ಚು ಚಿಂತೆ ಮಾಡಬೇಡ ಅಂತ ಕಲಿಸಿದ."
+},
+{
+"id": 32,
+"keys": [
+[
+"mahabharata",
+"mahabharat",
+"ಮಹಾಭಾರತ"
+]
+],
+"en": "The Mahabharata is a very long story about two families of cousins, the Pandavas and the Kauravas. Krishna helped the five Pandava brothers, and the story teaches us about truth, friendship and doing the right thing.",
+"kn": "ಮಹಾಭಾರತ ಪಾಂಡವರು ಮತ್ತು ಕೌರವರು ಅನ್ನೋ ದಾಯಾದಿಗಳ ದೊಡ್ಡ ಕಥೆ. ಕೃಷ್ಣ ಐದು ಪಾಂಡವ ಸಹೋದರರಿಗೆ ಸಹಾಯ ಮಾಡಿದ. ಸತ್ಯ, ಸ್ನೇಹ ಮತ್ತು ಸರಿಯಾದ ದಾರಿಯ ಬಗ್ಗೆ ಈ ಕಥೆ ಕಲಿಸುತ್ತದೆ."
+},
+{
+"id": 33,
+"keys": [
+[
+"mahabharata",
+"mahabharat",
+"ಮಹಾಭಾರತ"
+],
+[
+"wrote",
+"write",
+"written",
+"author",
+"poet",
+"ಬರೆದ",
+"ಕವಿ"
+]
+],
+"en": "The Mahabharata was told by the sage Vyasa. Stories say Lord Ganesha wrote it all down as Vyasa spoke, without stopping even once. In Kannada, the poet Kumaravyasa wrote a beloved version.",
+"kn": "ಮಹಾಭಾರತವನ್ನು ವ್ಯಾಸ ಮಹರ್ಷಿ ಹೇಳಿದರು, ಗಣೇಶ ನಿಲ್ಲದೆ ಬರೆದುಕೊಂಡ ಅಂತ ಕಥೆ. ಕನ್ನಡದಲ್ಲಿ ಕುಮಾರವ್ಯಾಸ ಕರ್ಣಾಟ ಭಾರತ ಕಥಾಮಂಜರಿ ಬರೆದರು."
+},
+{
+"id": 34,
+"keys": [
+[
+"pandava",
+"pandavas",
+"ಪಾಂಡವ"
+]
+],
+"en": "The Pandavas were five brothers: Yudhishthira, who always told the truth, strong Bhima, the archer Arjuna, and the twins Nakula and Sahadeva. Their mother was Kunti.",
+"kn": "ಪಾಂಡವರು ಐದು ಜನ ಸಹೋದರರು: ಸತ್ಯವನ್ನೇ ಹೇಳುವ ಧರ್ಮರಾಯ, ಬಲಶಾಲಿ ಭೀಮ, ಬಿಲ್ಲುಗಾರ ಅರ್ಜುನ, ಮತ್ತು ಅವಳಿ ನಕುಲ ಸಹದೇವ. ಅವರ ತಾಯಿ ಕುಂತಿ."
+},
+{
+"id": 35,
+"keys": [
+[
+"arjuna",
+"arjun",
+"ಅರ್ಜುನ"
+]
+],
+"en": "Arjuna was one of the five Pandava brothers and the best archer of his time. Krishna was his close friend and drove his chariot. Once, he aimed only at a bird's eye, showing how well he could focus.",
+"kn": "ಅರ್ಜುನ ಐದು ಪಾಂಡವರಲ್ಲಿ ಒಬ್ಬ, ಅವನ ಕಾಲದ ಶ್ರೇಷ್ಠ ಬಿಲ್ಲುಗಾರ. ಕೃಷ್ಣ ಅವನ ಆಪ್ತ ಗೆಳೆಯ, ಅವನ ರಥ ಓಡಿಸಿದ. ಗುರಿ ಇಡುವಾಗ ಅರ್ಜುನನಿಗೆ ಹಕ್ಕಿಯ ಕಣ್ಣು ಮಾತ್ರ ಕಾಣುತ್ತಿತ್ತು."
+},
+{
+"id": 36,
+"keys": [
+[
+"bhima",
+"bheema",
+"ಭೀಮ"
+]
+],
+"en": "Bhima was the strongest of the five Pandava brothers. He loved food very much and was also a very good cook. He always protected his family.",
+"kn": "ಭೀಮ ಐದು ಪಾಂಡವರಲ್ಲಿ ಅತ್ಯಂತ ಬಲಶಾಲಿ. ಅವನಿಗೆ ಊಟ ಅಂದರೆ ತುಂಬಾ ಇಷ್ಟ, ಒಳ್ಳೆಯ ಅಡುಗೆಯವನೂ ಹೌದು. ಯಾವಾಗಲೂ ಕುಟುಂಬವನ್ನು ಕಾಪಾಡುತ್ತಿದ್ದ."
+},
+{
+"id": 37,
+"keys": [
+[
+"vishnu",
+"narayana",
+"ವಿಷ್ಣು",
+"ನಾರಾಯಣ"
+]
+],
+"en": "Vishnu is the Hindu god who protects and looks after the world. He rests on a big serpent called Adishesha in the ocean of milk, with Goddess Lakshmi beside him. Whenever the world needs help, he comes down in a new form called an avatar.",
+"kn": "ವಿಷ್ಣು ಜಗತ್ತನ್ನು ಕಾಪಾಡುವ ಹಿಂದೂ ದೇವರು. ಹಾಲಿನ ಸಮುದ್ರದಲ್ಲಿ ಆದಿಶೇಷನ ಮೇಲೆ ಮಲಗಿರುತ್ತಾನೆ, ಪಕ್ಕದಲ್ಲಿ ಲಕ್ಷ್ಮಿ ಇರುತ್ತಾಳೆ. ಜಗತ್ತಿಗೆ ಕಷ್ಟ ಬಂದಾಗ ಹೊಸ ರೂಪದಲ್ಲಿ ಬರುತ್ತಾನೆ, ಅದಕ್ಕೆ ಅವತಾರ ಅಂತಾರೆ."
+},
+{
+"id": 38,
+"keys": [
+[
+"vishnu",
+"narayana",
+"ವಿಷ್ಣು",
+"ನಾರಾಯಣ",
+"avatar",
+"avatara",
+"avtar",
+"dashavatara",
+"dasavatara",
+"incarnation",
+"ಅವತಾರ",
+"ದಶಾವತಾರ"
+],
+[
+"avatar",
+"avatara",
+"avtar",
+"dashavatara",
+"dasavatara",
+"incarnation",
+"ಅವತಾರ",
+"ದಶಾವತಾರ"
+]
+],
+"en": "Vishnu has ten famous avatars, called the Dashavatara: Matsya the fish, Kurma the turtle, Varaha the boar, Narasimha the lion man, Vamana the small boy, Parashurama, Rama, Krishna, Buddha or Balarama in some lists, and Kalki who is yet to come.",
+"kn": "ವಿಷ್ಣುವಿಗೆ ಹತ್ತು ಪ್ರಸಿದ್ಧ ಅವತಾರಗಳು, ಅವಕ್ಕೆ ದಶಾವತಾರ ಅಂತಾರೆ: ಮತ್ಸ್ಯ ಅಂದರೆ ಮೀನು, ಕೂರ್ಮ ಅಂದರೆ ಆಮೆ, ವರಾಹ, ನರಸಿಂಹ, ವಾಮನ, ಪರಶುರಾಮ, ರಾಮ, ಕೃಷ್ಣ, ಬುದ್ಧ ಅಥವಾ ಬಲರಾಮ, ಮತ್ತು ಇನ್ನೂ ಬರಬೇಕಾದ ಕಲ್ಕಿ."
+},
+{
+"id": 39,
+"keys": [
+[
+"narasimha",
+"narasimma",
+"narsimha",
+"prahlada",
+"prahlad",
+"ನರಸಿಂಹ",
+"ಪ್ರಹ್ಲಾದ"
+]
+],
+"en": "Prahlada was a little boy who loved Lord Vishnu with all his heart, even when his proud father did not like it. Vishnu came as Narasimha, half lion and half man, to protect him. It teaches that faith and goodness keep us safe.",
+"kn": "ಪ್ರಹ್ಲಾದ ವಿಷ್ಣುವನ್ನು ಮನಸಾರೆ ಪ್ರೀತಿಸುತ್ತಿದ್ದ ಪುಟ್ಟ ಹುಡುಗ, ಅವನ ಅಹಂಕಾರಿ ತಂದೆಗೆ ಅದು ಇಷ್ಟವಿರಲಿಲ್ಲ. ಅವನನ್ನು ಕಾಪಾಡಲು ವಿಷ್ಣು ಅರ್ಧ ಸಿಂಹ ಅರ್ಧ ಮನುಷ್ಯನಾದ ನರಸಿಂಹನಾಗಿ ಬಂದ. ನಂಬಿಕೆ ಮತ್ತು ಒಳ್ಳೆಯತನ ನಮ್ಮನ್ನು ಕಾಪಾಡುತ್ತದೆ."
+},
+{
+"id": 40,
+"keys": [
+[
+"vamana",
+"ವಾಮನ",
+"bali",
+"ಬಲಿ"
+]
+],
+"en": "Vamana was Vishnu as a small boy. He asked King Bali for just three steps of land, then grew huge and covered the earth and sky in two steps. Bali humbly offered his own head for the third step, and Vishnu blessed him.",
+"kn": "ವಾಮನ ಪುಟ್ಟ ಹುಡುಗನ ರೂಪದ ವಿಷ್ಣು. ಬಲಿ ಚಕ್ರವರ್ತಿಯ ಬಳಿ ಮೂರು ಹೆಜ್ಜೆ ಜಾಗ ಕೇಳಿದ. ನಂತರ ದೊಡ್ಡವನಾಗಿ ಎರಡು ಹೆಜ್ಜೆಯಲ್ಲಿ ಭೂಮಿ ಆಕಾಶ ಅಳೆದ. ಮೂರನೇ ಹೆಜ್ಜೆಗೆ ಬಲಿ ವಿನಯದಿಂದ ತನ್ನ ತಲೆ ಕೊಟ್ಟ, ವಿಷ್ಣು ಅವನನ್ನು ಆಶೀರ್ವದಿಸಿದ."
+},
+{
+"id": 41,
+"keys": [
+[
+"garuda",
+"ಗರುಡ"
+]
+],
+"en": "Garuda is a giant, mighty eagle who carries Lord Vishnu wherever he goes. He is known for his speed and loyalty.",
+"kn": "ಗರುಡ ವಿಷ್ಣುವನ್ನು ಹೊತ್ತು ಹಾರುವ ದೊಡ್ಡ ಹದ್ದು. ಅವನು ವೇಗ ಮತ್ತು ನಿಷ್ಠೆಗೆ ಹೆಸರಾದವನು."
+},
+{
+"id": 42,
+"keys": [
+[
+"shiva",
+"shiv",
+"shankara",
+"mahadeva",
+"ಶಿವ",
+"ಶಂಕರ",
+"ಮಹಾದೇವ",
+"ಈಶ್ವರ"
+]
+],
+"en": "Shiva is an important Hindu god. He sits calmly on Mount Kailasa, has a snake around his neck, a crescent moon in his hair, and holds a trident. He is also called Nataraja, the lord of dance.",
+"kn": "ಶಿವ ಮುಖ್ಯವಾದ ಹಿಂದೂ ದೇವರು. ಕೈಲಾಸ ಪರ್ವತದಲ್ಲಿ ಶಾಂತವಾಗಿ ಕುಳಿತಿರುತ್ತಾನೆ, ಕುತ್ತಿಗೆಯಲ್ಲಿ ಹಾವು, ತಲೆಯಲ್ಲಿ ಚಂದ್ರ, ಕೈಯಲ್ಲಿ ತ್ರಿಶೂಲ. ಅವನನ್ನು ನಟರಾಜ, ಅಂದರೆ ನೃತ್ಯದ ರಾಜ ಅಂತಲೂ ಕರೆಯುತ್ತಾರೆ."
+},
+{
+"id": 43,
+"keys": [
+[
+"shiva",
+"shiv",
+"shankara",
+"mahadeva",
+"ಶಿವ",
+"ಶಂಕರ",
+"ಮಹಾದೇವ",
+"ಈಶ್ವರ"
+],
+[
+"wife",
+"married",
+"marry",
+"ಹೆಂಡತಿ",
+"ಪತ್ನಿ",
+"ಮದುವೆ",
+"parvati",
+"ಪಾರ್ವತಿ"
+]
+],
+"en": "Shiva's wife is Goddess Parvati. Their children are Ganesha and Kartikeya, who is called Subramanya in Karnataka.",
+"kn": "ಶಿವನ ಹೆಂಡತಿ ಪಾರ್ವತಿ. ಅವರ ಮಕ್ಕಳು ಗಣೇಶ ಮತ್ತು ಕಾರ್ತಿಕೇಯ. ಕರ್ನಾಟಕದಲ್ಲಿ ಕಾರ್ತಿಕೇಯನನ್ನು ಸುಬ್ರಹ್ಮಣ್ಯ ಅಂತ ಕರೆಯುತ್ತೇವೆ."
+},
+{
+"id": 44,
+"keys": [
+[
+"shiva",
+"shiv",
+"shankara",
+"mahadeva",
+"ಶಿವ",
+"ಶಂಕರ",
+"ಮಹಾದೇವ",
+"ಈಶ್ವರ"
+],
+[
+"ganga",
+"river",
+"hair",
+"ಗಂಗೆ",
+"ಗಂಗಾ",
+"ಜಟೆ",
+"ಕೂದಲ"
+]
+],
+"en": "When the river Ganga came down from the sky, she was so strong she could flood the earth. Shiva caught her gently in his long hair and let her flow out softly, so the river could help everyone.",
+"kn": "ಗಂಗೆ ಆಕಾಶದಿಂದ ಇಳಿದು ಬಂದಾಗ ಅವಳ ರಭಸಕ್ಕೆ ಭೂಮಿ ಮುಳುಗಬಹುದಿತ್ತು. ಶಿವ ಅವಳನ್ನು ತನ್ನ ಜಟೆಯಲ್ಲಿ ಹಿಡಿದು ನಿಧಾನವಾಗಿ ಹರಿಯಲು ಬಿಟ್ಟ. ಹಾಗಾಗಿ ಗಂಗಾ ನದಿ ಎಲ್ಲರಿಗೂ ನೀರು ಕೊಡುತ್ತಾಳೆ."
+},
+{
+"id": 45,
+"keys": [
+[
+"nandi",
+"ನಂದಿ",
+"ಬಸವ"
+]
+],
+"en": "Nandi is the gentle bull who carries Lord Shiva and guards his home. In Shiva temples, Nandi sits facing Shiva, and people whisper their wishes in his ear.",
+"kn": "ನಂದಿ ಶಿವನನ್ನು ಹೊರುವ ಮತ್ತು ಅವನ ಮನೆ ಕಾಯುವ ಸೌಮ್ಯ ಬಸವ. ಶಿವನ ದೇವಸ್ಥಾನದಲ್ಲಿ ನಂದಿ ಶಿವನ ಕಡೆ ಮುಖ ಮಾಡಿ ಕುಳಿತಿರುತ್ತಾನೆ, ಜನ ಅವನ ಕಿವಿಯಲ್ಲಿ ತಮ್ಮ ಆಸೆ ಹೇಳುತ್ತಾರೆ."
+},
+{
+"id": 46,
+"keys": [
+[
+"ganesha",
+"ganesh",
+"ganapati",
+"ganapathi",
+"ganpati",
+"vinayaka",
+"ಗಣೇಶ",
+"ಗಣಪತಿ",
+"ಗಣಪ",
+"ವಿನಾಯಕ"
+]
+],
+"en": "Ganesha is the elephant headed god, son of Shiva and Parvati. He is the god of wisdom and new beginnings, so people pray to him first before starting anything. He loves modaks and rides a little mouse.",
+"kn": "ಗಣೇಶ ಆನೆ ಮುಖದ ದೇವರು, ಶಿವ ಪಾರ್ವತಿಯರ ಮಗ. ಬುದ್ಧಿ ಮತ್ತು ಶುಭ ಆರಂಭದ ದೇವರು, ಅದಕ್ಕೇ ಯಾವುದೇ ಕೆಲಸಕ್ಕೆ ಮುಂಚೆ ಮೊದಲು ಅವನನ್ನೇ ಪೂಜಿಸುತ್ತಾರೆ. ಅವನಿಗೆ ಮೋದಕ ಇಷ್ಟ, ಇಲಿಯ ಮೇಲೆ ಸವಾರಿ ಮಾಡುತ್ತಾನೆ."
+},
+{
+"id": 47,
+"keys": [
+[
+"ganesha",
+"ganesh",
+"ganapati",
+"ganapathi",
+"ganpati",
+"vinayaka",
+"ಗಣೇಶ",
+"ಗಣಪತಿ",
+"ಗಣಪ",
+"ವಿನಾಯಕ"
+],
+[
+"elephant",
+"head",
+"trunk",
+"ಆನೆ",
+"ತಲೆ",
+"ಸೊಂಡಿಲು"
+]
+],
+"en": "The story says Parvati made little Ganesha and asked him to guard the door. Shiva did not know him, and there was a mix up. To make things right, Shiva gave Ganesha an elephant's head and made him the first god to be prayed to.",
+"kn": "ಪಾರ್ವತಿ ಪುಟ್ಟ ಗಣೇಶನನ್ನು ಮಾಡಿ ಬಾಗಿಲು ಕಾಯಲು ಹೇಳಿದಳು. ಶಿವನಿಗೆ ಅವನ ಪರಿಚಯ ಇರಲಿಲ್ಲ, ಹಾಗಾಗಿ ಒಂದು ಗೊಂದಲ ಆಯಿತು. ಅದನ್ನು ಸರಿಪಡಿಸಲು ಶಿವ ಗಣೇಶನಿಗೆ ಆನೆಯ ತಲೆ ಕೊಟ್ಟು, ಎಲ್ಲರಿಗಿಂತ ಮೊದಲು ಪೂಜೆ ಪಡೆಯುವ ದೇವರನ್ನಾಗಿ ಮಾಡಿದ."
+},
+{
+"id": 48,
+"keys": [
+[
+"ganesha",
+"ganesh",
+"ganapati",
+"ganapathi",
+"ganpati",
+"vinayaka",
+"ಗಣೇಶ",
+"ಗಣಪತಿ",
+"ಗಣಪ",
+"ವಿನಾಯಕ"
+],
+[
+"mouse",
+"rat",
+"vahana",
+"ride",
+"vehicle",
+"ಇಲಿ",
+"ಮೂಷಿಕ",
+"ವಾಹನ"
+]
+],
+"en": "Ganesha rides a little mouse called Mooshika. It shows that even the biggest god and the smallest creature can be best friends, and that a clever mind can go anywhere.",
+"kn": "ಗಣೇಶನ ವಾಹನ ಮೂಷಿಕ ಅನ್ನೋ ಪುಟ್ಟ ಇಲಿ. ದೊಡ್ಡ ದೇವರು ಮತ್ತು ಚಿಕ್ಕ ಜೀವಿ ಒಳ್ಳೆಯ ಗೆಳೆಯರಾಗಬಹುದು ಅಂತ ಇದು ತೋರಿಸುತ್ತದೆ."
+},
+{
+"id": 49,
+"keys": [
+[
+"subramanya",
+"subrahmanya",
+"kartikeya",
+"karthikeya",
+"murugan",
+"skanda",
+"ಸುಬ್ರಹ್ಮಣ್ಯ",
+"ಕಾರ್ತಿಕೇಯ",
+"ಷಣ್ಮುಖ"
+]
+],
+"en": "Kartikeya, called Subramanya in Karnataka and Murugan in Tamil Nadu, is Ganesha's brother. He rides a beautiful peacock and is a brave leader. Kukke Subramanya is his famous temple in Karnataka.",
+"kn": "ಕಾರ್ತಿಕೇಯ ಅಥವಾ ಸುಬ್ರಹ್ಮಣ್ಯ ಗಣೇಶನ ಸಹೋದರ. ಅವನು ನವಿಲಿನ ಮೇಲೆ ಸವಾರಿ ಮಾಡುತ್ತಾನೆ, ಧೈರ್ಯಶಾಲಿ ನಾಯಕ. ಕರ್ನಾಟಕದಲ್ಲಿ ಕುಕ್ಕೆ ಸುಬ್ರಹ್ಮಣ್ಯ ಅವನ ಪ್ರಸಿದ್ಧ ದೇವಸ್ಥಾನ."
+},
+{
+"id": 50,
+"keys": [
+[
+"ganesha",
+"ganesh",
+"ganapati",
+"ganapathi",
+"ganpati",
+"ಗಣೇಶ",
+"ಗಣಪತಿ",
+"ಗಣಪ"
+],
+[
+"race",
+"world",
+"circle",
+"mango",
+"fruit",
+"ಸುತ್ತ",
+"ಪ್ರದಕ್ಷಿಣೆ",
+"ಹಣ್ಣು"
+]
+],
+"en": "Ganesha and Kartikeya once raced around the world for a special fruit. Kartikeya flew off on his peacock, but Ganesha simply walked around his parents, saying they were his whole world. He won the fruit.",
+"kn": "ಒಮ್ಮೆ ಒಂದು ವಿಶೇಷ ಹಣ್ಣಿಗಾಗಿ ಗಣೇಶ ಮತ್ತು ಕಾರ್ತಿಕೇಯ ಜಗತ್ತನ್ನು ಸುತ್ತುವ ಸ್ಪರ್ಧೆ ಮಾಡಿದರು. ಕಾರ್ತಿಕೇಯ ನವಿಲಿನ ಮೇಲೆ ಹಾರಿ ಹೋದ. ಗಣೇಶ ಅಪ್ಪ ಅಮ್ಮನೇ ನನ್ನ ಜಗತ್ತು ಅಂತ ಅವರನ್ನು ಸುತ್ತಿ ಹಣ್ಣು ಗೆದ್ದ."
+},
+{
+"id": 51,
+"keys": [
+[
+"brahma",
+"ಬ್ರಹ್ಮ"
+]
+],
+"en": "Brahma is the Hindu god of creation. He has four faces looking in four directions, and his wife is Saraswati, the goddess of learning.",
+"kn": "ಬ್ರಹ್ಮ ಸೃಷ್ಟಿಯ ದೇವರು. ಅವನಿಗೆ ನಾಲ್ಕು ದಿಕ್ಕಿಗೆ ನೋಡುವ ನಾಲ್ಕು ಮುಖಗಳು. ಅವನ ಹೆಂಡತಿ ವಿದ್ಯೆಯ ದೇವತೆ ಸರಸ್ವತಿ."
+},
+{
+"id": 52,
+"keys": [
+[
+"saraswati",
+"saraswathi",
+"sarasvati",
+"ಸರಸ್ವತಿ"
+]
+],
+"en": "Saraswati is the goddess of learning, music and art. She wears white, sits on a lotus, plays the veena, and has a swan. Children pray to her before studies.",
+"kn": "ಸರಸ್ವತಿ ವಿದ್ಯೆ, ಸಂಗೀತ ಮತ್ತು ಕಲೆಯ ದೇವತೆ. ಬಿಳಿ ಬಟ್ಟೆ ತೊಟ್ಟು, ಕಮಲದ ಮೇಲೆ ಕುಳಿತು ವೀಣೆ ನುಡಿಸುತ್ತಾಳೆ, ಅವಳ ಜೊತೆ ಹಂಸ ಇರುತ್ತದೆ. ಮಕ್ಕಳು ಓದುವ ಮುಂಚೆ ಅವಳನ್ನು ಪ್ರಾರ್ಥಿಸುತ್ತಾರೆ."
+},
+{
+"id": 53,
+"keys": [
+[
+"lakshmi",
+"laxmi",
+"ಲಕ್ಷ್ಮಿ",
+"ಲಕ್ಷ್ಮೀ"
+]
+],
+"en": "Lakshmi is the goddess of wealth, good fortune and happiness, and the wife of Lord Vishnu. She sits on a pink lotus. On Deepavali, people light lamps to welcome her into their homes.",
+"kn": "ಲಕ್ಷ್ಮಿ ಸಂಪತ್ತು, ಅದೃಷ್ಟ ಮತ್ತು ಸಂತೋಷದ ದೇವತೆ, ವಿಷ್ಣುವಿನ ಹೆಂಡತಿ. ಗುಲಾಬಿ ಕಮಲದ ಮೇಲೆ ಕುಳಿತಿರುತ್ತಾಳೆ. ದೀಪಾವಳಿಯಲ್ಲಿ ಅವಳನ್ನು ಮನೆಗೆ ಸ್ವಾಗತಿಸಲು ದೀಪ ಹಚ್ಚುತ್ತೇವೆ."
+},
+{
+"id": 54,
+"keys": [
+[
+"durga",
+"ದುರ್ಗೆ",
+"ದುರ್ಗಾ"
+]
+],
+"en": "Durga is a powerful mother goddess who rides a lion and has many arms. She protects good people from evil. She is worshipped during Navaratri and Dasara.",
+"kn": "ದುರ್ಗೆ ಸಿಂಹದ ಮೇಲೆ ಸವಾರಿ ಮಾಡುವ, ಅನೇಕ ಕೈಗಳಿರುವ ಶಕ್ತಿಶಾಲಿ ತಾಯಿ ದೇವತೆ. ಒಳ್ಳೆಯವರನ್ನು ಕೆಟ್ಟದ್ದರಿಂದ ಕಾಪಾಡುತ್ತಾಳೆ. ನವರಾತ್ರಿ, ದಸರಾದಲ್ಲಿ ಅವಳನ್ನು ಪೂಜಿಸುತ್ತೇವೆ."
+},
+{
+"id": 55,
+"keys": [
+[
+"chamundi",
+"chamundeshwari",
+"ಚಾಮುಂಡಿ",
+"ಚಾಮುಂಡೇಶ್ವರಿ"
+]
+],
+"en": "Chamundeshwari is a form of Goddess Durga. Her temple is on Chamundi Hill in Mysuru, and she is the special goddess of the Mysuru Dasara festival.",
+"kn": "ಚಾಮುಂಡೇಶ್ವರಿ ದುರ್ಗೆಯ ಒಂದು ರೂಪ. ಅವಳ ದೇವಸ್ಥಾನ ಮೈಸೂರಿನ ಚಾಮುಂಡಿ ಬೆಟ್ಟದಲ್ಲಿ ಇದೆ. ಮೈಸೂರು ದಸರಾ ಅವಳ ಹಬ್ಬ."
+},
+{
+"id": 56,
+"keys": [
+[
+"god",
+"gods",
+"devaru",
+"bhagavan",
+"ದೇವರು",
+"ದೇವರ",
+"ದೇವತೆ"
+],
+[
+"many",
+"number",
+"ಎಷ್ಟು"
+]
+],
+"en": "Hinduism has many gods and goddesses with different stories. Many Hindus believe they are all forms of one God, just like one person can be a mother, a teacher and a friend.",
+"kn": "ಹಿಂದೂ ಧರ್ಮದಲ್ಲಿ ಅನೇಕ ದೇವರು ದೇವತೆಯರು ಇದ್ದಾರೆ. ಅವರೆಲ್ಲಾ ಒಬ್ಬನೇ ದೇವರ ಬೇರೆ ಬೇರೆ ರೂಪಗಳು ಅಂತ ಅನೇಕರು ನಂಬುತ್ತಾರೆ. ಒಬ್ಬರೇ ಅಮ್ಮ, ಟೀಚರ್, ಗೆಳತಿ ಆಗಬಹುದಲ್ಲಾ, ಹಾಗೆ."
+},
+{
+"id": 57,
+"keys": [
+[
+"om",
+"aum",
+"ಓಂ"
+]
+],
+"en": "Om is a sacred sound in Hinduism, Buddhism and Jainism. People chant it slowly to feel calm, and many believe it is the sound of the whole universe.",
+"kn": "ಓಂ ಒಂದು ಪವಿತ್ರ ಶಬ್ದ. ಶಾಂತವಾಗಿರಲು ಜನ ಅದನ್ನು ನಿಧಾನವಾಗಿ ಜಪಿಸುತ್ತಾರೆ. ಇಡೀ ವಿಶ್ವದ ಶಬ್ದ ಅಂತ ಅನೇಕರು ನಂಬುತ್ತಾರೆ."
+},
+{
+"id": 58,
+"keys": [
+[
+"diwali",
+"deepavali",
+"divali",
+"ದೀಪಾವಳಿ"
+]
+],
+"en": "Deepavali is the festival of lights. People light diyas, make rangoli, wear new clothes, share sweets and pray to Goddess Lakshmi. It celebrates light winning over darkness.",
+"kn": "ದೀಪಾವಳಿ ಬೆಳಕಿನ ಹಬ್ಬ. ದೀಪ ಹಚ್ಚಿ, ರಂಗೋಲಿ ಹಾಕಿ, ಹೊಸ ಬಟ್ಟೆ ತೊಟ್ಟು, ಸಿಹಿ ಹಂಚಿ ಲಕ್ಷ್ಮಿ ಪೂಜೆ ಮಾಡುತ್ತೇವೆ. ಕತ್ತಲೆಯ ಮೇಲೆ ಬೆಳಕಿನ ಗೆಲುವಿನ ಹಬ್ಬ."
+},
+{
+"id": 59,
+"keys": [
+[
+"holi",
+"ಹೋಳಿ"
+]
+],
+"en": "Holi is the festival of colours that welcomes spring. People play with coloured powder, laugh, hug and share sweets. It reminds us of Prahlada's story and of Krishna's playful fun.",
+"kn": "ಹೋಳಿ ವಸಂತ ಕಾಲವನ್ನು ಸ್ವಾಗತಿಸುವ ಬಣ್ಣಗಳ ಹಬ್ಬ. ಬಣ್ಣ ಎರಚಿ, ನಕ್ಕು, ಸಿಹಿ ಹಂಚಿಕೊಳ್ಳುತ್ತಾರೆ. ಪ್ರಹ್ಲಾದನ ಕಥೆ ಮತ್ತು ಕೃಷ್ಣನ ಆಟಗಳನ್ನು ನೆನಪಿಸುತ್ತದೆ."
+},
+{
+"id": 60,
+"keys": [
+[
+"ugadi",
+"yugadi",
+"ಯುಗಾದಿ",
+"ಉಗಾದಿ"
+]
+],
+"en": "Ugadi is the Kannada New Year. People eat bevu bella, neem and jaggery together, to remember that life has both bitter and sweet days. Homes are decorated with mango leaves, and obbattu is made.",
+"kn": "ಯುಗಾದಿ ಕನ್ನಡಿಗರ ಹೊಸ ವರ್ಷ. ಜೀವನದಲ್ಲಿ ಕಹಿ ಸಿಹಿ ಎರಡೂ ಇರುತ್ತೆ ಅಂತ ನೆನಪಿಸಲು ಬೇವು ಬೆಲ್ಲ ತಿನ್ನುತ್ತೇವೆ. ಮಾವಿನ ತೋರಣ ಕಟ್ಟಿ ಹೋಳಿಗೆ ಮಾಡುತ್ತೇವೆ."
+},
+{
+"id": 61,
+"keys": [
+[
+"sankranti",
+"sankranthi",
+"pongal",
+"ಸಂಕ್ರಾಂತಿ",
+"ಸಂಕ್ರಮಣ",
+"ಎಳ್ಳು"
+]
+],
+"en": "Sankranti is the harvest festival in January, when the sun starts moving north. In Karnataka, children share ellu bella, a mix of sesame, jaggery and coconut, saying eat ellu bella and speak sweetly.",
+"kn": "ಸಂಕ್ರಾಂತಿ ಜನವರಿಯಲ್ಲಿ ಬರುವ ಸುಗ್ಗಿ ಹಬ್ಬ. ಮಕ್ಕಳು ಎಳ್ಳು ಬೆಲ್ಲ ಹಂಚುತ್ತಾ, ಎಳ್ಳು ಬೆಲ್ಲ ತಿಂದು ಒಳ್ಳೆ ಮಾತಾಡು ಅಂತ ಹೇಳುತ್ತಾರೆ. ಹಸುಗಳನ್ನು ಸಿಂಗರಿಸುತ್ತಾರೆ."
+},
+{
+"id": 62,
+"keys": [
+[
+"dasara",
+"dussehra",
+"dasera",
+"navaratri",
+"navratri",
+"ದಸರಾ",
+"ದಸರ",
+"ನವರಾತ್ರಿ"
+]
+],
+"en": "Dasara is a ten day festival celebrating good winning over evil. Mysuru Dasara is very famous: the palace glows with lights, and on the last day decorated elephants carry Goddess Chamundeshwari in a grand parade called Jamboo Savari. Many homes also arrange gombe, a display of dolls.",
+"kn": "ದಸರಾ ಒಳ್ಳೆಯತನದ ಗೆಲುವಿನ ಹತ್ತು ದಿನದ ಹಬ್ಬ. ಮೈಸೂರು ದಸರಾ ತುಂಬಾ ಪ್ರಸಿದ್ಧ: ಅರಮನೆ ದೀಪಗಳಿಂದ ಹೊಳೆಯುತ್ತದೆ, ಕೊನೆಯ ದಿನ ಆನೆಗಳು ಚಾಮುಂಡೇಶ್ವರಿಯನ್ನು ಜಂಬೂ ಸವಾರಿಯಲ್ಲಿ ಹೊತ್ತು ಸಾಗುತ್ತವೆ. ಮನೆಗಳಲ್ಲಿ ಬೊಂಬೆ ಕೂರಿಸುತ್ತಾರೆ."
+},
+{
+"id": 63,
+"keys": [
+[
+"chaturthi",
+"chauthi",
+"ಚತುರ್ಥಿ",
+"ಚೌತಿ"
+]
+],
+"en": "Ganesh Chaturthi is Lord Ganesha's festival. Families bring home a Ganesha idol, decorate it, offer modaks and kadubu, and pray for wisdom and good beginnings.",
+"kn": "ಗಣೇಶ ಚತುರ್ಥಿ ಗಣಪನ ಹಬ್ಬ. ಮನೆಗೆ ಗಣಪನನ್ನು ತಂದು ಅಲಂಕರಿಸಿ, ಮೋದಕ ಕಡುಬು ನೈವೇದ್ಯ ಮಾಡಿ ಪೂಜಿಸುತ್ತೇವೆ."
+},
+{
+"id": 64,
+"keys": [
+[
+"janmashtami",
+"gokulashtami",
+"ಜನ್ಮಾಷ್ಟಮಿ",
+"ಗೋಕುಲಾಷ್ಟಮಿ"
+]
+],
+"en": "Krishna Janmashtami, or Gokulashtami, is Krishna's birthday. Children dress up as little Krishna, people draw tiny footprints at the door, and make sweets with butter and milk.",
+"kn": "ಗೋಕುಲಾಷ್ಟಮಿ ಕೃಷ್ಣನ ಹುಟ್ಟುಹಬ್ಬ. ಮಕ್ಕಳು ಪುಟ್ಟ ಕೃಷ್ಣನ ವೇಷ ಹಾಕುತ್ತಾರೆ, ಬಾಗಿಲಿನಿಂದ ಪುಟ್ಟ ಹೆಜ್ಜೆ ಗುರುತು ಬಿಡಿಸುತ್ತಾರೆ, ಬೆಣ್ಣೆ ಹಾಲಿನ ಸಿಹಿ ಮಾಡುತ್ತಾರೆ."
+},
+{
+"id": 65,
+"keys": [
+[
+"shivaratri",
+"shivratri",
+"ಶಿವರಾತ್ರಿ"
+]
+],
+"en": "Maha Shivaratri is Lord Shiva's special night. People pray, sing and stay awake through the night, and offer bilva leaves to Shiva.",
+"kn": "ಮಹಾ ಶಿವರಾತ್ರಿ ಶಿವನ ವಿಶೇಷ ರಾತ್ರಿ. ಜನ ಪ್ರಾರ್ಥನೆ ಮಾಡಿ, ಭಜನೆ ಹಾಡಿ, ರಾತ್ರಿಯಿಡೀ ಜಾಗರಣೆ ಮಾಡುತ್ತಾರೆ, ಶಿವನಿಗೆ ಬಿಲ್ವಪತ್ರೆ ಅರ್ಪಿಸುತ್ತಾರೆ."
+},
+{
+"id": 66,
+"keys": [
+[
+"rakhi",
+"rakshabandhan",
+"raksha",
+"ರಾಖಿ",
+"ರಕ್ಷಾಬಂಧನ"
+]
+],
+"en": "Raksha Bandhan celebrates the love between brothers and sisters. A sister ties a rakhi thread on her brother's wrist, and they promise to always care for each other.",
+"kn": "ರಕ್ಷಾಬಂಧನ ಅಣ್ಣ ತಂಗಿಯರ ಪ್ರೀತಿಯ ಹಬ್ಬ. ತಂಗಿ ಅಣ್ಣನ ಕೈಗೆ ರಾಖಿ ಕಟ್ಟುತ್ತಾಳೆ, ಇಬ್ಬರೂ ಒಬ್ಬರನ್ನೊಬ್ಬರು ನೋಡಿಕೊಳ್ಳುವ ಮಾತು ಕೊಡುತ್ತಾರೆ."
+},
+{
+"id": 67,
+"keys": [
+[
+"christmas",
+"jesus",
+"ಕ್ರಿಸ್ಮಸ್",
+"ಯೇಸು"
+]
+],
+"en": "Christmas celebrates the birth of Jesus, who Christians believe is the son of God. He taught people to love one another and to be kind. Families decorate a tree, sing carols and share cake.",
+"kn": "ಕ್ರಿಸ್ಮಸ್ ಯೇಸು ಕ್ರಿಸ್ತನ ಹುಟ್ಟುಹಬ್ಬ. ಕ್ರೈಸ್ತರು ಅವನನ್ನು ದೇವರ ಮಗ ಅಂತ ನಂಬುತ್ತಾರೆ. ಎಲ್ಲರನ್ನೂ ಪ್ರೀತಿಸಿ, ದಯೆಯಿಂದ ಇರಿ ಅಂತ ಅವನು ಕಲಿಸಿದ. ಮರ ಅಲಂಕರಿಸಿ, ಹಾಡು ಹಾಡಿ, ಕೇಕ್ ಹಂಚುತ್ತಾರೆ."
+},
+{
+"id": 68,
+"keys": [
+[
+"eid",
+"ramadan",
+"ramzan",
+"allah",
+"islam",
+"muslim",
+"ಈದ್",
+"ರಂಜಾನ್",
+"ಅಲ್ಲಾ"
+]
+],
+"en": "Muslims call God Allah and pray five times a day. In the month of Ramadan they fast during the day, and at the end they celebrate Eid with prayers, new clothes, sheer khurma and visits to friends.",
+"kn": "ಮುಸ್ಲಿಮರು ದೇವರನ್ನು ಅಲ್ಲಾ ಅಂತ ಕರೆದು ದಿನಕ್ಕೆ ಐದು ಸಲ ಪ್ರಾರ್ಥಿಸುತ್ತಾರೆ. ರಂಜಾನ್ ತಿಂಗಳಲ್ಲಿ ಹಗಲು ಉಪವಾಸ ಮಾಡಿ, ಕೊನೆಯಲ್ಲಿ ಈದ್ ಹಬ್ಬವನ್ನು ಪ್ರಾರ್ಥನೆ, ಹೊಸ ಬಟ್ಟೆ, ಶೀರ್ ಕುರ್ಮಾ ಮತ್ತು ಗೆಳೆಯರ ಭೇಟಿಯೊಂದಿಗೆ ಆಚರಿಸುತ್ತಾರೆ."
+},
+{
+"id": 69,
+"keys": [
+[
+"buddha",
+"ಬುದ್ಧ"
+]
+],
+"en": "The Buddha was a prince named Siddhartha who left his palace to understand why people feel sad. After thinking deeply under a Bodhi tree, he taught everyone to be kind, calm and gentle to all living things.",
+"kn": "ಬುದ್ಧ ಸಿದ್ಧಾರ್ಥ ಅನ್ನೋ ರಾಜಕುಮಾರ. ಜನರ ದುಃಖಕ್ಕೆ ಕಾರಣ ತಿಳಿಯಲು ಅರಮನೆ ಬಿಟ್ಟ. ಬೋಧಿ ವೃಕ್ಷದ ಕೆಳಗೆ ಧ್ಯಾನ ಮಾಡಿ, ಎಲ್ಲಾ ಜೀವಿಗಳಿಗೂ ಕರುಣೆ ತೋರಿಸಿ ಶಾಂತವಾಗಿರಿ ಅಂತ ಕಲಿಸಿದ."
+},
+{
+"id": 70,
+"keys": [
+[
+"mahavira",
+"mahaveer",
+"jain",
+"jainism",
+"ಮಹಾವೀರ",
+"ಜೈನ"
+]
+],
+"en": "Mahavira was a great teacher of Jainism. He taught ahimsa, which means never hurting any living being, not even a tiny ant, and always telling the truth.",
+"kn": "ಮಹಾವೀರ ಜೈನ ಧರ್ಮದ ಮಹಾನ್ ಗುರು. ಯಾವ ಜೀವಿಗೂ, ಪುಟ್ಟ ಇರುವೆಗೂ ನೋವು ಕೊಡಬಾರದು, ಅಂದರೆ ಅಹಿಂಸೆ, ಮತ್ತು ಸತ್ಯ ಹೇಳಬೇಕು ಅಂತ ಕಲಿಸಿದರು."
+},
+{
+"id": 71,
+"keys": [
+[
+"gomateshwara",
+"gommateshwara",
+"bahubali",
+"shravanabelagola",
+"ಗೊಮ್ಮಟೇಶ್ವರ",
+"ಬಾಹುಬಲಿ",
+"ಶ್ರವಣಬೆಳಗೊಳ"
+]
+],
+"en": "Gommateshwara, also called Bahubali, is a giant stone statue in Shravanabelagola in Karnataka. It is about 57 feet tall, carved from one rock over a thousand years ago, and is special to Jains.",
+"kn": "ಗೊಮ್ಮಟೇಶ್ವರ ಅಥವಾ ಬಾಹುಬಲಿ ಶ್ರವಣಬೆಳಗೊಳದಲ್ಲಿರುವ ದೊಡ್ಡ ಕಲ್ಲಿನ ಮೂರ್ತಿ. ಸುಮಾರು ಐವತ್ತೇಳು ಅಡಿ ಎತ್ತರ, ಸಾವಿರ ವರ್ಷಕ್ಕೂ ಹಿಂದೆ ಒಂದೇ ಕಲ್ಲಿನಲ್ಲಿ ಕೆತ್ತಿದ್ದು. ಜೈನರಿಗೆ ತುಂಬಾ ಪವಿತ್ರ."
+},
+{
+"id": 72,
+"keys": [
+[
+"nanak",
+"sikh",
+"sikhism",
+"gurudwara",
+"gurdwara",
+"ನಾನಕ್",
+"ಸಿಖ್"
+]
+],
+"en": "Guru Nanak started the Sikh faith. He taught that there is one God, that everyone is equal, and that we should share with others. Sikh gurdwaras serve free food, called langar, to anyone who comes.",
+"kn": "ಗುರು ನಾನಕ್ ಸಿಖ್ ಧರ್ಮ ಆರಂಭಿಸಿದರು. ದೇವರು ಒಬ್ಬನೇ, ಎಲ್ಲರೂ ಸಮಾನ, ಎಲ್ಲರ ಜೊತೆ ಹಂಚಿಕೊಳ್ಳಿ ಅಂತ ಕಲಿಸಿದರು. ಗುರುದ್ವಾರದಲ್ಲಿ ಬಂದ ಎಲ್ಲರಿಗೂ ಉಚಿತ ಊಟ, ಲಂಗರ್, ಕೊಡುತ್ತಾರೆ."
+},
+{
+"id": 73,
+"keys": [
+[
+"basavanna",
+"basaveshwara",
+"basava",
+"ಬಸವಣ್ಣ",
+"ಬಸವೇಶ್ವರ"
+]
+],
+"en": "Basavanna was a great saint and thinker from Karnataka, about 900 years ago. He wrote short, wise poems called vachanas in simple Kannada, and taught that work is worship and all people are equal.",
+"kn": "ಬಸವಣ್ಣ ಸುಮಾರು ಒಂಬೈನೂರು ವರ್ಷದ ಹಿಂದೆ ಕರ್ನಾಟಕದಲ್ಲಿದ್ದ ಮಹಾನ್ ಸಂತ. ಸರಳ ಕನ್ನಡದಲ್ಲಿ ವಚನಗಳನ್ನು ಬರೆದರು. ಕಾಯಕವೇ ಕೈಲಾಸ, ಎಲ್ಲರೂ ಸಮಾನ ಅಂತ ಕಲಿಸಿದರು."
+},
+{
+"id": 74,
+"keys": [
+[
+"purandara",
+"purandaradasa",
+"ಪುರಂದರ"
+]
+],
+"en": "Purandara Dasa was a saint singer from Karnataka who wrote thousands of songs to Lord Vishnu in Kannada. He is called the father of Carnatic music, and children still learn his simple songs first.",
+"kn": "ಪುರಂದರದಾಸರು ಕನ್ನಡದಲ್ಲಿ ವಿಠಲನ ಮೇಲೆ ಸಾವಿರಾರು ಹಾಡುಗಳನ್ನು ಬರೆದ ಸಂತ. ಅವರನ್ನು ಕರ್ನಾಟಕ ಸಂಗೀತದ ಪಿತಾಮಹ ಅಂತ ಕರೆಯುತ್ತಾರೆ. ಸಂಗೀತ ಕಲಿಯುವ ಮಕ್ಕಳು ಮೊದಲು ಅವರ ಹಾಡುಗಳನ್ನೇ ಕಲಿಯುತ್ತಾರೆ."
+},
+{
+"id": 75,
+"keys": [
+[
+"kanakadasa",
+"kanaka",
+"ಕನಕದಾಸ",
+"ಕನಕ"
+]
+],
+"en": "Kanakadasa was a saint poet from Karnataka who wrote beautiful songs to Krishna in Kannada. At Udupi, people say Krishna turned to see him through a window, now called Kanakana Kindi.",
+"kn": "ಕನಕದಾಸರು ಕೃಷ್ಣನ ಮೇಲೆ ಕನ್ನಡದಲ್ಲಿ ಸುಂದರ ಹಾಡುಗಳನ್ನು ಬರೆದ ಸಂತ ಕವಿ. ಉಡುಪಿಯಲ್ಲಿ ಕೃಷ್ಣ ತಿರುಗಿ ಕಿಟಕಿಯಿಂದ ಅವರಿಗೆ ದರ್ಶನ ಕೊಟ್ಟ ಅಂತ ಕಥೆ, ಅದೇ ಕನಕನ ಕಿಂಡಿ."
+},
+{
+"id": 76,
+"keys": [
+[
+"kempegowda",
+"kempe",
+"ಕೆಂಪೇಗೌಡ"
+]
+],
+"en": "Kempegowda founded the city of Bengaluru about 500 years ago. He built lakes, markets and four watch towers to mark the city, and Bengaluru's airport is named after him.",
+"kn": "ಕೆಂಪೇಗೌಡರು ಸುಮಾರು ಐನೂರು ವರ್ಷದ ಹಿಂದೆ ಬೆಂಗಳೂರನ್ನು ಕಟ್ಟಿದರು. ಕೆರೆಗಳು, ಪೇಟೆಗಳು ಮತ್ತು ನಾಲ್ಕು ಗೋಪುರಗಳನ್ನು ಕಟ್ಟಿಸಿದರು. ಬೆಂಗಳೂರಿನ ವಿಮಾನ ನಿಲ್ದಾಣಕ್ಕೆ ಅವರ ಹೆಸರಿದೆ."
+},
+{
+"id": 77,
+"keys": [
+[
+"chennamma",
+"kittur",
+"ಚೆನ್ನಮ್ಮ",
+"ಕಿತ್ತೂರು"
+]
+],
+"en": "Rani Chennamma of Kittur was a brave queen from Karnataka. Around 200 years ago she bravely stood up to the British to protect her kingdom, long before many others did.",
+"kn": "ಕಿತ್ತೂರು ರಾಣಿ ಚೆನ್ನಮ್ಮ ಕರ್ನಾಟಕದ ಧೈರ್ಯಶಾಲಿ ರಾಣಿ. ಸುಮಾರು ಇನ್ನೂರು ವರ್ಷದ ಹಿಂದೆ ತನ್ನ ರಾಜ್ಯ ಉಳಿಸಲು ಬ್ರಿಟಿಷರ ವಿರುದ್ಧ ಧೈರ್ಯವಾಗಿ ನಿಂತಳು."
+},
+{
+"id": 78,
+"keys": [
+[
+"obavva",
+"onake",
+"ಓಬವ್ವ",
+"ಒನಕೆ"
+]
+],
+"en": "Onake Obavva was a brave woman of Chitradurga fort. When she saw enemy soldiers sneaking in through a small hole in the wall, she guarded it alone with a wooden pestle, called an onake, and saved the fort.",
+"kn": "ಒನಕೆ ಓಬವ್ವ ಚಿತ್ರದುರ್ಗ ಕೋಟೆಯ ಧೈರ್ಯಶಾಲಿ ಮಹಿಳೆ. ಶತ್ರುಗಳು ಗೋಡೆಯ ಸಣ್ಣ ಕಿಂಡಿಯಿಂದ ನುಸುಳುತ್ತಿರುವುದನ್ನು ನೋಡಿ, ಒಬ್ಬಳೇ ಒನಕೆ ಹಿಡಿದು ಕೋಟೆಯನ್ನು ಕಾಪಾಡಿದಳು."
+},
+{
+"id": 79,
+"keys": [
+[
+"hampi",
+"vijayanagara",
+"krishnadevaraya",
+"ಹಂಪಿ",
+"ವಿಜಯನಗರ",
+"ಕೃಷ್ಣದೇವರಾಯ"
+]
+],
+"en": "Hampi was the capital of the great Vijayanagara empire in Karnataka. King Krishnadevaraya ruled there and loved poetry. Today you can see its stone chariot, giant boulders and beautiful temples.",
+"kn": "ಹಂಪಿ ವಿಜಯನಗರ ಸಾಮ್ರಾಜ್ಯದ ರಾಜಧಾನಿ. ಕೃಷ್ಣದೇವರಾಯ ಅಲ್ಲಿ ಆಳಿದ, ಕಾವ್ಯ ಅಂದರೆ ಅವನಿಗೆ ತುಂಬಾ ಇಷ್ಟ. ಇವತ್ತೂ ಅಲ್ಲಿ ಕಲ್ಲಿನ ರಥ, ದೊಡ್ಡ ಬಂಡೆಗಳು, ಸುಂದರ ದೇವಸ್ಥಾನಗಳನ್ನು ನೋಡಬಹುದು."
+},
+{
+"id": 80,
+"keys": [
+[
+"rajyotsava",
+"ರಾಜ್ಯೋತ್ಸವ"
+]
+],
+"en": "Kannada Rajyotsava is on the first of November. It celebrates the day Karnataka state was formed in 1956. People raise the red and yellow Kannada flag.",
+"kn": "ಕನ್ನಡ ರಾಜ್ಯೋತ್ಸವ ನವೆಂಬರ್ ಒಂದರಂದು. ೧೯೫೬ರಲ್ಲಿ ಕರ್ನಾಟಕ ರಾಜ್ಯ ಆದ ದಿನದ ಹಬ್ಬ. ಕೆಂಪು ಹಳದಿ ಕನ್ನಡ ಬಾವುಟ ಹಾರಿಸುತ್ತೇವೆ."
+},
+{
+"id": 81,
+"keys": [
+[
+"kuvempu",
+"ಕುವೆಂಪು"
+]
+],
+"en": "Kuvempu was a great Kannada poet. He wrote the Karnataka state song, Jaya Bharata Jananiya Tanujate, and was the first Kannada writer to win the Jnanpith award.",
+"kn": "ಕುವೆಂಪು ಕನ್ನಡದ ಮಹಾನ್ ಕವಿ. ನಾಡಗೀತೆ ಜಯ ಭಾರತ ಜನನಿಯ ತನುಜಾತೆ ಬರೆದವರು. ಜ್ಞಾನಪೀಠ ಪ್ರಶಸ್ತಿ ಪಡೆದ ಮೊದಲ ಕನ್ನಡಿಗ."
+},
+{
+"id": 82,
+"keys": [
+[
+"gandhi",
+"bapu",
+"mahatma",
+"ಗಾಂಧಿ",
+"ಬಾಪು"
+]
+],
+"en": "Mahatma Gandhi, lovingly called Bapu, helped India become free from British rule. He did it peacefully, without hitting anyone, and taught us to always speak the truth. His birthday, the second of October, is a holiday.",
+"kn": "ಮಹಾತ್ಮ ಗಾಂಧಿ, ಪ್ರೀತಿಯ ಬಾಪು, ಭಾರತಕ್ಕೆ ಬ್ರಿಟಿಷರಿಂದ ಸ್ವಾತಂತ್ರ್ಯ ತರಲು ಸಹಾಯ ಮಾಡಿದರು. ಯಾರಿಗೂ ಹೊಡೆಯದೆ ಶಾಂತಿಯಿಂದ ಹೋರಾಡಿದರು, ಸತ್ಯವನ್ನೇ ಹೇಳಿ ಅಂತ ಕಲಿಸಿದರು. ಅಕ್ಟೋಬರ್ ಎರಡು ಅವರ ಹುಟ್ಟುಹಬ್ಬ."
+},
+{
+"id": 83,
+"keys": [
+[
+"independence",
+"august",
+"ಸ್ವಾತಂತ್ರ್ಯ"
+]
+],
+"en": "India became independent on the fifteenth of August, 1947. Every year on that day we raise the flag, sing the national anthem and remember the people who worked for our freedom.",
+"kn": "ಭಾರತಕ್ಕೆ ೧೯೪೭ ಆಗಸ್ಟ್ ಹದಿನೈದರಂದು ಸ್ವಾತಂತ್ರ್ಯ ಸಿಕ್ಕಿತು. ಪ್ರತಿ ವರ್ಷ ಆ ದಿನ ಧ್ವಜ ಹಾರಿಸಿ, ರಾಷ್ಟ್ರಗೀತೆ ಹಾಡಿ, ಸ್ವಾತಂತ್ರ್ಯಕ್ಕಾಗಿ ದುಡಿದವರನ್ನು ನೆನೆಯುತ್ತೇವೆ."
+},
+{
+"id": 84,
+"keys": [
+[
+"republic",
+"ಗಣರಾಜ್ಯ"
+]
+],
+"en": "Republic Day is on the twenty sixth of January. On that day in 1950, India's Constitution began, the big book of rules that keeps everyone equal. There is a grand parade in New Delhi.",
+"kn": "ಗಣರಾಜ್ಯೋತ್ಸವ ಜನವರಿ ಇಪ್ಪತ್ತಾರರಂದು. ೧೯೫೦ರಲ್ಲಿ ಆ ದಿನ ನಮ್ಮ ಸಂವಿಧಾನ ಜಾರಿಗೆ ಬಂತು, ಎಲ್ಲರೂ ಸಮಾನ ಅನ್ನೋ ನಿಯಮಗಳ ಪುಸ್ತಕ. ದೆಹಲಿಯಲ್ಲಿ ದೊಡ್ಡ ಪರೇಡ್ ನಡೆಯುತ್ತದೆ."
+},
+{
+"id": 85,
+"keys": [
+[
+"ambedkar",
+"babasaheb",
+"constitution",
+"ಅಂಬೇಡ್ಕರ್",
+"ಸಂವಿಧಾನ"
+]
+],
+"en": "Dr B R Ambedkar led the writing of India's Constitution, the rule book of our country. He studied very hard and worked all his life so that every person is treated equally.",
+"kn": "ಡಾ ಬಿ ಆರ್ ಅಂಬೇಡ್ಕರ್ ನಮ್ಮ ದೇಶದ ಸಂವಿಧಾನ ಬರೆಯುವ ಕೆಲಸ ಮುನ್ನಡೆಸಿದರು. ತುಂಬಾ ಓದಿ, ಎಲ್ಲರನ್ನೂ ಸಮಾನವಾಗಿ ನೋಡಬೇಕು ಅಂತ ಜೀವನವಿಡೀ ದುಡಿದರು."
+},
+{
+"id": 86,
+"keys": [
+[
+"kalam",
+"ಕಲಾಂ"
+]
+],
+"en": "Dr A P J Abdul Kalam was a rocket scientist and a much loved President of India. He was called the Missile Man, loved children and told them to dream big and work hard.",
+"kn": "ಡಾ ಎ ಪಿ ಜೆ ಅಬ್ದುಲ್ ಕಲಾಂ ರಾಕೆಟ್ ವಿಜ್ಞಾನಿ ಮತ್ತು ಎಲ್ಲರ ಪ್ರೀತಿಯ ರಾಷ್ಟ್ರಪತಿ. ಮಕ್ಕಳನ್ನು ತುಂಬಾ ಪ್ರೀತಿಸುತ್ತಿದ್ದರು, ದೊಡ್ಡ ಕನಸು ಕಾಣಿ, ಶ್ರಮಪಡಿ ಅಂತ ಹೇಳುತ್ತಿದ್ದರು."
+},
+{
+"id": 87,
+"keys": [
+[
+"shivaji",
+"ಶಿವಾಜಿ"
+]
+],
+"en": "Chhatrapati Shivaji Maharaj was a brave and clever king of the Marathas, about 350 years ago. He built strong forts on hills and his mother Jijabai taught him stories of Rama and Krishna.",
+"kn": "ಛತ್ರಪತಿ ಶಿವಾಜಿ ಮಹಾರಾಜ ಸುಮಾರು ಮುನ್ನೂರೈವತ್ತು ವರ್ಷದ ಹಿಂದೆ ಇದ್ದ ಧೈರ್ಯಶಾಲಿ ಜಾಣ ರಾಜ. ಬೆಟ್ಟಗಳ ಮೇಲೆ ಬಲವಾದ ಕೋಟೆಗಳನ್ನು ಕಟ್ಟಿದ. ಅವನ ತಾಯಿ ಜೀಜಾಬಾಯಿ ಅವನಿಗೆ ರಾಮ ಕೃಷ್ಣನ ಕಥೆಗಳನ್ನು ಹೇಳುತ್ತಿದ್ದಳು."
+},
+{
+"id": 88,
+"keys": [
+[
+"ashoka",
+"ಅಶೋಕ"
+]
+],
+"en": "Ashoka was a great emperor of India long ago. After a big war he felt very sad, so he chose peace and kindness, and followed the teachings of the Buddha. The lions on our national emblem come from his pillar.",
+"kn": "ಅಶೋಕ ಬಹಳ ಹಿಂದೆ ಇದ್ದ ಮಹಾನ್ ಚಕ್ರವರ್ತಿ. ಒಂದು ದೊಡ್ಡ ಯುದ್ಧದ ನಂತರ ತುಂಬಾ ದುಃಖವಾಗಿ ಶಾಂತಿ ಮತ್ತು ಕರುಣೆಯ ದಾರಿ ಹಿಡಿದ, ಬುದ್ಧನ ಬೋಧನೆ ಪಾಲಿಸಿದ. ನಮ್ಮ ರಾಷ್ಟ್ರ ಲಾಂಛನದ ಸಿಂಹಗಳು ಅವನ ಸ್ತಂಭದಿಂದ ಬಂದವು."
+},
+{
+"id": 89,
+"keys": [
+[
+"capital",
+"ರಾಜಧಾನಿ"
+],
+[
+"india",
+"bharat",
+"ಭಾರತ",
+"ಇಂಡಿಯಾ"
+]
+],
+"en": "The capital of India is New Delhi. The President and the Parliament are there.",
+"kn": "ಭಾರತದ ರಾಜಧಾನಿ ನವದೆಹಲಿ. ರಾಷ್ಟ್ರಪತಿ ಭವನ ಮತ್ತು ಸಂಸತ್ತು ಅಲ್ಲಿವೆ."
+},
+{
+"id": 90,
+"keys": [
+[
+"capital",
+"ರಾಜಧಾನಿ"
+],
+[
+"karnataka",
+"ಕರ್ನಾಟಕ"
+]
+],
+"en": "The capital of Karnataka is Bengaluru. It is called the Garden City and also the Silicon Valley of India.",
+"kn": "ಕರ್ನಾಟಕದ ರಾಜಧಾನಿ ಬೆಂಗಳೂರು. ಅದನ್ನು ಉದ್ಯಾನ ನಗರಿ ಅಂತ ಕರೆಯುತ್ತಾರೆ."
+},
+{
+"id": 91,
+"keys": [
+[
+"national",
+"ರಾಷ್ಟ್ರೀಯ",
+"ರಾಷ್ಟ್ರ"
+],
+[
+"animal",
+"ಪ್ರಾಣಿ"
+]
+],
+"en": "India's national animal is the tiger, the Bengal tiger. It is strong and beautiful, and India works hard to protect tigers in forests like Bandipur and Nagarahole in Karnataka.",
+"kn": "ಭಾರತದ ರಾಷ್ಟ್ರೀಯ ಪ್ರಾಣಿ ಹುಲಿ. ಕರ್ನಾಟಕದ ಬಂಡೀಪುರ, ನಾಗರಹೊಳೆ ಕಾಡುಗಳಲ್ಲಿ ಹುಲಿಗಳನ್ನು ಕಾಪಾಡುತ್ತಾರೆ."
+},
+{
+"id": 92,
+"keys": [
+[
+"national",
+"ರಾಷ್ಟ್ರೀಯ",
+"ರಾಷ್ಟ್ರ"
+],
+[
+"bird",
+"ಪಕ್ಷಿ",
+"ಹಕ್ಕಿ"
+]
+],
+"en": "India's national bird is the peacock. The male has long shiny blue and green feathers that it spreads like a fan when it dances.",
+"kn": "ಭಾರತದ ರಾಷ್ಟ್ರೀಯ ಪಕ್ಷಿ ನವಿಲು. ಗಂಡು ನವಿಲಿಗೆ ಹೊಳೆಯುವ ನೀಲಿ ಹಸಿರು ಗರಿಗಳು, ನಾಟ್ಯವಾಡುವಾಗ ಅವನ್ನು ಬೀಸಣಿಗೆಯಂತೆ ಬಿಚ್ಚುತ್ತದೆ."
+},
+{
+"id": 93,
+"keys": [
+[
+"national",
+"ರಾಷ್ಟ್ರೀಯ",
+"ರಾಷ್ಟ್ರ"
+],
+[
+"flower",
+"ಹೂವು",
+"ಹೂ"
+]
+],
+"en": "India's national flower is the lotus. It grows in muddy water but stays clean and beautiful.",
+"kn": "ಭಾರತದ ರಾಷ್ಟ್ರೀಯ ಹೂವು ಕಮಲ. ಕೆಸರಿನಲ್ಲಿ ಬೆಳೆದರೂ ಶುದ್ಧವಾಗಿ ಸುಂದರವಾಗಿ ಇರುತ್ತದೆ."
+},
+{
+"id": 94,
+"keys": [
+[
+"national",
+"ರಾಷ್ಟ್ರೀಯ",
+"ರಾಷ್ಟ್ರ"
+],
+[
+"fruit",
+"ಹಣ್ಣು"
+]
+],
+"en": "India's national fruit is the mango, the king of fruits. Karnataka grows lovely mangoes like Badami and Totapuri.",
+"kn": "ಭಾರತದ ರಾಷ್ಟ್ರೀಯ ಹಣ್ಣು ಮಾವು, ಹಣ್ಣುಗಳ ರಾಜ. ಕರ್ನಾಟಕದಲ್ಲಿ ಬಾದಾಮಿ, ತೋತಾಪುರಿ ಮಾವು ಬೆಳೆಯುತ್ತಾರೆ."
+},
+{
+"id": 95,
+"keys": [
+[
+"flag",
+"tiranga",
+"ಧ್ವಜ",
+"ಬಾವುಟ",
+"ತ್ರಿವರ್ಣ"
+]
+],
+"en": "India's flag has three colours: saffron on top for courage, white in the middle for peace, and green at the bottom for growth. In the centre is a blue wheel with 24 spokes, the Ashoka Chakra.",
+"kn": "ಭಾರತದ ಧ್ವಜದಲ್ಲಿ ಮೂರು ಬಣ್ಣಗಳು: ಮೇಲೆ ಧೈರ್ಯದ ಕೇಸರಿ, ಮಧ್ಯೆ ಶಾಂತಿಯ ಬಿಳಿ, ಕೆಳಗೆ ಸಮೃದ್ಧಿಯ ಹಸಿರು. ಮಧ್ಯದಲ್ಲಿ ಇಪ್ಪತ್ತನಾಲ್ಕು ಕಡ್ಡಿಗಳ ನೀಲಿ ಅಶೋಕ ಚಕ್ರ."
+},
+{
+"id": 96,
+"keys": [
+[
+"anthem",
+"jana",
+"ರಾಷ್ಟ್ರಗೀತೆ",
+"ಜನಗಣಮನ"
+]
+],
+"en": "India's national anthem is Jana Gana Mana, written by Rabindranath Tagore. We stand still and sing it together, and it takes about 52 seconds.",
+"kn": "ಭಾರತದ ರಾಷ್ಟ್ರಗೀತೆ ಜನಗಣಮನ, ರವೀಂದ್ರನಾಥ ಟಾಗೋರ್ ಬರೆದದ್ದು. ಎದ್ದು ನಿಂತು ಎಲ್ಲರೂ ಒಟ್ಟಿಗೆ ಹಾಡುತ್ತೇವೆ, ಸುಮಾರು ಐವತ್ತೆರಡು ಸೆಕೆಂಡು ಆಗುತ್ತದೆ."
+},
+{
+"id": 97,
+"keys": [
+[
+"taj",
+"ತಾಜ್"
+]
+],
+"en": "The Taj Mahal is a beautiful white marble building in Agra. Emperor Shah Jahan built it in memory of his wife Mumtaz. It is one of the wonders of the world.",
+"kn": "ತಾಜ್ ಮಹಲ್ ಆಗ್ರಾದಲ್ಲಿರುವ ಸುಂದರ ಬಿಳಿ ಅಮೃತಶಿಲೆಯ ಕಟ್ಟಡ. ಷಹಜಹಾನ್ ತನ್ನ ಹೆಂಡತಿ ಮುಮ್ತಾಜ್ ನೆನಪಿಗಾಗಿ ಕಟ್ಟಿಸಿದ. ಇದು ಪ್ರಪಂಚದ ಅದ್ಭುತಗಳಲ್ಲಿ ಒಂದು."
+},
+{
+"id": 98,
+"keys": [
+[
+"chandrayaan",
+"isro",
+"chandrayan",
+"ಚಂದ್ರಯಾನ",
+"ಇಸ್ರೋ"
+]
+],
+"en": "ISRO is India's space agency, and its headquarters is in Bengaluru. In 2023, its Chandrayaan 3 mission landed gently near the south pole of the Moon, the first ever to land there.",
+"kn": "ಇಸ್ರೋ ಭಾರತದ ಬಾಹ್ಯಾಕಾಶ ಸಂಸ್ಥೆ, ಅದರ ಕೇಂದ್ರ ಬೆಂಗಳೂರಿನಲ್ಲಿ ಇದೆ. ೨೦೨೩ರಲ್ಲಿ ಚಂದ್ರಯಾನ ಮೂರು ಚಂದ್ರನ ದಕ್ಷಿಣ ಧ್ರುವದ ಹತ್ತಿರ ಮೆತ್ತಗೆ ಇಳಿಯಿತು. ಅಲ್ಲಿ ಇಳಿದ ಮೊದಲ ದೇಶ ಭಾರತ."
+},
+{
+"id": 99,
+"keys": [
+[
+"kaveri",
+"cauvery",
+"ಕಾವೇರಿ"
+]
+],
+"en": "The Kaveri is the most loved river of Karnataka. It starts at Talakaveri in Kodagu and flows to Tamil Nadu. It gives water to farms and to the people of Bengaluru and Mysuru.",
+"kn": "ಕಾವೇರಿ ಕರ್ನಾಟಕದ ಜೀವನದಿ. ಕೊಡಗಿನ ತಲಕಾವೇರಿಯಲ್ಲಿ ಹುಟ್ಟಿ ತಮಿಳುನಾಡಿಗೆ ಹರಿಯುತ್ತದೆ. ಹೊಲಗಳಿಗೆ ಮತ್ತು ಬೆಂಗಳೂರು ಮೈಸೂರಿನ ಜನರಿಗೆ ನೀರು ಕೊಡುತ್ತದೆ."
+},
+{
+"id": 100,
+"keys": [
+[
+"ganga",
+"ganges",
+"ಗಂಗಾ",
+"ಗಂಗೆ"
+],
+[
+"river",
+"ನದಿ",
+"holy",
+"ಪವಿತ್ರ"
+]
+],
+"en": "The Ganga is India's holiest river. It starts in the Himalaya mountains and flows a very long way to the sea. Many Hindus believe Goddess Ganga came down from heaven to make the earth pure.",
+"kn": "ಗಂಗಾ ಭಾರತದ ಅತ್ಯಂತ ಪವಿತ್ರ ನದಿ. ಹಿಮಾಲಯದಲ್ಲಿ ಹುಟ್ಟಿ ಬಹಳ ದೂರ ಹರಿದು ಸಮುದ್ರ ಸೇರುತ್ತದೆ. ಗಂಗಾ ದೇವಿ ಸ್ವರ್ಗದಿಂದ ಇಳಿದು ಬಂದಳು ಅಂತ ಅನೇಕರು ನಂಬುತ್ತಾರೆ."
+},
+{
+"id": 101,
+"keys": [
+[
+"himalaya",
+"himalayas",
+"everest",
+"ಹಿಮಾಲಯ",
+"ಎವರೆಸ್ಟ್"
+]
+],
+"en": "The Himalayas are the tallest mountains in the world, in the north of India. The highest peak is Mount Everest, about 8,849 metres tall, so high that it is always covered in snow.",
+"kn": "ಹಿಮಾಲಯ ಭಾರತದ ಉತ್ತರದಲ್ಲಿರುವ ಜಗತ್ತಿನ ಅತಿ ಎತ್ತರದ ಪರ್ವತಗಳು. ಅತಿ ಎತ್ತರದ ಶಿಖರ ಎವರೆಸ್ಟ್, ಸುಮಾರು ಎಂಟು ಸಾವಿರದ ಎಂಟುನೂರು ಮೀಟರ್ ಎತ್ತರ, ಯಾವಾಗಲೂ ಹಿಮದಿಂದ ಮುಚ್ಚಿರುತ್ತದೆ."
+},
+{
+"id": 102,
+"keys": [
+[
+"sky",
+"ಆಕಾಶ",
+"ಆಗಸ"
+],
+[
+"blue",
+"ನೀಲಿ"
+]
+],
+"en": "Sunlight looks white, but it is really made of all the colours. When it passes through the air, the blue light gets scattered all over the sky the most, so the sky looks blue.",
+"kn": "ಸೂರ್ಯನ ಬೆಳಕು ಬಿಳಿಯಾಗಿ ಕಂಡರೂ ಅದರಲ್ಲಿ ಎಲ್ಲಾ ಬಣ್ಣಗಳೂ ಇವೆ. ಗಾಳಿಯಲ್ಲಿ ಬರುವಾಗ ನೀಲಿ ಬೆಳಕು ಆಕಾಶದ ತುಂಬಾ ಹೆಚ್ಚಾಗಿ ಹರಡುತ್ತದೆ, ಅದಕ್ಕೇ ಆಕಾಶ ನೀಲಿಯಾಗಿ ಕಾಣುತ್ತದೆ."
+},
+{
+"id": 103,
+"keys": [
+[
+"rainbow",
+"ಕಾಮನಬಿಲ್ಲು",
+"ಮಳೆಬಿಲ್ಲು"
+]
+],
+"en": "A rainbow appears when sunlight shines through tiny raindrops. Each drop splits the light into seven colours: violet, indigo, blue, green, yellow, orange and red.",
+"kn": "ಸೂರ್ಯನ ಬೆಳಕು ಪುಟ್ಟ ಮಳೆಹನಿಗಳ ಮೂಲಕ ಹಾದಾಗ ಕಾಮನಬಿಲ್ಲು ಮೂಡುತ್ತದೆ. ಪ್ರತಿ ಹನಿ ಬೆಳಕನ್ನು ಏಳು ಬಣ್ಣಗಳಾಗಿ ಒಡೆಯುತ್ತದೆ: ನೇರಳೆ, ಊದಾ, ನೀಲಿ, ಹಸಿರು, ಹಳದಿ, ಕಿತ್ತಳೆ, ಕೆಂಪು."
+},
+{
+"id": 104,
+"keys": [
+[
+"moon",
+"ಚಂದ್ರ",
+"ಚಂದಮಾಮ"
+],
+[
+"shape",
+"change",
+"changes",
+"smaller",
+"half",
+"ಆಕಾರ",
+"ಬದಲಾ",
+"ಅರ್ಧ",
+"ಚಿಕ್ಕ"
+]
+],
+"en": "The Moon does not really change shape. The Sun always lights up half of it, and as the Moon moves around the Earth, we see different amounts of that bright half. That is why we see a full moon, a half moon or a thin crescent.",
+"kn": "ಚಂದ್ರನ ಆಕಾರ ನಿಜವಾಗಿ ಬದಲಾಗುವುದಿಲ್ಲ. ಸೂರ್ಯ ಯಾವಾಗಲೂ ಅದರ ಅರ್ಧ ಭಾಗಕ್ಕೆ ಬೆಳಕು ಕೊಡುತ್ತಾನೆ. ಚಂದ್ರ ಭೂಮಿಯನ್ನು ಸುತ್ತುವಾಗ ಆ ಬೆಳಕಿನ ಭಾಗ ನಮಗೆ ಬೇರೆ ಬೇರೆ ಪ್ರಮಾಣದಲ್ಲಿ ಕಾಣುತ್ತದೆ, ಅದಕ್ಕೇ ಹುಣ್ಣಿಮೆ, ಅರ್ಧ ಚಂದ್ರ ಕಾಣುತ್ತೇವೆ."
+},
+{
+"id": 105,
+"keys": [
+[
+"sun",
+"ಸೂರ್ಯ"
+]
+],
+"en": "The Sun is a star, a giant ball of very hot glowing gas. It is so big that about a million Earths could fit inside it. It gives us light and warmth, and plants need it to grow.",
+"kn": "ಸೂರ್ಯ ಒಂದು ನಕ್ಷತ್ರ, ತುಂಬಾ ಬಿಸಿಯಾದ ಹೊಳೆಯುವ ಅನಿಲದ ದೊಡ್ಡ ಚೆಂಡು. ಅದರೊಳಗೆ ಸುಮಾರು ಹತ್ತು ಲಕ್ಷ ಭೂಮಿಗಳು ಹಿಡಿಸುತ್ತವೆ. ನಮಗೆ ಬೆಳಕು, ಬಿಸಿ ಕೊಡುತ್ತಾನೆ, ಗಿಡಗಳು ಬೆಳೆಯಲು ಸೂರ್ಯ ಬೇಕು."
+},
+{
+"id": 106,
+"keys": [
+[
+"planet",
+"planets",
+"ಗ್ರಹ"
+]
+],
+"en": "There are eight planets going around our Sun: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune. Jupiter is the biggest, and Saturn has beautiful rings.",
+"kn": "ನಮ್ಮ ಸೂರ್ಯನ ಸುತ್ತ ಎಂಟು ಗ್ರಹಗಳು ಸುತ್ತುತ್ತವೆ: ಬುಧ, ಶುಕ್ರ, ಭೂಮಿ, ಮಂಗಳ, ಗುರು, ಶನಿ, ಯುರೇನಸ್ ಮತ್ತು ನೆಪ್ಚೂನ್. ಗುರು ಅತಿ ದೊಡ್ಡದು, ಶನಿಗೆ ಸುಂದರ ಉಂಗುರಗಳು ಇವೆ."
+},
+{
+"id": 107,
+"keys": [
+[
+"star",
+"stars",
+"twinkle",
+"ನಕ್ಷತ್ರ",
+"ಚುಕ್ಕಿ"
+]
+],
+"en": "Stars are faraway suns, so far away that they look like tiny dots. They seem to twinkle because their light wiggles as it passes through the moving air above us.",
+"kn": "ನಕ್ಷತ್ರಗಳು ತುಂಬಾ ದೂರದಲ್ಲಿರುವ ಸೂರ್ಯಗಳು, ಅದಕ್ಕೇ ಪುಟ್ಟ ಚುಕ್ಕಿಗಳಂತೆ ಕಾಣುತ್ತವೆ. ನಮ್ಮ ಮೇಲಿನ ಗಾಳಿ ಅಲುಗಾಡುವುದರಿಂದ ಅವುಗಳ ಬೆಳಕು ಮಿನುಗುವಂತೆ ಕಾಣುತ್ತದೆ."
+},
+{
+"id": 108,
+"keys": [
+[
+"night",
+"day",
+"dark",
+"ರಾತ್ರಿ",
+"ಹಗಲು",
+"ಕತ್ತಲ"
+],
+[
+"why",
+"ಯಾಕೆ",
+"ಏಕೆ",
+"ಏಕ"
+]
+],
+"en": "The Earth spins around like a top, once every day. When our side faces the Sun, it is day. When our side turns away from the Sun, it becomes night.",
+"kn": "ಭೂಮಿ ಬುಗುರಿಯಂತೆ ದಿನಕ್ಕೆ ಒಂದು ಸಲ ತಿರುಗುತ್ತದೆ. ನಾವಿರುವ ಭಾಗ ಸೂರ್ಯನ ಕಡೆ ಇದ್ದಾಗ ಹಗಲು, ಸೂರ್ಯನಿಂದ ಆಚೆ ತಿರುಗಿದಾಗ ರಾತ್ರಿ."
+},
+{
+"id": 109,
+"keys": [
+[
+"rain",
+"ಮಳೆ"
+]
+],
+"en": "The Sun warms water in seas and lakes, and it rises into the sky as invisible vapour. High up it cools and turns into tiny drops that make clouds. When the drops get big and heavy, they fall as rain.",
+"kn": "ಸೂರ್ಯನ ಬಿಸಿಗೆ ಸಮುದ್ರ, ಕೆರೆಯ ನೀರು ಆವಿಯಾಗಿ ಮೇಲೆ ಹೋಗುತ್ತದೆ. ಮೇಲೆ ತಣ್ಣಗಾಗಿ ಪುಟ್ಟ ಹನಿಗಳಾಗಿ ಮೋಡ ಆಗುತ್ತದೆ. ಹನಿಗಳು ದೊಡ್ಡದಾಗಿ ಭಾರವಾದಾಗ ಮಳೆಯಾಗಿ ಬೀಳುತ್ತವೆ."
+},
+{
+"id": 110,
+"keys": [
+[
+"thunder",
+"lightning",
+"ಗುಡುಗು",
+"ಸಿಡಿಲು",
+"ಮಿಂಚು"
+]
+],
+"en": "Lightning is a giant spark of electricity in the clouds. It heats the air so fast that the air makes a big boom, and that is thunder. Thunder is just a loud sound, and it cannot hurt you when you are indoors.",
+"kn": "ಮಿಂಚು ಮೋಡಗಳಲ್ಲಿ ಆಗುವ ದೊಡ್ಡ ವಿದ್ಯುತ್ ಕಿಡಿ. ಅದು ಗಾಳಿಯನ್ನು ಬೇಗ ಬಿಸಿ ಮಾಡುವುದರಿಂದ ದೊಡ್ಡ ಶಬ್ದ ಬರುತ್ತದೆ, ಅದೇ ಗುಡುಗು. ಗುಡುಗು ಬರೀ ಶಬ್ದ, ಮನೆಯೊಳಗೆ ಇದ್ದರೆ ಏನೂ ಆಗುವುದಿಲ್ಲ."
+},
+{
+"id": 111,
+"keys": [
+[
+"sea",
+"ocean",
+"ಸಮುದ್ರ",
+"ಕಡಲು"
+],
+[
+"salt",
+"salty",
+"ಉಪ್ಪು"
+]
+],
+"en": "Rivers carry tiny bits of salt from rocks into the sea. When the Sun dries up sea water, the water goes up but the salt stays behind. Over millions of years, the sea became salty.",
+"kn": "ನದಿಗಳು ಕಲ್ಲುಗಳಿಂದ ಪುಟ್ಟ ಉಪ್ಪಿನ ಕಣಗಳನ್ನು ಸಮುದ್ರಕ್ಕೆ ತರುತ್ತವೆ. ಸೂರ್ಯನ ಬಿಸಿಗೆ ನೀರು ಆವಿಯಾಗಿ ಹೋಗುತ್ತದೆ, ಉಪ್ಪು ಅಲ್ಲೇ ಉಳಿಯುತ್ತದೆ. ಕೋಟ್ಯಾಂತರ ವರ್ಷಗಳಲ್ಲಿ ಸಮುದ್ರ ಉಪ್ಪಾಯಿತು."
+},
+{
+"id": 112,
+"keys": [
+[
+"leaf",
+"leaves",
+"plant",
+"plants",
+"ಎಲೆ",
+"ಗಿಡ"
+],
+[
+"green",
+"ಹಸಿರು"
+]
+],
+"en": "Leaves are green because they have a special green colour inside called chlorophyll. It helps the plant use sunlight, water and air to make its own food.",
+"kn": "ಎಲೆಗಳಲ್ಲಿ ಪತ್ರಹರಿತ್ತು ಅನ್ನೋ ಹಸಿರು ಬಣ್ಣ ಇದೆ. ಅದರ ಸಹಾಯದಿಂದ ಗಿಡ ಸೂರ್ಯನ ಬೆಳಕು, ನೀರು, ಗಾಳಿಯಿಂದ ತನ್ನ ಆಹಾರ ತಾನೇ ಮಾಡಿಕೊಳ್ಳುತ್ತದೆ."
+},
+{
+"id": 113,
+"keys": [
+[
+"earth",
+"world",
+"ಭೂಮಿ"
+],
+[
+"round",
+"shape",
+"ball",
+"ದುಂಡ",
+"ಗುಂಡ",
+"ಆಕಾರ"
+]
+],
+"en": "The Earth is round like a ball. It is so big that it looks flat when we stand on it. Astronauts in space can see that it is a beautiful blue and white ball.",
+"kn": "ಭೂಮಿ ಚೆಂಡಿನಂತೆ ದುಂಡಗಿದೆ. ತುಂಬಾ ದೊಡ್ಡದಾದ್ದರಿಂದ ನಮಗೆ ಚಪ್ಪಟೆಯಾಗಿ ಕಾಣುತ್ತದೆ. ಬಾಹ್ಯಾಕಾಶದಿಂದ ನೋಡಿದರೆ ನೀಲಿ ಬಿಳಿ ಚೆಂಡಿನಂತೆ ಕಾಣುತ್ತದೆ."
+},
+{
+"id": 114,
+"keys": [
+[
+"dinosaur",
+"dinosaurs",
+"ಡೈನೋಸಾರ್"
+]
+],
+"en": "Dinosaurs were giant reptiles that lived millions of years ago, long before people. Some were as tall as buildings and some were as small as chickens. We know about them from their bones, called fossils.",
+"kn": "ಡೈನೋಸಾರ್‌ಗಳು ಕೋಟ್ಯಾಂತರ ವರ್ಷ ಹಿಂದೆ, ಮನುಷ್ಯರು ಬರುವ ತುಂಬಾ ಮುಂಚೆ ಇದ್ದ ದೊಡ್ಡ ಸರೀಸೃಪಗಳು. ಕೆಲವು ಕಟ್ಟಡದಷ್ಟು ಎತ್ತರ, ಕೆಲವು ಕೋಳಿಯಷ್ಟು ಚಿಕ್ಕವು. ಅವುಗಳ ಮೂಳೆಗಳಿಂದ, ಅಂದರೆ ಪಳೆಯುಳಿಕೆಗಳಿಂದ, ನಮಗೆ ಅವುಗಳ ಬಗ್ಗೆ ಗೊತ್ತು."
+},
+{
+"id": 115,
+"keys": [
+[
+"biggest",
+"largest",
+"ದೊಡ್ಡ"
+],
+[
+"animal",
+"ಪ್ರಾಣಿ"
+]
+],
+"en": "The biggest animal ever is the blue whale. It lives in the ocean and is longer than three buses in a row. On land, the biggest animal is the elephant.",
+"kn": "ಜಗತ್ತಿನ ಅತಿ ದೊಡ್ಡ ಪ್ರಾಣಿ ನೀಲಿ ತಿಮಿಂಗಿಲ. ಅದು ಸಮುದ್ರದಲ್ಲಿ ಇರುತ್ತದೆ, ಮೂರು ಬಸ್ಸುಗಳನ್ನು ಸಾಲಾಗಿ ಇಟ್ಟಷ್ಟು ಉದ್ದ. ನೆಲದ ಮೇಲೆ ಅತಿ ದೊಡ್ಡ ಪ್ರಾಣಿ ಆನೆ."
+},
+{
+"id": 116,
+"keys": [
+[
+"fastest",
+"speed",
+"ವೇಗ"
+],
+[
+"animal",
+"ಪ್ರಾಣಿ"
+]
+],
+"en": "The cheetah is the fastest animal on land. It can run as fast as a car on a highway, but only for a short time. In the sky, the peregrine falcon is even faster when it dives.",
+"kn": "ನೆಲದ ಮೇಲೆ ಅತಿ ವೇಗದ ಪ್ರಾಣಿ ಚೀತಾ. ಹೆದ್ದಾರಿಯ ಕಾರಿನಷ್ಟು ವೇಗವಾಗಿ ಓಡುತ್ತದೆ, ಆದರೆ ಸ್ವಲ್ಪ ಹೊತ್ತು ಮಾತ್ರ."
+},
+{
+"id": 117,
+"keys": [
+[
+"tallest",
+"ಎತ್ತರ"
+],
+[
+"animal",
+"ಪ್ರಾಣಿ"
+]
+],
+"en": "The giraffe is the tallest animal. Its long neck helps it eat leaves from the tops of trees, and its tongue is dark blue.",
+"kn": "ಜಿರಾಫೆ ಅತಿ ಎತ್ತರದ ಪ್ರಾಣಿ. ಉದ್ದವಾದ ಕುತ್ತಿಗೆಯಿಂದ ಮರದ ತುದಿಯ ಎಲೆ ತಿನ್ನುತ್ತದೆ. ಅದರ ನಾಲಿಗೆ ಕಡು ನೀಲಿ."
+},
+{
+"id": 118,
+"keys": [
+[
+"elephant",
+"elephants",
+"ಆನೆ"
+]
+],
+"en": "Elephants are the biggest animals on land. They use their trunks to drink, smell, hug and pick things up. They are gentle, remember things for a long time, and live in families led by a grandmother elephant.",
+"kn": "ಆನೆ ನೆಲದ ಮೇಲಿನ ಅತಿ ದೊಡ್ಡ ಪ್ರಾಣಿ. ಸೊಂಡಿಲಿನಿಂದ ನೀರು ಕುಡಿಯುತ್ತದೆ, ವಾಸನೆ ನೋಡುತ್ತದೆ, ವಸ್ತು ಎತ್ತುತ್ತದೆ. ಆನೆಗಳು ಸೌಮ್ಯ, ಬಹಳ ಕಾಲ ನೆನಪಿಟ್ಟುಕೊಳ್ಳುತ್ತವೆ, ಅಜ್ಜಿ ಆನೆಯ ನೇತೃತ್ವದಲ್ಲಿ ಕುಟುಂಬವಾಗಿ ಬದುಕುತ್ತವೆ."
+},
+{
+"id": 119,
+"keys": [
+[
+"sparrow",
+"sparrows",
+"ಗುಬ್ಬಚ್ಚಿ",
+"ಗುಬ್ಬಿ"
+]
+],
+"en": "Sparrows are small brown birds that love living near people. They chirp, eat grains and seeds, and build nests in little holes. You can help them by keeping a small bowl of water and some grains outside.",
+"kn": "ಗುಬ್ಬಚ್ಚಿ ಮನುಷ್ಯರ ಹತ್ತಿರ ಇರಲು ಇಷ್ಟಪಡುವ ಪುಟ್ಟ ಕಂದು ಹಕ್ಕಿ. ಚಿಂವ್ ಚಿಂವ್ ಅನ್ನುತ್ತಾ ಕಾಳು ತಿನ್ನುತ್ತದೆ, ಸಣ್ಣ ಸಂದಿಗಳಲ್ಲಿ ಗೂಡು ಕಟ್ಟುತ್ತದೆ. ಹೊರಗೆ ಸ್ವಲ್ಪ ನೀರು, ಕಾಳು ಇಟ್ಟರೆ ಅವುಗಳಿಗೆ ಸಹಾಯ ಆಗುತ್ತದೆ."
+},
+{
+"id": 120,
+"keys": [
+[
+"bee",
+"bees",
+"honey",
+"ಜೇನು"
+]
+],
+"en": "Bees fly from flower to flower drinking sweet nectar. Back in their hive, they turn the nectar into honey and store it in wax cells. While visiting flowers, they also help plants make fruits.",
+"kn": "ಜೇನುನೊಣಗಳು ಹೂವಿನಿಂದ ಹೂವಿಗೆ ಹಾರಿ ಮಕರಂದ ಕುಡಿಯುತ್ತವೆ. ಗೂಡಿಗೆ ಹಿಂತಿರುಗಿ ಅದನ್ನು ಜೇನುತುಪ್ಪವಾಗಿ ಮಾಡಿ ಇಡುತ್ತವೆ. ಹೂವುಗಳಿಗೆ ಹೋಗುವಾಗ ಗಿಡಗಳು ಹಣ್ಣು ಬಿಡಲು ಸಹಾಯ ಮಾಡುತ್ತವೆ."
+},
+{
+"id": 121,
+"keys": [
+[
+"butterfly",
+"butterflies",
+"caterpillar",
+"ಚಿಟ್ಟೆ",
+"ಕಂಬಳಿಹುಳು"
+]
+],
+"en": "A butterfly starts as a tiny egg, then hatches into a hungry caterpillar. The caterpillar wraps itself in a case called a chrysalis, and after some days a beautiful butterfly comes out.",
+"kn": "ಚಿಟ್ಟೆ ಮೊದಲು ಪುಟ್ಟ ಮೊಟ್ಟೆ, ನಂತರ ಹಸಿದ ಕಂಬಳಿಹುಳು. ಹುಳು ತನ್ನ ಸುತ್ತ ಗೂಡು ಕಟ್ಟಿಕೊಳ್ಳುತ್ತದೆ, ಕೆಲವು ದಿನಗಳ ನಂತರ ಸುಂದರ ಚಿಟ್ಟೆಯಾಗಿ ಹೊರಗೆ ಬರುತ್ತದೆ."
+},
+{
+"id": 122,
+"keys": [
+[
+"peacock",
+"peacocks",
+"ನವಿಲು"
+]
+],
+"en": "The peacock is India's national bird. The male spreads his shiny blue and green tail feathers like a fan and dances, especially when rain clouds come.",
+"kn": "ನವಿಲು ಭಾರತದ ರಾಷ್ಟ್ರೀಯ ಪಕ್ಷಿ. ಮಳೆ ಮೋಡ ಬಂದಾಗ ಗಂಡು ನವಿಲು ತನ್ನ ಹೊಳೆಯುವ ಗರಿಗಳನ್ನು ಬೀಸಣಿಗೆಯಂತೆ ಬಿಚ್ಚಿ ಕುಣಿಯುತ್ತದೆ."
+},
+{
+"id": 123,
+"keys": [
+[
+"sleep",
+"ನಿದ್ದೆ",
+"ನಿದ್ರೆ"
+],
+[
+"why",
+"ಯಾಕೆ",
+"ಏಕೆ",
+"ಏಕ"
+]
+],
+"en": "Sleep helps your body grow and rest, and helps your brain remember what you learned. Children need about ten to twelve hours of sleep every night.",
+"kn": "ನಿದ್ದೆ ನಿನ್ನ ದೇಹ ಬೆಳೆಯಲು, ವಿಶ್ರಾಂತಿ ಪಡೆಯಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ. ಕಲಿತದ್ದನ್ನು ಮೆದುಳು ನೆನಪಿಟ್ಟುಕೊಳ್ಳಲೂ ನಿದ್ದೆ ಬೇಕು. ಮಕ್ಕಳಿಗೆ ರಾತ್ರಿ ಹತ್ತರಿಂದ ಹನ್ನೆರಡು ಗಂಟೆ ನಿದ್ದೆ ಬೇಕು."
+},
+{
+"id": 124,
+"keys": [
+[
+"brush",
+"teeth",
+"tooth",
+"ಹಲ್ಲು"
+]
+],
+"en": "We brush our teeth to wash away tiny germs and bits of food that can make holes in our teeth. Brush gently for two minutes, in the morning and before bed.",
+"kn": "ಹಲ್ಲಿನಲ್ಲಿ ಉಳಿಯುವ ಆಹಾರ ಮತ್ತು ಪುಟ್ಟ ಕ್ರಿಮಿಗಳು ಹಲ್ಲಿಗೆ ತೂತು ಮಾಡಬಹುದು. ಅದಕ್ಕೇ ಬೆಳಿಗ್ಗೆ ಮತ್ತು ಮಲಗುವ ಮುಂಚೆ ಎರಡು ನಿಮಿಷ ಮೆತ್ತಗೆ ಹಲ್ಲು ಉಜ್ಜಬೇಕು."
+},
+{
+"id": 125,
+"keys": [
+[
+"week",
+"ವಾರ"
+],
+[
+"day",
+"days",
+"ದಿನ"
+]
+],
+"en": "There are seven days in a week: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday and Sunday.",
+"kn": "ವಾರಕ್ಕೆ ಏಳು ದಿನಗಳು: ಸೋಮವಾರ, ಮಂಗಳವಾರ, ಬುಧವಾರ, ಗುರುವಾರ, ಶುಕ್ರವಾರ, ಶನಿವಾರ, ಭಾನುವಾರ."
+},
+{
+"id": 126,
+"keys": [
+[
+"year",
+"ವರ್ಷ"
+],
+[
+"month",
+"months",
+"ತಿಂಗಳು",
+"ತಿಂಗಳ"
+]
+],
+"en": "A year has twelve months: January, February, March, April, May, June, July, August, September, October, November and December.",
+"kn": "ವರ್ಷಕ್ಕೆ ಹನ್ನೆರಡು ತಿಂಗಳುಗಳು: ಜನವರಿ, ಫೆಬ್ರವರಿ, ಮಾರ್ಚ್, ಏಪ್ರಿಲ್, ಮೇ, ಜೂನ್, ಜುಲೈ, ಆಗಸ್ಟ್, ಸೆಪ್ಟೆಂಬರ್, ಅಕ್ಟೋಬರ್, ನವೆಂಬರ್, ಡಿಸೆಂಬರ್."
+},
+{
+"id": 127,
+"keys": [
+[
+"year",
+"ವರ್ಷ"
+],
+[
+"days",
+"day",
+"ದಿನ"
+]
+],
+"en": "A year has 365 days. Every fourth year is a leap year with 366 days, because February gets one extra day.",
+"kn": "ವರ್ಷಕ್ಕೆ ಮುನ್ನೂರ ಅರವತ್ತೈದು ದಿನಗಳು. ನಾಲ್ಕು ವರ್ಷಕ್ಕೊಮ್ಮೆ ಫೆಬ್ರವರಿಗೆ ಒಂದು ದಿನ ಹೆಚ್ಚು, ಆಗ ಮುನ್ನೂರ ಅರವತ್ತಾರು ದಿನ."
+},
+{
+"id": 128,
+"keys": [
+[
+"biggest",
+"largest",
+"ದೊಡ್ಡ"
+],
+[
+"ocean",
+"sea",
+"ಸಾಗರ",
+"ಸಮುದ್ರ"
+]
+],
+"en": "The biggest ocean is the Pacific Ocean. It is so big that all the land on Earth could fit inside it. India is next to the Indian Ocean, the Arabian Sea and the Bay of Bengal.",
+"kn": "ಅತಿ ದೊಡ್ಡ ಸಾಗರ ಪೆಸಿಫಿಕ್ ಮಹಾಸಾಗರ. ಭೂಮಿಯ ಎಲ್ಲಾ ನೆಲವನ್ನೂ ಅದರೊಳಗೆ ಇಡಬಹುದು. ಭಾರತದ ಪಕ್ಕದಲ್ಲಿ ಹಿಂದೂ ಮಹಾಸಾಗರ, ಅರಬ್ಬೀ ಸಮುದ್ರ, ಬಂಗಾಳ ಕೊಲ್ಲಿ ಇವೆ."
+}
+]
+}

@@ -183,7 +183,7 @@ function deviceVoice(text){
 }
 async function speak(text){
   stopSpeaking(); stage.classList.add('talking');
-  try{ if(S.voice==='device'||!ctx) throw 0; await geminiVoice(text); }
+  try{ if(S.voice==='device'||!ctx||!S.key||!navigator.onLine) throw 0; await geminiVoice(text); }
   catch(e){ await deviceVoice(text); }
   stage.classList.remove('talking');
 }
@@ -228,8 +228,34 @@ function toWav(chunks,rate){
 }
 
 let busy=false;
+
+// ---------- Offline knowledge: checked answers about gods, epics, festivals and trivia (knowledge.json) ----------
+let PACK=null; fetch('knowledge.json').then(r=>r.ok?r.json():null).then(j=>{PACK=j}).catch(()=>{});
+function known(q){
+  if(!PACK||!q) return null;
+  const words=q.toLowerCase().replace(/['’]/g,'').replace(/[^\p{L}\p{M}\p{N}]+/gu,' ').trim().split(' ').filter(Boolean);
+  if(!words.length) return null;
+  const hit=(w,k)=>KANNADA.test(k)?w.startsWith(k):(w===k||w===k+'s'||w===k+'es');
+  let best=null,bestScore=0,bestCov=null;
+  for(const e of PACK.entries){
+    let score=0,ok=true; const cov=new Set();
+    for(const g of e.keys){let gb=0;words.forEach((w,i)=>{for(const k of g) if(hit(w,k)){cov.add(i);gb=Math.max(gb,k.length)}});if(!gb){ok=false;break}score+=gb+10}
+    if(ok&&score>bestScore){best=e;bestScore=score;bestCov=cov}
+  }
+  if(!best) return null;
+  const exact=words.every((w,i)=>bestCov.has(i)||PACK.stop_en.includes(w)||PACK.stop_kn.includes(w));
+  return {text:(KANNADA.test(q)||S.lang==='kn')?best.kn:best.en,exact};
+}
+function answerKnown(q,text){
+  stopSpeaking(); chat.innerHTML=''; add('kid',q);
+  lastLang=KANNADA.test(text)?'kn':'en';
+  S.archive.unshift({t:new Date().toLocaleString(),q,a:text,worry:false}); S.archive=S.archive.slice(0,100); save();
+  add('bot',text); setStatus(''); speak(text);
+}
 async function ask({text,wav}){
   if(busy) return;
+  const k=text&&!PRIVATE.test(text)?known(text):null;
+  if(k&&(k.exact||!S.key||!navigator.onLine)){answerKnown(text,k.text);return}
   if(!S.key){openSettings();setStatus('A grown-up needs to add a Gemini key first.');return}
   if(text&&PRIVATE.test(text)){add('kid',text);const r=kn()?'ಅದು ನಿನ್ನ ಗುಟ್ಟು ವಿಷಯ. ಬೇರೆ ಏನಾದರೂ ಕೇಳು!':'That is private information, so let us keep it a secret just for your family. Ask me something else!';add('bot',r);speak(r);return}
   busy=true; setStatus(kn()?'ಗುಬ್ಬಿ ಯೋಚಿಸುತ್ತಿದೆ...':'Gubbi is thinking...');
@@ -251,7 +277,7 @@ async function ask({text,wav}){
     S.archive.unshift({t:new Date().toLocaleString(),q:heard||text||'',a:reply,worry:!!out.worry}); S.archive=S.archive.slice(0,100); save();
     add('bot',reply,!!out.worry); setStatus(out.worry?'Please talk to a grown-up you trust.':'');
     busy=false; await speak(reply);
-  }catch(e){busy=false;kidBubble.remove();setStatus('Hmm, Gubbi got stuck. Check the internet and try again.')}
+  }catch(e){busy=false;kidBubble.remove();if(k){answerKnown(text,k.text);return}setStatus(kn()?'ಈಗ ಇಂಟರ್ನೆಟ್ ಇಲ್ಲ. ರಾಮ, ಕೃಷ್ಣ, ಹಬ್ಬಗಳ ಬಗ್ಗೆ ಟೈಪ್ ಮಾಡಿ ಕೇಳು.':'No internet right now. Type a question about Rama, Krishna, festivals or animals and I can still answer.')}
 }
 
 $('mic').addEventListener('click',()=>{ if(rec) stopListening(); else if(!busy) startListening(); });
