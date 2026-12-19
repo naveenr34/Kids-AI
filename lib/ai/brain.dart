@@ -1,6 +1,9 @@
 import 'dart:typed_data';
 
+import 'package:http/http.dart' as http;
+
 import '../settings.dart';
+import 'answer_memory.dart';
 import 'prompt.dart';
 import 'providers.dart';
 
@@ -10,22 +13,33 @@ class AllProvidersExhausted implements Exception {}
 class NoKeys implements Exception {}
 
 class Reply {
-  Reply(this.text, {this.worry = false, this.provider});
+  Reply(this.text, {this.worry = false, this.provider, this.fromMemory = false, this.blocked = false});
+  final bool blocked;
   final String text;
   final bool worry;
   final ProviderId? provider;
+  final bool fromMemory;
 }
 
 /// Tries providers in the parent's order and falls back when one runs out.
 class Brain {
-  Brain(this.settings);
+  Brain(this.settings, [this.memory, this.client]);
+  final http.Client? client;
   final AppSettings settings;
+  final AnswerStore? memory;
   final List<ChatMsg> history = [];
   final Set<ProviderId> exhausted = {};
 
   Future<Reply> ask(String question) async {
     final lang = settings.lang;
     if (privateInfo.hasMatch(question)) return Reply(privateReply(lang));
+    final saved = await memory?.recall(question, lang, settings.age);
+    if (saved != null) {
+      history
+        ..add(ChatMsg(true, question))
+        ..add(ChatMsg(false, saved));
+      return Reply(saved, fromMemory: true);
+    }
     final usable = settings.order.where(settings.hasKey).toList();
     if (usable.isEmpty) throw NoKeys();
     history.add(ChatMsg(true, question));
@@ -37,11 +51,22 @@ class Brain {
     for (final p in usable) {
       if (exhausted.contains(p)) continue;
       try {
-        var text = await askProvider(p,
-            apiKey: settings.key(p)!, model: settings.model(p), system: system, history: history);
+        var text = await askProvider(
+          p,
+          apiKey: settings.key(p)!,
+          model: settings.model(p),
+          system: system,
+          history: history,
+          client: client,
+        );
         final worry = text.startsWith('[WORRY]');
         text = text.replaceFirst('[WORRY]', '').trim();
+        if (looksUnsafe(text)) {
+          history.removeLast(); // drop the question so a jailbreak can't build on it
+          return Reply(unsafeReply(lang), worry: worry, provider: p, blocked: true);
+        }
         history.add(ChatMsg(false, text));
+        if (!worry) await memory?.remember(question, text, lang, settings.age);
         return Reply(text, worry: worry, provider: p);
       } on QuotaExceeded {
         exhausted.add(p);
@@ -55,7 +80,7 @@ class Brain {
     for (final p in [ProviderId.gemini, ProviderId.openai]) {
       if (!settings.hasKey(p) || exhausted.contains(p)) continue;
       try {
-        return await transcribe(p, apiKey: settings.key(p)!, wav: wav);
+        return await transcribe(p, apiKey: settings.key(p)!, wav: wav, client: client);
       } on QuotaExceeded {
         exhausted.add(p);
       }

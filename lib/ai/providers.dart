@@ -40,17 +40,13 @@ Future<String> askProvider(
     case ProviderId.claude:
       r = await c.post(
         Uri.parse('https://api.anthropic.com/v1/messages'),
-        headers: {
-          'x-api-key': apiKey,
-          'anthropic-version': '2023-06-01',
-          'content-type': 'application/json',
-        },
+        headers: {'x-api-key': apiKey, 'anthropic-version': '2023-06-01', 'content-type': 'application/json'},
         body: jsonEncode({
           'model': model,
           'max_tokens': 400,
           'system': system,
           'messages': [
-            for (final m in history) {'role': m.fromChild ? 'user' : 'assistant', 'content': m.text}
+            for (final m in history) {'role': m.fromChild ? 'user' : 'assistant', 'content': m.text},
           ],
         }),
       );
@@ -61,17 +57,17 @@ Future<String> askProvider(
         body: jsonEncode({
           'systemInstruction': {
             'parts': [
-              {'text': system}
-            ]
+              {'text': system},
+            ],
           },
           'contents': [
             for (final m in history)
               {
                 'role': m.fromChild ? 'user' : 'model',
                 'parts': [
-                  {'text': m.text}
-                ]
-              }
+                  {'text': m.text},
+                ],
+              },
           ],
           'generationConfig': {'maxOutputTokens': 400},
         }),
@@ -84,7 +80,7 @@ Future<String> askProvider(
           'model': model,
           'messages': [
             {'role': 'system', 'content': system},
-            for (final m in history) {'role': m.fromChild ? 'user' : 'assistant', 'content': m.text}
+            for (final m in history) {'role': m.fromChild ? 'user' : 'assistant', 'content': m.text},
           ],
         }),
       );
@@ -93,7 +89,8 @@ Future<String> askProvider(
   final j = jsonDecode(utf8.decode(r.bodyBytes)) as Map<String, dynamic>;
   final text = switch (p) {
     ProviderId.claude => (j['content'] as List).where((b) => b['type'] == 'text').map((b) => b['text']).join(),
-    ProviderId.gemini => ((j['candidates'] as List).first['content']['parts'] as List).map((x) => x['text'] ?? '').join(),
+    ProviderId.gemini =>
+      ((j['candidates'] as List).first['content']['parts'] as List).map((x) => x['text'] ?? '').join(),
     ProviderId.openai => (j['choices'] as List).first['message']['content'] as String,
   };
   return text.trim();
@@ -112,13 +109,15 @@ Future<String> transcribe(ProviderId p, {required String apiKey, required Uint8L
           {
             'role': 'user',
             'parts': [
-              {'text': 'Write down exactly what this young child says. It may be English or Kannada (use Kannada script). Reply with only the words.'},
               {
-                'inlineData': {'mimeType': 'audio/wav', 'data': base64Encode(wav)}
-              }
-            ]
-          }
-        ]
+                'text': 'Write down exactly what this young child says. It may be English or Kannada (use Kannada script). Reply with only the words.',
+              },
+              {
+                'inlineData': {'mimeType': 'audio/wav', 'data': base64Encode(wav)},
+              },
+            ],
+          },
+        ],
       }),
     );
     _check(p, r);

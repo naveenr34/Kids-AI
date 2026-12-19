@@ -31,3 +31,17 @@ final privateInfo = RegExp(
 String privateReply(Lang lang) => lang == Lang.kn
     ? 'ಅದು ನಿನ್ನ ಗುಟ್ಟು ವಿಷಯ, ಅದನ್ನು ನಿನ್ನಲ್ಲೇ ಇಟ್ಟುಕೋ. ಬೇರೆ ಏನಾದರೂ ಕೇಳು!'
     : 'That is private information, so let us keep it a secret just for your family. Ask me something else!';
+
+/// Last check on every AI answer before a child sees or hears it, and before
+/// it is remembered. Catches a model that was talked out of its rules.
+final _unsafeOutput = RegExp(
+  r'\b(sex\w*|porn\w*|nude|naked|kill yourself|suicide method|drugs?|cocaine|weed|alcohol|beer|vodka|gun|knife|fuck\w*|shit|bitch)\b'
+  r'|https?://|www\.|\b\d{10}\b',
+  caseSensitive: false,
+);
+
+bool looksUnsafe(String answer) => _unsafeOutput.hasMatch(answer);
+
+String unsafeReply(Lang lang) => lang == Lang.kn
+    ? 'ಅದು ದೊಡ್ಡವರನ್ನು ಕೇಳಬೇಕಾದ ಪ್ರಶ್ನೆ. ಬಾ, ಪ್ರಾಣಿಗಳ ಬಗ್ಗೆ ಮಾತಾಡೋಣ!'
+    : 'That is a question for a grown-up. Shall we talk about animals or stars instead?';

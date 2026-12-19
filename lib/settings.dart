@@ -6,10 +6,10 @@ enum ProviderId { claude, gemini, openai }
 
 extension ProviderName on ProviderId {
   String get label => switch (this) {
-        ProviderId.claude => 'Claude',
-        ProviderId.gemini => 'Gemini',
-        ProviderId.openai => 'ChatGPT (OpenAI)',
-      };
+    ProviderId.claude => 'Claude',
+    ProviderId.gemini => 'Gemini',
+    ProviderId.openai => 'ChatGPT (OpenAI)',
+  };
 }
 
 enum AgeBand { young, older } // 3 to 5, 6 to 10
@@ -31,6 +31,7 @@ class AppSettings {
       final k = await _secure.read(key: 'key_${p.name}');
       if (k != null && k.isNotEmpty) s._keys[p] = k;
     }
+    s.picovoiceKey = await _secure.read(key: 'picovoice');
     return s;
   }
 
@@ -57,10 +58,24 @@ class AppSettings {
   Future<void> setModel(ProviderId p, String m) => _prefs.setString('model_${p.name}', m);
 
   static String defaultModel(ProviderId p) => switch (p) {
-        ProviderId.claude => 'claude-haiku-5-5',
-        ProviderId.gemini => 'gemini-flash-latest',
-        ProviderId.openai => 'gpt-5-mini',
-      };
+    ProviderId.claude => 'claude-haiku-5-5',
+    ProviderId.gemini => 'gemini-flash-latest',
+    ProviderId.openai => 'gpt-5-mini',
+  };
+
+  /// Wake word: listen for "Gubbi" on the tablet. Needs a Picovoice AccessKey.
+  bool get wakeEnabled => _prefs.getBool('wake') ?? false;
+  set wakeEnabled(bool v) => _prefs.setBool('wake', v);
+  String? picovoiceKey;
+
+  Future<void> setPicovoiceKey(String? v) async {
+    picovoiceKey = (v == null || v.trim().isEmpty) ? null : v.trim();
+    if (picovoiceKey == null) {
+      await _secure.delete(key: 'picovoice');
+    } else {
+      await _secure.write(key: 'picovoice', value: picovoiceKey);
+    }
+  }
 
   String? key(ProviderId p) => _keys[p];
   bool hasKey(ProviderId p) => _keys.containsKey(p);
