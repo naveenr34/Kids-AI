@@ -161,11 +161,12 @@ function unlockAudio(){
   try{if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}}catch(e){}
 }
 function stopSpeaking(){try{playing&&playing.stop()}catch(e){};playing=null;try{speechSynthesis.cancel()}catch(e){}}
+const sayable=t=>t.replace(/\bGubbi\b/g,'Gubby').replace(/\bgubbi\b/g,'gubby'); // voices said "Gopi"
 async function geminiVoice(text){
   const isKn=KANNADA.test(text);
   const r=await gemini(TTS_MODELS,{
     // Only the words to say: style instructions in the prompt were sometimes read aloud and made it over-dramatic.
-    contents:[{parts:[{text:text.replace(/!/g,'.')}]}],
+    contents:[{parts:[{text:sayable(text).replace(/!/g,'.')}]}],
     generationConfig:{responseModalities:['AUDIO'],speechConfig:{languageCode:isKn?'kn-IN':'en-IN',voiceConfig:{prebuiltVoiceConfig:{voiceName:S.voice}}}}});
   if(!r.ok) throw new Error('tts '+r.status);
   const j=await r.json(); const part=j.candidates?.[0]?.content?.parts?.find(p=>p.inlineData);
@@ -180,7 +181,7 @@ async function geminiVoice(text){
 function deviceVoice(text){
   return new Promise(res=>{
     if(!window.speechSynthesis) return res();
-    speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text);
+    speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(sayable(text));
     const vs=speechSynthesis.getVoices(); const want=KANNADA.test(text)?['kn']:['en-IN','en-GB','en'];
     for(const w of want){const v=vs.find(v=>v.lang&&v.lang.replace('_','-').toLowerCase().startsWith(w.toLowerCase()));if(v){u.voice=v;u.lang=v.lang;break}}
     u.rate=0.85;u.pitch=1.15;u.onend=res;u.onerror=res;speechSynthesis.speak(u);
