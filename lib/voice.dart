@@ -5,6 +5,7 @@ import 'dart:typed_data';
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:crypto/crypto.dart';
+import 'package:flutter/services.dart' show AssetManifest, rootBundle;
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
@@ -91,6 +92,12 @@ class Voice {
     final kannada = kannadaScript.hasMatch(text);
     try {
       // One request per answer: the free voice limit is small, so the answer is not split.
+      // Built-in answers ship with their Google voice already made.
+      final clip = voiceClipName(text);
+      if (await _hasBundled(clip)) {
+        await _playSource(AssetSource('voice/$clip'));
+        return true;
+      }
       final audio = await _cloudAudio(text, s);
       if (audio != null) {
         await _play(audio);
@@ -112,10 +119,18 @@ class Voice {
     }
   }
 
-  Future<void> _play(File f) async {
+  static Set<String>? _bundled;
+  Future<bool> _hasBundled(String clip) async {
+    _bundled ??= (await AssetManifest.loadFromAssetBundle(rootBundle)).listAssets().toSet();
+    return _bundled!.contains('assets/voice/$clip');
+  }
+
+  Future<void> _play(File f) => _playSource(DeviceFileSource(f.path));
+
+  Future<void> _playSource(Source src) async {
     _playerUsed = true;
     final Future<void> done = _player.onPlayerComplete.first.then((_) {});
-    await _player.play(DeviceFileSource(f.path));
+    await _player.play(src);
     // Never wait forever if the player stops without saying so.
     await Future.any<void>([done, Future<void>.delayed(const Duration(minutes: 3))]);
   }

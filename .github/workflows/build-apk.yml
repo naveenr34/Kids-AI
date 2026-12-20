@@ -88,6 +88,44 @@ jobs:
           disable-animations: true
           script: flutter test integration_test --timeout 10m
 
+  voice-pack:
+    # Makes the Google voice audio for every built-in answer and saves it in the
+    # app (assets/voice). Started by hand; needs the GEMINI_API_KEY secret.
+    # Skips clips already made, so after a free daily limit just run it again.
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: subosito/flutter-action@v2
+        if: env.GEMINI_API_KEY != ''
+        with:
+          channel: stable
+          cache: true
+      - name: Make voice clips
+        if: env.GEMINI_API_KEY != ''
+        run: |
+          flutter pub get
+          dart run tool/make_voice_pack.dart | tee pack.txt
+          grep '^VOICE PACK' pack.txt >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Save clips and rebuild the app with them
+        if: env.GEMINI_API_KEY != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add assets/voice
+          if git diff --cached --quiet; then echo "No new clips"; exit 0; fi
+          git -c user.name="gubbi-bot" -c user.email="actions@users.noreply.github.com" \
+            commit -m "Voice pack: $(git diff --cached --name-only | wc -l) new Google voice clips"
+          git push origin HEAD:${{ github.ref_name }}
+          gh workflow run build-apk.yml --ref "${{ github.ref_name }}"
+
   voice-live:
     # Real voice round trip against Gemini, with timings. Runs only when the
     # GEMINI_API_KEY repository secret is set, and only when started by hand

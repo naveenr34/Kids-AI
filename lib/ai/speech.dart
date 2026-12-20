@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:crypto/crypto.dart';
 import 'package:http/http.dart' as http;
 
 /// Gubbi's natural voice: Gemini text to speech, returned as a WAV file.
@@ -9,6 +10,10 @@ import 'package:http/http.dart' as http;
 const ttsModels = ['gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts'];
 const defaultVoice = 'Sulafat';
 final kannadaScript = RegExp(r'[\u0C80-\u0CFF]');
+
+/// File name of the built-in voice clip for [text] (in assets/voice/).
+/// Uses the exact words and voice, so a changed answer gets a new clip.
+String voiceClipName(String text) => '${sha1.convert(utf8.encode('$defaultVoice|$text'))}.m4a';
 
 /// Why the last cloud voice request failed, shown to grown-ups (null when it worked).
 String? lastSpeechError;

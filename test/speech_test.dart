@@ -80,4 +80,10 @@ void main() {
     expect(await geminiSpeech('Hello', apiKey: 'g', client: client), isNotNull);
     expect(n, 2);
   });
+
+  test('built-in voice clips are named by their exact words', () {
+    expect(voiceClipName('Hello'), voiceClipName('Hello'));
+    expect(voiceClipName('Hello'), isNot(voiceClipName('Hello.')));
+    expect(voiceClipName('ರಾಮ'), endsWith('.m4a'));
+  });
 }
