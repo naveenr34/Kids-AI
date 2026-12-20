@@ -52,3 +52,11 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+// Plugins ship their own x86 native libraries (sherpa-onnx's are 33 MB), which the
+// ABI filter above does not remove. Drop them from release APKs only.
+androidComponents {
+    onVariants(selector().withBuildType("release")) { variant ->
+        variant.packaging.jniLibs.excludes.addAll(listOf("lib/x86/**", "lib/x86_64/**"))
+    }
+}
