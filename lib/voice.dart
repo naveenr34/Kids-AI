@@ -90,17 +90,10 @@ class Voice {
     await stopSpeaking();
     final kannada = kannadaScript.hasMatch(text);
     try {
-      // The cloud voice takes longer for longer text, so the first sentence is
-      // made first and plays while the rest is being made.
-      final parts = splitForSpeech(text);
-      final first = await _cloudAudio(parts[0], s);
-      if (first != null) {
-        final rest = parts.length > 1
-            ? _cloudAudio(parts[1], s).then<File?>((f) => f, onError: (Object _) => null)
-            : null;
-        await _play(first);
-        final second = await rest;
-        if (second != null) await _play(second);
+      // One request per answer: the free voice limit is small, so the answer is not split.
+      final audio = await _cloudAudio(text, s);
+      if (audio != null) {
+        await _play(audio);
         return true;
       }
     } catch (e) {

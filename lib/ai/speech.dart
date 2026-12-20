@@ -23,6 +23,7 @@ Future<Uint8List?> geminiSpeech(
   required String apiKey,
   String voice = defaultVoice,
   http.Client? client,
+  bool retried = false,
 }) async {
   final c = client ?? http.Client();
   try {
@@ -52,9 +53,15 @@ Future<Uint8List?> geminiSpeech(
             }),
           )
           .timeout(const Duration(seconds: 90)); // long Kannada answers can take a while
-      // Model not available, or its free limit used up: try the next one.
-      if (r.statusCode == 404 || r.statusCode == 429) {
-        lastSpeechError = 'voice ${r.statusCode} on $m';
+      if (r.statusCode == 404) continue; // model not available: try the next one
+      if (r.statusCode == 429) {
+        // Free limit reached. A per-minute limit says how long to wait: wait once if it is short.
+        final wait = _retryDelay(r.body);
+        if (wait != null && wait <= const Duration(seconds: 20) && !retried) {
+          await Future<void>.delayed(wait + const Duration(milliseconds: 500));
+          return await geminiSpeech(text, apiKey: apiKey, voice: voice, client: client, retried: true);
+        }
+        lastSpeechError = 'free voice limit reached: ${_message(r.body)}';
         continue;
       }
       if (r.statusCode != 200) {
@@ -78,11 +85,16 @@ Future<Uint8List?> geminiSpeech(
   }
 }
 
+Duration? _retryDelay(String body) {
+  final m = RegExp(r'"retryDelay"\s*:\s*"(\d+(?:\.\d+)?)s"').firstMatch(body);
+  return m == null ? null : Duration(milliseconds: (double.parse(m[1]!) * 1000).round());
+}
+
 String _message(String body) {
   try {
     return '${jsonDecode(body)['error']['message']}';
   } catch (_) {
-    return body.length > 120 ? body.substring(0, 120) : body;
+    return body.length > 160 ? body.substring(0, 160) : body;
   }
 }
 

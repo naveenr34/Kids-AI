@@ -52,4 +52,32 @@ void main() {
     expect(forSpeech('I am Gubbi, your friend. gubbi means sparrow.'), 'I am Gubby, your friend. gubby means sparrow.');
     expect(forSpeech('ನಾನು ಗುಬ್ಬಿ'), 'ನಾನು ಗುಬ್ಬಿ');
   });
+
+  test('a short per-minute limit is waited out once, then it tries again', () async {
+    var n = 0;
+    final client = MockClient((req) async {
+      n++;
+      if (n == 1) {
+        return http.Response('{"error":{"code":429,"message":"Quota exceeded","details":[{"retryDelay":"1s"}]}}', 429);
+      }
+      return http.Response(
+        jsonEncode({
+          'candidates': [
+            {
+              'content': {
+                'parts': [
+                  {
+                    'inlineData': {'mimeType': 'audio/L16;codec=pcm;rate=24000', 'data': base64Encode(Uint8List(10))},
+                  },
+                ],
+              },
+            },
+          ],
+        }),
+        200,
+      );
+    });
+    expect(await geminiSpeech('Hello', apiKey: 'g', client: client), isNotNull);
+    expect(n, 2);
+  });
 }
