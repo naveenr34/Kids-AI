@@ -31,7 +31,6 @@ class AppSettings {
       final k = await _secure.read(key: 'key_${p.name}');
       if (k != null && k.isNotEmpty) s._keys[p] = k;
     }
-    s.picovoiceKey = await _secure.read(key: 'picovoice');
     return s;
   }
 
@@ -63,19 +62,9 @@ class AppSettings {
     ProviderId.openai => 'gpt-5-mini',
   };
 
-  /// Wake word: listen for "Gubbi" on the tablet. Needs a Picovoice AccessKey.
+  /// Wake word: listen for "Gubbi" on the tablet (offline, no key needed).
   bool get wakeEnabled => _prefs.getBool('wake') ?? false;
   set wakeEnabled(bool v) => _prefs.setBool('wake', v);
-  String? picovoiceKey;
-
-  Future<void> setPicovoiceKey(String? v) async {
-    picovoiceKey = (v == null || v.trim().isEmpty) ? null : v.trim();
-    if (picovoiceKey == null) {
-      await _secure.delete(key: 'picovoice');
-    } else {
-      await _secure.write(key: 'picovoice', value: picovoiceKey);
-    }
-  }
 
   String? key(ProviderId p) => _keys[p];
   bool hasKey(ProviderId p) => _keys.containsKey(p);

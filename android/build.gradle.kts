@@ -15,8 +15,7 @@ subprojects {
     val newSubprojectBuildDir: Directory = newBuildDir.dir(project.name)
     project.layout.buildDirectory.value(newSubprojectBuildDir)
 }
-// Some plugins (porcupine_flutter, flutter_voice_processor) still compile against
-// Android 31, but their AndroidX dependencies need 34 or newer. Raise it for them.
+// Some plugins may still compile against an old Android SDK, but their AndroidX dependencies need 34 or newer. Raise it for them.
 subprojects {
     afterEvaluate {
         extensions.findByType(com.android.build.api.dsl.LibraryExtension::class.java)?.apply {

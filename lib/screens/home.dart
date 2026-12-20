@@ -105,16 +105,17 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<void> _startWake() async {
     final s = widget.settings;
-    if (!s.wakeEnabled || s.picovoiceKey == null) {
+    if (!s.wakeEnabled) {
       await wakeWord.stop();
       return;
     }
-    final err = await wakeWord.start(s.picovoiceKey!, _onWake);
-    if (mounted && err == null) {
-      setState(
-        () => status = kn ? '"ಗುಬ್ಬಿ" ಎಂದು ಕರೆ!' : 'Say "${wakeWord.usingGubbi ? 'Gubbi' : 'Bumblebee'}" to call me!',
-      );
-    }
+    final err = await wakeWord.start(_onWake);
+    if (!mounted) return;
+    setState(
+      () => status = err == null
+          ? (kn ? '"ಗುಬ್ಬಿ" ಎಂದು ಕರೆ!' : 'Say "Gubbi" to call me!')
+          : 'Gubbi can\'t listen for her name right now ($err). Tap the button instead.',
+    );
   }
 
   /// "Gubbi!" was heard: listen hands-free, answer, then wait for the next call.

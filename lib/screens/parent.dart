@@ -44,7 +44,6 @@ class _ParentScreenState extends State<ParentScreen> {
   late final Map<ProviderId, TextEditingController> keys = {
     for (final p in ProviderId.values) p: TextEditingController(), // saved keys are never shown again
   };
-  late final pico = TextEditingController();
   int? remembered;
 
   @override
@@ -185,17 +184,6 @@ class _ParentScreenState extends State<ParentScreen> {
             ),
             value: s.wakeEnabled,
             onChanged: (v) => setState(() => s.wakeEnabled = v),
-          ),
-          TextField(
-            controller: pico,
-            obscureText: true,
-            decoration: InputDecoration(
-              labelText: s.picovoiceKey == null
-                  ? 'Picovoice AccessKey (free at console.picovoice.ai)'
-                  : 'Picovoice key added (type to replace)',
-            ),
-            onSubmitted: (v) => s.setPicovoiceKey(v),
-            onChanged: (v) => s.setPicovoiceKey(v),
           ),
           const _H('Gubbi\'s memory'),
           Text(
