@@ -34,6 +34,11 @@ android {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.getByName("debug")
+            // Tablets and phones are ARM. Leaving out x86 keeps the wake word engine's
+            // native libraries from tripling the APK size. Debug builds keep x86_64 for the emulator.
+            ndk {
+                abiFilters += listOf("armeabi-v7a", "arm64-v8a")
+            }
         }
     }
 }
