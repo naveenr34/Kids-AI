@@ -95,7 +95,9 @@ class Voice {
       final parts = splitForSpeech(text);
       final first = await _cloudAudio(parts[0], s);
       if (first != null) {
-        final rest = parts.length > 1 ? _cloudAudio(parts[1], s).catchError((_) => null) : null;
+        final rest = parts.length > 1
+            ? _cloudAudio(parts[1], s).then<File?>((f) => f, onError: (Object _) => null)
+            : null;
         await _play(first);
         final second = await rest;
         if (second != null) await _play(second);
@@ -119,10 +121,10 @@ class Voice {
 
   Future<void> _play(File f) async {
     _playerUsed = true;
-    final done = _player.onPlayerComplete.first;
+    final Future<void> done = _player.onPlayerComplete.first.then((_) {});
     await _player.play(DeviceFileSource(f.path));
     // Never wait forever if the player stops without saying so.
-    await done.timeout(const Duration(minutes: 3), onTimeout: () {});
+    await Future.any<void>([done, Future<void>.delayed(const Duration(minutes: 3))]);
   }
 
   /// Cloud voice audio for [text], from the tablet's cache or freshly made.
