@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../ai/answer_memory.dart';
 import '../ai/brain.dart';
 import '../ai/knowledge.dart';
+import '../ai/speech.dart';
 import '../settings.dart';
 import '../voice.dart';
 import '../wake.dart';
@@ -56,9 +57,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<void> _sayAgain(String text) async {
     if (!await voice.speak(text, widget.settings) && mounted) {
-      setState(
-        () => status = 'Gubbi cannot speak Kannada on this tablet yet. A grown-up can add a Gemini key in settings.',
-      );
+      final why = lastSpeechError == null ? '' : ' ($lastSpeechError)';
+      setState(() => status = 'Gubbi could not say this out loud$why.');
     }
   }
 
@@ -90,11 +90,7 @@ class _HomeScreenState extends State<HomeScreen> {
         thinking = false; // she can ask the next question while Gubbi talks
       });
       _down();
-      if (!await voice.speak(r.text, widget.settings) && mounted) {
-        setState(
-          () => status = 'Gubbi cannot speak Kannada on this tablet yet. A grown-up can add a Gemini key in settings.',
-        );
-      }
+      await _sayAgain(r.text);
     } on NoKeys {
       _openParent('Add at least one AI key so Gubbi can answer.');
     } on AllProvidersExhausted {

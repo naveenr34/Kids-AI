@@ -47,4 +47,9 @@ void main() {
     expect(urls.first, contains('gemini-3.8-flash-tts'));
     expect(urls.last, contains('gemini-3.8-flash-lite-tts'));
   });
+
+  test('"Gubbi" is spelled the way it sounds for the voice, Kannada is left alone', () {
+    expect(forSpeech('I am Gubbi, your friend. gubbi means sparrow.'), 'I am Gubby, your friend. gubby means sparrow.');
+    expect(forSpeech('ನಾನು ಗುಬ್ಬಿ'), 'ನಾನು ಗುಬ್ಬಿ');
+  });
 }

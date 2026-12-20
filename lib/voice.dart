@@ -90,25 +90,27 @@ class Voice {
     await stopSpeaking();
     final kannada = kannadaScript.hasMatch(text);
     try {
-      // Speak the first sentence as soon as it is ready while the rest is made,
-      // so she hears Gubbi start talking sooner.
+      // The cloud voice takes longer for longer text, so the first sentence is
+      // made first and plays while the rest is being made.
       final parts = splitForSpeech(text);
-      final rest = parts.length > 1 ? _cloudAudio(parts[1], s).catchError((_) => null) : null;
       final first = await _cloudAudio(parts[0], s);
       if (first != null) {
+        final rest = parts.length > 1 ? _cloudAudio(parts[1], s).catchError((_) => null) : null;
         await _play(first);
         final second = await rest;
         if (second != null) await _play(second);
         return true;
       }
-    } catch (_) {}
+    } catch (e) {
+      lastSpeechError = 'voice: $e';
+    }
     try {
       await init();
       final lang = kannada ? 'kn-IN' : 'en-IN';
       if (kannada && await _tts.isLanguageAvailable(lang) != true) return false; // would only read the dots
       await _tts.setLanguage(lang);
       await _tts.setSpeechRate(s.speechRate);
-      await _tts.speak(text);
+      await _tts.speak(forSpeech(text));
       return true;
     } catch (_) {
       return false; // no voice engine: the answer is still on screen
@@ -119,7 +121,8 @@ class Voice {
     _playerUsed = true;
     final done = _player.onPlayerComplete.first;
     await _player.play(DeviceFileSource(f.path));
-    await done;
+    // Never wait forever if the player stops without saying so.
+    await done.timeout(const Duration(minutes: 3), onTimeout: () {});
   }
 
   /// Cloud voice audio for [text], from the tablet's cache or freshly made.
@@ -129,7 +132,10 @@ class Voice {
     final file = File('${dir.path}/$name.wav');
     if (await file.exists()) return file;
     final key = s.key(ProviderId.gemini);
-    if (key == null) return null;
+    if (key == null) {
+      lastSpeechError = 'no Gemini key';
+      return null;
+    }
     final wav = await geminiSpeech(text, apiKey: key, client: client);
     if (wav == null) return null;
     await dir.create(recursive: true);

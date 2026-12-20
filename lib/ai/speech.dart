@@ -10,6 +10,14 @@ const ttsModels = ['gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts'];
 const defaultVoice = 'Sulafat';
 final kannadaScript = RegExp(r'[\u0C80-\u0CFF]');
 
+/// Why the last cloud voice request failed, shown to grown-ups (null when it worked).
+String? lastSpeechError;
+
+/// Text as it should be said: voices read "Gubbi" as "Gopi", so English text
+/// spells it the way it sounds (rhymes with "chubby").
+String forSpeech(String text) =>
+    text.replaceAllMapped(RegExp(r'\bGubbi\b', caseSensitive: false), (m) => m[0]![0] == 'G' ? 'Gubby' : 'gubby');
+
 Future<Uint8List?> geminiSpeech(
   String text, {
   required String apiKey,
@@ -28,7 +36,7 @@ Future<Uint8List?> geminiSpeech(
               'contents': [
                 {
                   'parts': [
-                    {'text': text.replaceAll('!', '.')},
+                    {'text': forSpeech(text).replaceAll('!', '.')},
                   ],
                 },
               ],
@@ -43,21 +51,38 @@ Future<Uint8List?> geminiSpeech(
               },
             }),
           )
-          .timeout(const Duration(seconds: 30));
-      if (r.statusCode == 404) continue; // model not available: try the next one
-      if (r.statusCode != 200) return null;
+          .timeout(const Duration(seconds: 90)); // long Kannada answers can take a while
+      // Model not available, or its free limit used up: try the next one.
+      if (r.statusCode == 404 || r.statusCode == 429) {
+        lastSpeechError = 'voice ${r.statusCode} on $m';
+        continue;
+      }
+      if (r.statusCode != 200) {
+        lastSpeechError = 'voice ${r.statusCode}: ${_message(r.body)}';
+        return null;
+      }
       final parts = (jsonDecode(r.body)['candidates']?[0]?['content']?['parts'] as List?) ?? const [];
       for (final p in parts) {
         final data = p['inlineData'];
         if (data == null) continue;
         final rate = int.tryParse(RegExp(r'rate=(\d+)').firstMatch('${data['mimeType']}')?.group(1) ?? '') ?? 24000;
+        lastSpeechError = null;
         return wavFromPcm(base64Decode(data['data'] as String), rate);
       }
+      lastSpeechError = 'voice: no audio in reply';
       return null;
     }
     return null;
   } finally {
     if (client == null) c.close();
+  }
+}
+
+String _message(String body) {
+  try {
+    return '${jsonDecode(body)['error']['message']}';
+  } catch (_) {
+    return body.length > 120 ? body.substring(0, 120) : body;
   }
 }
 
