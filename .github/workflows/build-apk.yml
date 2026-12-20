@@ -111,6 +111,8 @@ jobs:
       - name: Make voice clips
         if: env.GEMINI_API_KEY != ''
         run: |
+          set -o pipefail
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           flutter pub get
           dart run tool/make_voice_pack.dart | tee pack.txt
           grep '^VOICE PACK' pack.txt >> "$GITHUB_STEP_SUMMARY" || true
