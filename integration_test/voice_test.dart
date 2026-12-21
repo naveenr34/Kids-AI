@@ -63,29 +63,37 @@ void main() {
     expectSpoken(ok!, 'saved clip');
   });
 
-  testWidgets('makes and plays a new cloud voice clip', (t) async {
+  testWidgets('makes and plays a new cloud voice clip when the first voice model is busy (503)', (t) async {
     final text = 'A new answer from the test ${DateTime.now().microsecondsSinceEpoch}.';
     await settings.setKey(ProviderId.gemini, 'test-key');
+    var calls = 0;
+    // The first voice model is busy (503 "high demand", as seen on the tablet); the other one answers.
     final client = MockClient(
-      (req) async => http.Response(
-        jsonEncode({
-          'candidates': [
-            {
-              'content': {
-                'parts': [
+      (req) async => ++calls == 1
+          ? http.Response('{"error":{"code":503,"message":"This model is currently experiencing high demand."}}', 503)
+          : http.Response(
+              jsonEncode({
+                'candidates': [
                   {
-                    'inlineData': {'mimeType': 'audio/L16;codec=pcm;rate=24000', 'data': base64Encode(tone(24000))},
+                    'content': {
+                      'parts': [
+                        {
+                          'inlineData': {
+                            'mimeType': 'audio/L16;codec=pcm;rate=24000',
+                            'data': base64Encode(tone(24000)),
+                          },
+                        },
+                      ],
+                    },
                   },
                 ],
-              },
-            },
-          ],
-        }),
-        200,
-      ),
+              }),
+              200,
+            ),
     );
     final ok = await t.runAsync(() => Voice(client).speak(text, settings));
     await settings.setKey(ProviderId.gemini, null);
+    expect(calls, 2);
     expectSpoken(ok!, 'new cloud clip');
   });
 }
