@@ -1,4 +1,5 @@
 // Gubbi the living sparrow: moods, flying while she talks, and tap reactions.
+import 'package:flutter/semantics.dart' show debugSemanticsDisableAnimations;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kids_ai/screens/sparrow.dart';
 import 'package:material_ui/material_ui.dart';
@@ -33,6 +34,7 @@ Future<GlobalKey<SparrowStageState>> stage(WidgetTester t, Mood mood) async {
 Offset bird(WidgetTester t) => t.getTopLeft(find.byKey(const Key('gubbi')));
 
 void main() {
+  animationsOffTest();
   testWidgets('Gubbi sits on her branch while waiting', (t) async {
     await stage(t, Mood.idle);
     final perch = t.getTopLeft(find.byType(SparrowPerch));
@@ -93,7 +95,10 @@ void main() {
           size: 200,
           mood: m,
           ambient: false,
-          child: Align(alignment: Alignment.bottomLeft, child: SparrowPerch(key: perch, size: 200)),
+          child: Align(
+            alignment: Alignment.bottomLeft,
+            child: SparrowPerch(key: perch, size: 200),
+          ),
         ),
       ),
     );
@@ -129,4 +134,21 @@ void main() {
       await t.pumpAndSettle();
     });
   }
+}
+
+void animationsOffTest() {
+  testWidgets('with the tablet\'s animations turned off, a tap still counts and she stays on her branch', (t) async {
+    // The CI emulator runs with animations off, like a tablet with "remove animations" on.
+    debugSemanticsDisableAnimations = true;
+    addTearDown(() => debugSemanticsDisableAnimations = null);
+    final s = await stage(t, Mood.idle);
+    final start = bird(t);
+    await t.tap(find.byKey(const Key('gubbi')));
+    await t.pump(const Duration(milliseconds: 150));
+    await t.pump(const Duration(milliseconds: 150)); // on a real device frames keep coming
+    // Her move is cut very short, so check the tap was counted, not that she is still moving.
+    expect(s.currentState!.reactions, 1);
+    await t.pumpAndSettle();
+    expect((bird(t) - start).distance, lessThan(1));
+  });
 }

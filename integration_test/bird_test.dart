@@ -55,11 +55,12 @@ void main() {
     expect(gubbi, findsOneWidget);
     final stage = t.state<SparrowStageState>(find.byType(SparrowStage));
     final home = t.getTopLeft(gubbi);
+    // The emulator runs with system animations off, which shortens her moves to a
+    // blink, so each tap is checked by its count rather than by catching her mid-move.
     for (var i = 0; i < 4; i++) {
       await t.tap(gubbi);
-      await t.pump(const Duration(milliseconds: 150));
-      expect(stage.move, isNotNull, reason: 'tap ${i + 1} did something');
       await t.pumpAndSettle();
+      expect(stage.reactions, i + 1, reason: 'tap ${i + 1} did something');
       expect((t.getTopLeft(gubbi) - home).distance, lessThan(1), reason: 'back on her branch');
     }
     expect(stage.reactions, 4);
