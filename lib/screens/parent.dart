@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../ai/speech.dart' show gubbiBuild;
 import '../ai/answer_memory.dart';
 import '../settings.dart';
 
@@ -206,6 +207,8 @@ class _ParentScreenState extends State<ParentScreen> {
             'Privacy: her voice is deleted right after it is turned into text. Gemini\'s free tier may use conversations to improve Google products; its paid tier does not.',
             style: TextStyle(fontSize: 13),
           ),
+          const SizedBox(height: 8),
+          const Text('Gubbi build $gubbiBuild', style: TextStyle(fontSize: 12)),
         ],
       ),
     );
