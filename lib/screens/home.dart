@@ -57,8 +57,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<void> _sayAgain(String text) async {
     if (!await voice.speak(text, widget.settings) && mounted) {
-      final why = lastSpeechError == null ? ' (build $gubbiBuild)' : ' ($lastSpeechError; build $gubbiBuild)';
-      setState(() => status = 'Gubbi could not say this out loud$why.');
+      // Children see a calm line; the technical reason is in Grown-ups.
+      setState(() => status = kn ? voiceBusyKn : voiceBusyEn);
     }
   }
 

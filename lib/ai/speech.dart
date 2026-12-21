@@ -21,6 +21,10 @@ String? lastSpeechError;
 /// Which build this is (set by CI), shown to grown-ups so a bug report names the exact build.
 const gubbiBuild = String.fromEnvironment('GUBBI_BUILD', defaultValue: 'dev');
 
+/// What a child sees when Gubbi's voice could not be made. The reason is shown in Grown-ups.
+const voiceBusyEn = 'Gubbi\'s voice is resting. Tap the answer to hear it again.';
+const voiceBusyKn = 'ಗುಬ್ಬಿಯ ಧ್ವನಿ ಈಗ ಸಿಗುತ್ತಿಲ್ಲ. ಮತ್ತೆ ಕೇಳಲು ಉತ್ತರವನ್ನು ಒತ್ತು.';
+
 /// Where the last voice failure happened, for tests and bug reports.
 StackTrace? lastSpeechStack;
 
@@ -35,9 +39,11 @@ Future<Uint8List?> geminiSpeech(
   String voice = defaultVoice,
   http.Client? client,
   bool retried = false,
+  Duration busyWait = const Duration(seconds: 2),
 }) async {
   final c = client ?? http.Client();
   try {
+    var busy = false; // a model said it is overloaded (503 "high demand") or failed (5xx)
     for (final m in ttsModels) {
       final r = await c
           .post(
@@ -70,9 +76,22 @@ Future<Uint8List?> geminiSpeech(
         final wait = _retryDelay(r.body);
         if (wait != null && wait <= const Duration(seconds: 20) && !retried) {
           await Future<void>.delayed(wait + const Duration(milliseconds: 500));
-          return await geminiSpeech(text, apiKey: apiKey, voice: voice, client: client, retried: true);
+          return await geminiSpeech(
+            text,
+            apiKey: apiKey,
+            voice: voice,
+            client: client,
+            retried: true,
+            busyWait: busyWait,
+          );
         }
         lastSpeechError = 'free voice limit reached: ${_message(r.body)}';
+        continue;
+      }
+      if (r.statusCode >= 500) {
+        // Overloaded or down for a moment: try the other voice model, then once more after a pause.
+        busy = true;
+        lastSpeechError = 'voice ${r.statusCode}: ${_message(r.body)}';
         continue;
       }
       if (r.statusCode != 200) {
@@ -89,6 +108,10 @@ Future<Uint8List?> geminiSpeech(
       }
       lastSpeechError = 'voice: no audio in reply';
       return null;
+    }
+    if (busy && !retried) {
+      await Future<void>.delayed(busyWait);
+      return await geminiSpeech(text, apiKey: apiKey, voice: voice, client: client, retried: true, busyWait: busyWait);
     }
     return null;
   } finally {

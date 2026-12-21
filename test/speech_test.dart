@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:kids_ai/ai/providers.dart';
 import 'package:kids_ai/ai/speech.dart';
 
 void main() {
@@ -85,5 +86,93 @@ void main() {
     expect(voiceClipName('Hello'), voiceClipName('Hello'));
     expect(voiceClipName('Hello'), isNot(voiceClipName('Hello.')));
     expect(voiceClipName('ರಾಮ'), endsWith('.m4a'));
+  });
+
+  http.Response audio() => http.Response(
+    jsonEncode({
+      'candidates': [
+        {
+          'content': {
+            'parts': [
+              {
+                'inlineData': {'mimeType': 'audio/L16;codec=pcm;rate=24000', 'data': base64Encode(Uint8List(10))},
+              },
+            ],
+          },
+        },
+      ],
+    }),
+    200,
+  );
+  const busy503 =
+      '{"error":{"code":503,"message":"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.","status":"UNAVAILABLE"}}';
+
+  test('503 "high demand" on the voice model: the other voice model is used', () async {
+    final urls = <String>[];
+    final client = MockClient((req) async {
+      urls.add(req.url.path);
+      return urls.length == 1 ? http.Response(busy503, 503) : audio();
+    });
+    expect(await geminiSpeech('Hello', apiKey: 'g', client: client, busyWait: Duration.zero), isNotNull);
+    expect(urls, hasLength(2));
+    expect(urls.last, contains('gemini-3.8-flash-lite-tts'));
+    expect(lastSpeechError, isNull);
+  });
+
+  test('503 on both voice models: waits a moment and tries again once', () async {
+    var n = 0;
+    final client = MockClient((req) async => ++n <= 2 ? http.Response(busy503, 503) : audio());
+    expect(await geminiSpeech('Hello', apiKey: 'g', client: client, busyWait: Duration.zero), isNotNull);
+    expect(n, 3);
+  });
+
+  test('503 that does not go away: gives up after one retry, reason kept for grown-ups', () async {
+    var n = 0;
+    final client = MockClient((req) async {
+      n++;
+      return http.Response(busy503, 503);
+    });
+    expect(await geminiSpeech('Hello', apiKey: 'g', client: client, busyWait: Duration.zero), isNull);
+    expect(n, 4);
+    expect(lastSpeechError, contains('503'));
+  });
+
+  test('the child sees a calm line, never the raw error', () {
+    for (final line in [voiceBusyEn, voiceBusyKn]) {
+      expect(line, isNot(contains('503')));
+      expect(line.toLowerCase(), isNot(contains('model')));
+    }
+  });
+
+  test('503 on the answer model: the next Gemini model answers', () async {
+    final urls = <String>[];
+    final client = MockClient((req) async {
+      urls.add(req.url.path);
+      if (urls.length == 1) return http.Response(busy503, 503);
+      return http.Response(
+        jsonEncode({
+          'candidates': [
+            {
+              'content': {
+                'parts': [
+                  {'text': '{"heard":"hi","reply":"Hello!"}'},
+                ],
+              },
+            },
+          ],
+        }),
+        200,
+      );
+    });
+    final r = await askGeminiByVoice(
+      apiKey: 'g',
+      model: geminiFast.first,
+      system: 's',
+      history: const [],
+      wav: Uint8List(10),
+      client: client,
+    );
+    expect(r.reply, 'Hello!');
+    expect(urls, hasLength(2));
   });
 }

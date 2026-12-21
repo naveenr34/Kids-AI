@@ -2,7 +2,7 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 
-import '../ai/speech.dart' show gubbiBuild;
+import '../ai/speech.dart' show gubbiBuild, lastSpeechError;
 import '../ai/answer_memory.dart';
 import '../settings.dart';
 
@@ -208,7 +208,10 @@ class _ParentScreenState extends State<ParentScreen> {
             style: TextStyle(fontSize: 13),
           ),
           const SizedBox(height: 8),
-          const Text('Gubbi build $gubbiBuild', style: TextStyle(fontSize: 12)),
+          Text(
+            'Gubbi build $gubbiBuild${lastSpeechError == null ? '' : '\nLast voice problem: $lastSpeechError'}',
+            style: const TextStyle(fontSize: 12),
+          ),
         ],
       ),
     );

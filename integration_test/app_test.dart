@@ -20,11 +20,13 @@ void main() {
       calls++;
       if (status != 200) return http.Response('{"error":"quota"}', status);
       return http.Response.bytes(
-        utf8.encode(jsonEncode({
-          'content': [
-            {'type': 'text', 'text': 'A rainbow happens when sunlight shines through raindrops.'},
-          ],
-        })),
+        utf8.encode(
+          jsonEncode({
+            'content': [
+              {'type': 'text', 'text': 'A rainbow happens when sunlight shines through raindrops.'},
+            ],
+          }),
+        ),
         200,
       );
     });

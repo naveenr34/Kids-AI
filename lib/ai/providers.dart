@@ -25,7 +25,8 @@ class ProviderError implements Exception {
   String toString() => '${provider.label}: $message';
 }
 
-/// Fast Gemini models, newest first. A model the key cannot use (404) is skipped.
+/// Fast Gemini models, newest first. A model the key cannot use (404), or one that is
+/// overloaded or down right now (5xx, e.g. 503 "high demand"), is skipped.
 const geminiFast = ['gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-flash-latest'];
 
 Future<http.Response> _gemini(http.Client c, String apiKey, List<String> models, Map<String, dynamic> body) async {
@@ -38,7 +39,7 @@ Future<http.Response> _gemini(http.Client c, String apiKey, List<String> models,
           body: jsonEncode(body),
         )
         .timeout(const Duration(seconds: 25));
-    if (r.statusCode != 404) return r;
+    if (r.statusCode != 404 && r.statusCode < 500) return r;
   }
   return r;
 }
