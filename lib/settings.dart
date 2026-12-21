@@ -63,7 +63,7 @@ class AppSettings {
   };
 
   /// Wake word: listen for "Gubbi" on the tablet (offline, no key needed).
-  bool get wakeEnabled => _prefs.getBool('wake') ?? false;
+  bool get wakeEnabled => _prefs.getBool('wake') ?? true; // on unless a grown-up turns it off
   set wakeEnabled(bool v) => _prefs.setBool('wake', v);
 
   String? key(ProviderId p) => _keys[p];

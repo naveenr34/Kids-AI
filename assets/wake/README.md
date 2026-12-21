@@ -6,6 +6,9 @@ Offline "Gubbi" wake word (sherpa-onnx keyword spotting, Apache 2.0).
 - keywords.txt: "Gubbi" spelled a few ways as BPE tokens, all reported as @GUBBY.
   Regenerate with tool/wake_keywords.py (needs the model's bpe.model).
 
-Tested 2026-12-20 with 3 English synthetic voices: 10 of 12 "Gubby" clips
-heard (threshold 0.1, score 2.5), 0 false wakes on 51 other sentences ("chubby", "Gopi", "good boy",
-"gummy bear", "buddy", "Gabby"...). Real children's voices still need a check on the tablet.
+Tested 2026-12-21 with tool/wake_eval.py on 153 Piper clips (3 voices, adult plus
+child-pitched copies made with WORLD), played at 10% volume: 30 of 36 "Gubbi" clips
+woke it, 4 of 117 other sentences did ("Goodbye daddy", "Gabby"). Settings: threshold 0.1,
+score 2.5, 8 active paths, automatic gain (Agc in lib/wake.dart).
+integration_test/wake_test.dart replays 7 of these clips on the Android emulator.
+Real children's voices still need a check on the tablet.

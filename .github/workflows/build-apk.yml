@@ -86,7 +86,11 @@ jobs:
           arch: x86_64
           profile: pixel_c
           disable-animations: true
-          script: flutter test integration_test --timeout 10m
+          # Install once with every permission granted (-g), so the wake word test can use the
+          # microphone; flutter test then reinstalls over it and keeps the permission.
+          script: |
+            adb install -r -g build/app/outputs/flutter-apk/app-debug.apk
+            flutter test integration_test --timeout 10m
 
   voice-pack:
     # Makes the Google voice audio for every built-in answer and saves it in the
