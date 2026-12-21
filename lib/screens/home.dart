@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
@@ -8,6 +10,7 @@ import '../ai/brain.dart';
 import '../ai/knowledge.dart';
 import '../ai/speech.dart';
 import '../settings.dart';
+import '../sfx.dart';
 import '../voice.dart';
 import '../wake.dart';
 import 'parent.dart';
@@ -42,6 +45,40 @@ class _HomeScreenState extends State<HomeScreen> {
   final scroll = ScrollController();
   bool listening = false, thinking = false;
   String status = '';
+  final perchKey = GlobalKey();
+  late final sfx = Sfx(enabled: widget.wake);
+  bool speaking = false, worrying = false;
+  String? lastAnswer;
+  Mood? _flash; // a short feeling: puzzled (didn't hear) or sleepy (resting)
+  Timer? _flashTimer;
+  final _rnd = math.Random();
+
+  /// What Gubbi shows, so a child who can't read knows what is happening.
+  Mood get mood {
+    if (listening) return Mood.listening;
+    if (thinking && !speaking) return Mood.thinking;
+    if (speaking) return worrying ? Mood.worry : Mood.talking;
+    return _flash ?? Mood.idle;
+  }
+
+  /// Gubbi shows a feeling for a few seconds, with its chirp.
+  void _feel(Mood m) {
+    _flashTimer?.cancel();
+    setState(() => _flash = m);
+    sfx.play(m == Mood.sleepy ? 'sleepy' : 'puzzled');
+    _flashTimer = Timer(const Duration(seconds: 3), () {
+      if (mounted) setState(() => _flash = null);
+    });
+  }
+
+  /// A spoken line for a tap, if its Google voice clip ships with the app.
+  Future<bool> _tapLine() async {
+    final lines = kn ? tapLinesKn : tapLinesEn;
+    final clip = voiceClipName(lines[_rnd.nextInt(lines.length)]);
+    if (!await hasBundledClip(clip)) return false;
+    await sfx.playAsset('voice/$clip');
+    return true;
+  }
 
   bool get kn => widget.settings.lang == Lang.kn;
 
@@ -55,10 +92,20 @@ class _HomeScreenState extends State<HomeScreen> {
     status = kn ? 'ಹಳದಿ ಬಟನ್ ಒತ್ತಿ ಏನಾದರೂ ಕೇಳು!' : 'Tap the yellow button and ask me anything!';
   }
 
-  Future<void> _sayAgain(String text) async {
-    if (!await voice.speak(text, widget.settings) && mounted) {
-      // Children see a calm line; the technical reason is in Grown-ups.
+  Future<void> _sayAgain(String text, {bool worry = false}) async {
+    lastAnswer = text;
+    sfx.stop();
+    setState(() {
+      speaking = true;
+      worrying = worry;
+    });
+    final ok = await voice.speak(text, widget.settings);
+    if (!mounted) return;
+    setState(() => speaking = false);
+    if (!ok) {
+      // Children see a sleepy Gubbi and a calm line; the technical reason is in Grown-ups.
       setState(() => status = kn ? voiceBusyKn : voiceBusyEn);
+      _feel(Mood.sleepy);
     }
   }
 
@@ -68,6 +115,7 @@ class _HomeScreenState extends State<HomeScreen> {
     brain.history.clear();
     setState(() {
       lines.clear();
+      lastAnswer = null;
       status = kn ? 'ಹೊಸ ಮಾತು. ಏನಾದರೂ ಕೇಳು.' : 'New chat. Ask me anything.';
     });
   }
@@ -90,14 +138,16 @@ class _HomeScreenState extends State<HomeScreen> {
         thinking = false; // she can ask the next question while Gubbi talks
       });
       _down();
-      await _sayAgain(r.text);
+      await _sayAgain(r.text, worry: r.worry);
     } on NoKeys {
       _openParent('Add at least one AI key so Gubbi can answer.');
     } on AllProvidersExhausted {
       setState(() => status = kn ? 'ಗುಬ್ಬಿ ಸ್ವಲ್ಪ ಮಲಗಿದೆ.' : 'Gubbi needs a little nap.');
+      _feel(Mood.sleepy);
       _nap();
     } catch (e) {
       setState(() => status = 'Hmm, something went wrong. Try again?');
+      _feel(Mood.puzzled);
     } finally {
       if (mounted) setState(() => thinking = false);
     }
@@ -122,11 +172,13 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<void> _onWake() async {
     if (thinking || listening) return;
     await wakeWord.pause();
+    sfx.muted = true;
     setState(() {
       listening = true;
       status = kn ? 'ಹೇಳು, ಕೇಳುತ್ತಿದ್ದೇನೆ...' : 'Yes? I am listening...';
     });
     final wav = await voice.listenUntilQuiet();
+    sfx.muted = false;
     setState(() => listening = false);
     if (wav != null) await _askVoice(wav);
     await wakeWord.resume();
@@ -135,6 +187,8 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void dispose() {
     wakeWord.stop();
+    _flashTimer?.cancel();
+    sfx.stop();
     super.dispose();
   }
 
@@ -146,15 +200,18 @@ class _HomeScreenState extends State<HomeScreen> {
       return;
     }
     if (thinking) return;
+    sfx.muted = true;
     setState(() {
       listening = true;
       status = kn ? 'ಕೇಳುತ್ತಿದ್ದೇನೆ... ಹೇಳು' : 'I am listening...';
     });
     final wav = await voice.listenUntilQuiet();
+    sfx.muted = false;
     if (!mounted) return;
     setState(() => listening = false);
     if (wav == null) {
       setState(() => status = kn ? 'ನನಗೆ ಕೇಳಿಸಲಿಲ್ಲ. ಮತ್ತೆ ಹೇಳು.' : 'I could not hear that. Tap and try again.');
+      _feel(Mood.puzzled);
       return;
     }
     await _askVoice(wav);
@@ -178,6 +235,7 @@ class _HomeScreenState extends State<HomeScreen> {
           lines.remove(kid);
           status = kn ? 'ನನಗೆ ಕೇಳಿಸಲಿಲ್ಲ. ಮತ್ತೆ ಹೇಳು.' : 'I could not hear that. Tap and try again.';
         });
+        _feel(Mood.puzzled);
         return;
       }
       final r = out.reply;
@@ -193,7 +251,7 @@ class _HomeScreenState extends State<HomeScreen> {
         thinking = false;
       });
       _down();
-      await _sayAgain(r.text);
+      await _sayAgain(r.text, worry: r.worry);
     } on NoKeys {
       setState(() => lines.remove(kid));
       _openParent('Add at least one AI key so Gubbi can answer.');
@@ -202,12 +260,14 @@ class _HomeScreenState extends State<HomeScreen> {
         lines.remove(kid);
         status = kn ? 'ಗುಬ್ಬಿ ಸ್ವಲ್ಪ ಮಲಗಿದೆ.' : 'Gubbi needs a little nap.';
       });
+      _feel(Mood.sleepy);
       _nap();
     } catch (e) {
       setState(() {
         lines.remove(kid);
         status = 'Hmm, something went wrong. Try again?';
       });
+      _feel(Mood.puzzled);
     } finally {
       if (mounted) setState(() => thinking = false);
     }
@@ -268,36 +328,79 @@ class _HomeScreenState extends State<HomeScreen> {
     final wide = screen.width > 700;
     final short = screen.height < 760;
 
+    final birdSize = wide ? 220.0 : (short ? 90.0 : 150.0);
+    final narrow = screen.width < 420;
+    final micSize = narrow ? 110.0 : (short ? 120.0 : 160.0), btn = narrow ? 60.0 : 80.0, gap = narrow ? 12.0 : 20.0;
+    Widget round(IconData icon, String label, VoidCallback? onTap, {Key? key}) => Semantics(
+      label: label,
+      button: true,
+      excludeSemantics: true,
+      child: Tooltip(
+        message: label,
+        child: InkResponse(
+          key: key,
+          onTap: onTap,
+          radius: btn * 0.55,
+          child: Container(
+            width: btn,
+            height: btn,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: onTap == null ? card.withValues(alpha: 0.4) : card,
+              boxShadow: const [BoxShadow(offset: Offset(0, 4), color: Colors.black26)],
+            ),
+            child: Icon(icon, size: btn * 0.55, color: bg),
+          ),
+        ),
+      ),
+    );
+
     final talk = Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Sparrow(size: wide ? 220 : (short ? 90 : 150), listening: listening),
+        SparrowPerch(key: perchKey, size: birdSize),
         const SizedBox(height: 12),
-        GestureDetector(
-          onTap: thinking ? null : _mic,
-          child: Container(
-            width: short ? 120 : 160,
-            height: short ? 120 : 160,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: listening ? rose : moon,
-              boxShadow: const [BoxShadow(offset: Offset(0, 8), color: Colors.black26)],
-            ),
-            alignment: Alignment.center,
-            padding: const EdgeInsets.all(14),
-            child: FittedBox(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(listening ? Icons.stop_rounded : Icons.mic_rounded, size: 56, color: Colors.brown.shade900),
-                  Text(
-                    listening ? (kn ? 'ಮುಗಿಯಿತು' : 'Done') : (kn ? 'ಮಾತಾಡು' : 'Talk to Gubbi'),
-                    style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18, color: Colors.brown.shade900),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // Icons only: a child who can't read still knows what each one does.
+            if (lines.isNotEmpty) ...[
+              round(Icons.auto_awesome, kn ? 'ಹೊಸ ಮಾತು' : 'New chat', thinking ? null : _newChat),
+              SizedBox(width: gap),
+            ],
+            Semantics(
+              label: listening ? 'Done talking' : 'Talk to Gubbi',
+              button: true,
+              excludeSemantics: true,
+              child: GestureDetector(
+                key: const Key('mic'),
+                onTap: thinking ? null : _mic,
+                child: Container(
+                  width: micSize,
+                  height: micSize,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: listening ? rose : moon,
+                    boxShadow: const [BoxShadow(offset: Offset(0, 8), color: Colors.black26)],
                   ),
-                ],
+                  alignment: Alignment.center,
+                  child: Icon(
+                    listening ? Icons.stop_rounded : Icons.mic_rounded,
+                    size: micSize * 0.55,
+                    color: Colors.brown.shade900,
+                  ),
+                ),
               ),
             ),
-          ),
+            if (lastAnswer != null) ...[
+              SizedBox(width: gap),
+              round(
+                Icons.volume_up_rounded,
+                kn ? 'ಮತ್ತೆ ಹೇಳು' : 'Say it again',
+                speaking ? null : () => _sayAgain(lastAnswer!),
+              ),
+            ],
+          ],
         ),
         const SizedBox(height: 12),
         Text(
@@ -316,13 +419,6 @@ class _HomeScreenState extends State<HomeScreen> {
                 label: Text(c, style: const TextStyle(fontSize: 18)),
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
                 onPressed: () => _ask(c),
-              ),
-            if (lines.isNotEmpty)
-              ActionChip(
-                avatar: const Icon(Icons.auto_awesome, size: 20),
-                label: Text(kn ? 'ಹೊಸ ಮಾತು' : 'New chat', style: const TextStyle(fontSize: 18)),
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                onPressed: thinking ? null : _newChat,
               ),
           ],
         ),
@@ -411,25 +507,33 @@ class _HomeScreenState extends State<HomeScreen> {
         ],
       ),
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: wide
-              ? Row(
-                  children: [
-                    Expanded(child: SingleChildScrollView(child: talk)),
-                    const SizedBox(width: 16),
-                    Expanded(child: chat),
-                  ],
-                )
-              : Column(
-                  // Phones and small tablets: the talk area scrolls if it doesn't fit,
-                  // and the answers always keep at least 40% of the height.
-                  children: [
-                    Flexible(flex: 3, child: SingleChildScrollView(child: talk)),
-                    const SizedBox(height: 12),
-                    Expanded(flex: 2, child: chat),
-                  ],
-                ),
+        child: SparrowStage(
+          perchKey: perchKey,
+          size: birdSize,
+          mood: mood,
+          ambient: widget.wake,
+          sfx: sfx,
+          tapLine: _tapLine,
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: wide
+                ? Row(
+                    children: [
+                      Expanded(child: SingleChildScrollView(child: talk)),
+                      const SizedBox(width: 16),
+                      Expanded(child: chat),
+                    ],
+                  )
+                : Column(
+                    // Phones and small tablets: the talk area scrolls if it doesn't fit,
+                    // and the answers always keep at least 40% of the height.
+                    children: [
+                      Flexible(flex: 3, child: SingleChildScrollView(child: talk)),
+                      const SizedBox(height: 12),
+                      Expanded(flex: 2, child: chat),
+                    ],
+                  ),
+          ),
         ),
       ),
     );

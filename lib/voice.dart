@@ -125,11 +125,7 @@ class Voice {
     }
   }
 
-  static Set<String>? _bundled;
-  Future<bool> _hasBundled(String clip) async {
-    _bundled ??= (await AssetManifest.loadFromAssetBundle(rootBundle)).listAssets().toSet();
-    return _bundled!.contains('assets/voice/$clip');
-  }
+  Future<bool> _hasBundled(String clip) => hasBundledClip(clip);
 
   Future<void> _play(File f) => _playSource(DeviceFileSource(f.path));
 
@@ -169,6 +165,18 @@ class Voice {
       } catch (_) {}
     }
   }
+}
+
+Set<String>? _bundled;
+
+/// True when the app ships the Google voice clip [clip] (a [voiceClipName]).
+Future<bool> hasBundledClip(String clip) async {
+  try {
+    _bundled ??= (await AssetManifest.loadFromAssetBundle(rootBundle)).listAssets().toSet();
+  } catch (_) {
+    return false;
+  }
+  return _bundled!.contains('assets/voice/$clip');
 }
 
 /// The first sentence (or two short ones) and the rest, for faster speaking.
