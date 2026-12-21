@@ -7,6 +7,7 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:kids_ai/wake.dart';
+import 'package:record/record.dart';
 
 import 'wake_clips.dart';
 
@@ -54,14 +55,17 @@ void main() {
     });
   });
 
+  // Needs the microphone permission, which CI grants with adb before running it with
+  // --dart-define=MIC_TEST=true (a permission dialog would otherwise wait forever).
   testWidgets('the real microphone streams into the wake word engine', (t) async {
     await t.runAsync(() async {
+      expect(await AudioRecorder().hasPermission(request: false), isTrue, reason: 'grant RECORD_AUDIO first');
       final wake = WakeWord();
-      final err = await wake.start(() {});
-      expect(err, isNull, reason: 'microphone permission must be granted (CI grants it with adb)');
+      final err = await wake.start(() {}).timeout(const Duration(seconds: 20));
+      expect(err, isNull);
       await Future<void>.delayed(const Duration(seconds: 3));
       expect(wake.chunks, greaterThan(10));
-      await wake.stop();
+      await wake.stop().timeout(const Duration(seconds: 20));
     });
-  });
+  }, skip: !const bool.fromEnvironment('MIC_TEST'));
 }
