@@ -104,7 +104,7 @@ jobs:
           script: |
             flutter test integration_test --timeout 10m
             flutter drive --profile --driver=test_driver/integration_test.dart --target=integration_test/voice_test.dart
-            sh -c 'for i in $(seq 90); do adb shell pm grant com.naveen.kidsai.kids_ai android.permission.RECORD_AUDIO 2>/dev/null; sleep 2; done' &
+            sh -c 'for i in $(seq 90); do adb shell pm grant com.naveen.kidsai.kids_ai android.permission.RECORD_AUDIO 2>/dev/null; sleep 2; done' > /dev/null 2>&1 &
             flutter test integration_test/wake_test.dart --dart-define=MIC_TEST=true --plain-name "real microphone" --timeout 3m
 
   voice-pack:
