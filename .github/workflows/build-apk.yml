@@ -89,7 +89,10 @@ jobs:
           disable-animations: true
           # Audio on, so the voice test plays through a real Android audio player.
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim
-          script: flutter test integration_test --timeout 10m
+          # Then the voice test again as compiled code (profile = release-mode compiler), like the tablet runs it.
+          script: |
+            flutter test integration_test --timeout 10m
+            flutter drive --profile --driver=test_driver/integration_test.dart --target=integration_test/voice_test.dart
 
   voice-pack:
     # Makes the Google voice audio for every built-in answer and saves it in the
