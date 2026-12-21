@@ -33,10 +33,11 @@ jobs:
           path: build/app/outputs/flutter-apk/app-release.apk
 
   release:
-    # Every successful push gets a GitHub Release with the APK, so the newest one is always at
-    # https://github.com/<owner>/<repo>/releases/latest/download/Gubbi.apk
-    needs: build
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    # A GitHub Release with the APK, only from the main working branch and only after the
+    # emulator tests pass, so the newest one at
+    # https://github.com/<owner>/<repo>/releases/latest/download/Gubbi.apk is always tested.
+    needs: [build, device-test]
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref_name == 'claude/project-thread-15r7gf'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -86,6 +87,8 @@ jobs:
           arch: x86_64
           profile: pixel_c
           disable-animations: true
+          # Audio on, so the voice test plays through a real Android audio player.
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim
           script: flutter test integration_test --timeout 10m
 
   voice-pack:

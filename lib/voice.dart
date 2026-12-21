@@ -5,6 +5,7 @@ import 'dart:typed_data';
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:crypto/crypto.dart';
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter/services.dart' show AssetManifest, rootBundle;
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:http/http.dart' as http;
@@ -103,8 +104,10 @@ class Voice {
         await _play(audio);
         return true;
       }
-    } catch (e) {
+    } catch (e, st) {
       lastSpeechError = 'voice: $e';
+      lastSpeechStack = st;
+      debugPrint('Gubbi voice failed: $e\n$st');
     }
     try {
       await init();
