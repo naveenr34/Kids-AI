@@ -90,6 +90,9 @@ class Voice {
   /// for example Kannada on a Fire tablet without a Gemini key.
   Future<bool> speak(String text, AppSettings s) async {
     await stopSpeaking();
+    // A reason from an earlier answer must never be shown for this one.
+    lastSpeechError = null;
+    lastSpeechStack = null;
     final kannada = kannadaScript.hasMatch(text);
     try {
       // One request per answer: the free voice limit is small, so the answer is not split.

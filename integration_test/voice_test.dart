@@ -58,6 +58,7 @@ void main() {
     await dir.create(recursive: true);
     final name = sha1.convert(utf8.encode('$defaultVoice|$text')).toString();
     await File('${dir.path}/$name.wav').writeAsBytes(wavFromPcm(tone(24000), 24000));
+    lastSpeechError = 'an older problem'; // must not be shown for this answer
     final ok = await t.runAsync(() => Voice().speak(text, settings));
     expectSpoken(ok!, 'saved clip');
   });

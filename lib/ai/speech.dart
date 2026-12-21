@@ -18,6 +18,9 @@ String voiceClipName(String text) => '${sha1.convert(utf8.encode('$defaultVoice|
 /// Why the last cloud voice request failed, shown to grown-ups (null when it worked).
 String? lastSpeechError;
 
+/// Which build this is (set by CI), shown to grown-ups so a bug report names the exact build.
+const gubbiBuild = String.fromEnvironment('GUBBI_BUILD', defaultValue: 'dev');
+
 /// Where the last voice failure happened, for tests and bug reports.
 StackTrace? lastSpeechStack;
 
