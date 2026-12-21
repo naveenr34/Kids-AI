@@ -98,13 +98,13 @@ jobs:
           disable-animations: true
           # Audio on, so the voice test plays through a real Android audio player.
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim
-          # Last: grant the microphone to the installed test app, then check the real mic
-          # streams into the wake word engine.
+          # Last: check the real mic streams into the wake word engine. Installing resets the
+          # mic permission, so it is granted with adb in the background while the test waits.
           # Then the voice test again as compiled code (profile = release-mode compiler), like the tablet runs it.
           script: |
             flutter test integration_test --timeout 10m
             flutter drive --profile --driver=test_driver/integration_test.dart --target=integration_test/voice_test.dart
-            adb shell pm grant com.naveen.kidsai.kids_ai android.permission.RECORD_AUDIO
+            sh -c 'for i in $(seq 90); do adb shell pm grant com.naveen.kidsai.kids_ai android.permission.RECORD_AUDIO 2>/dev/null; sleep 2; done' &
             flutter test integration_test/wake_test.dart --dart-define=MIC_TEST=true --plain-name "real microphone" --timeout 3m
 
   voice-pack:

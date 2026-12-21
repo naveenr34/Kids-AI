@@ -55,11 +55,19 @@ void main() {
     });
   });
 
-  // Needs the microphone permission, which CI grants with adb before running it with
+  // Needs the microphone permission, which CI grants with adb while running it with
   // --dart-define=MIC_TEST=true (a permission dialog would otherwise wait forever).
   testWidgets('the real microphone streams into the wake word engine', (t) async {
     await t.runAsync(() async {
-      expect(await AudioRecorder().hasPermission(request: false), isTrue, reason: 'grant RECORD_AUDIO first');
+      // CI keeps granting RECORD_AUDIO with adb while this runs (installing resets it).
+      final rec = AudioRecorder();
+      var granted = false;
+      for (var i = 0; i < 60 && !granted; i++) {
+        granted = await rec.hasPermission(request: false);
+        if (!granted) await Future<void>.delayed(const Duration(seconds: 1));
+      }
+      await rec.dispose();
+      expect(granted, isTrue, reason: 'grant RECORD_AUDIO with adb');
       final wake = WakeWord();
       final err = await wake.start(() {}).timeout(const Duration(seconds: 20));
       expect(err, isNull);
