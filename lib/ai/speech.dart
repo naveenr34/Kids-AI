@@ -18,6 +18,9 @@ String voiceClipName(String text) => '${sha1.convert(utf8.encode('$defaultVoice|
 /// Why the last cloud voice request failed, shown to grown-ups (null when it worked).
 String? lastSpeechError;
 
+/// Where the last voice failure happened, for tests and bug reports.
+StackTrace? lastSpeechStack;
+
 /// Text as it should be said: voices read "Gubbi" as "Gopi", so English text
 /// spells it the way it sounds (rhymes with "chubby").
 String forSpeech(String text) =>
