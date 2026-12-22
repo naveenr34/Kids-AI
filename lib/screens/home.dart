@@ -484,6 +484,22 @@ class _HomeScreenState extends State<HomeScreen> {
                                   style: const TextStyle(fontSize: 13, color: Color(0xFF6B5A00)),
                                 ),
                               ),
+                            if (!l.fromChild)
+                              Padding(
+                                padding: const EdgeInsets.only(top: 8),
+                                child: FilledButton.icon(
+                                  key: const Key('hear-again'),
+                                  style: FilledButton.styleFrom(
+                                    backgroundColor: const Color(0xFFFFD36E),
+                                    foregroundColor: const Color(0xFF3A2A00),
+                                    minimumSize: const Size(64, 48),
+                                    textStyle: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+                                  ),
+                                  onPressed: () => _sayAgain(l.text, worry: l.worry),
+                                  icon: const Icon(Icons.volume_up_rounded),
+                                  label: Text(kn ? 'ಮತ್ತೆ ಕೇಳು' : 'Hear it again'),
+                                ),
+                              ),
                           ],
                         ),
                       ),
