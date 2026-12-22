@@ -324,5 +324,169 @@ setStatus(S.key?'Tap the yellow button and ask me anything!':'Grown-ups: tap "Gr
 if(!navigator.mediaDevices?.getUserMedia) setStatus('This browser cannot use the microphone. You can type instead.');
 }
 </script>
+<script>
+// Living Gubbi for the web Playground: the same moods, flying and tap moves as the tablet app.
+// Self-contained: finds #stage and its svg.bird, and watches the page's own classes and status line.
+(()=>{
+const stage=document.getElementById('stage'), perch=stage&&stage.querySelector('svg.bird');
+if(!stage||!perch) return;
+const NS='http://www.w3.org/2000/svg';
+// The page's bird becomes the branch only; the living bird is drawn on top.
+perch.innerHTML='<circle cx="250" cy="40" r="22" fill="#ffd36e" opacity=".9"/><rect x="40" y="215" width="220" height="14" rx="7" fill="#8a5a3c"/><ellipse cx="215" cy="214" rx="17" ry="7" fill="#6faf5e"/>';
+perch.setAttribute('aria-hidden','true');
+const css=document.createElement('style');
+css.textContent=`#gubbi{position:fixed;z-index:50;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;background:none;padding:0;border:0}
+#gubbi svg{width:100%;height:100%;overflow:visible;display:block}
+#gubbi .sign{opacity:0;transition:opacity .2s}
+#gubbi[data-mood=thinking] .think,#gubbi[data-mood=listening] .ear,#gubbi[data-mood=puzzled] .q,#gubbi[data-mood=sleepy] .zz,#gubbi[data-mood=worry] .heart{opacity:1}`;
+document.head.append(css);
+const btn=document.createElement('button');
+btn.id='gubbi'; btn.type='button'; btn.setAttribute('aria-label','Gubbi the sparrow. Tap her to play.');
+btn.innerHTML=`<svg viewBox="0 0 300 260"><g id="gb">
+<path d="M205 175 L250 160 L240 190z" fill="#8a5a3c"/>
+<ellipse id="gbody" cx="150" cy="150" rx="78" ry="70" fill="#b9825a"/>
+<ellipse cx="150" cy="172" rx="52" ry="44" fill="#f3dcc0"/>
+<path id="wl" d="M98 140 q30 40 -10 70 q-30 -10 -12 -40z" fill="#8a5a3c"/>
+<path id="wr" d="M202 140 q-30 40 10 70 q30 -10 12 -40z" fill="#8a5a3c"/>
+<g id="head"><circle id="ghead" cx="150" cy="95" r="50" fill="#b9825a"/><ellipse cx="150" cy="60" rx="30" ry="13" fill="#8a5a3c"/>
+<g id="eyes"><ellipse class="eye" cx="132" cy="95" rx="9" ry="9" fill="#22264a"/><circle class="glint" cx="135" cy="92" r="3" fill="#fff"/>
+<ellipse class="eye" cx="168" cy="95" rx="9" ry="9" fill="#22264a"/><circle class="glint" cx="171" cy="92" r="3" fill="#fff"/></g>
+<path id="shut" d="M123 97 q9 8 18 0 M159 97 q9 8 18 0" stroke="#22264a" stroke-width="3" fill="none" stroke-linecap="round" opacity="0"/>
+<path id="beakT" d="M142 110 l16 0 l-8 12z" fill="#ffb347"/><path id="beakB" d="M144 114 l12 0 l-6 9z" fill="#f0a030" opacity="0"/>
+<circle cx="120" cy="113" r="7" fill="#ff8fa3" opacity=".6"/><circle cx="180" cy="113" r="7" fill="#ff8fa3" opacity=".6"/></g>
+<path id="feet" d="M132 212 l0 12 M168 212 l0 12" stroke="#ffb347" stroke-width="5" stroke-linecap="round"/>
+<g class="sign think"><circle cx="205" cy="45" r="6" fill="#fdf8ec"/><circle cx="222" cy="28" r="9" fill="#fdf8ec"/><ellipse cx="258" cy="10" rx="31" ry="16" fill="#fdf8ec"/><circle cx="244" cy="10" r="4" fill="#1d2a5c"/><circle cx="258" cy="10" r="4" fill="#1d2a5c"/><circle cx="272" cy="10" r="4" fill="#1d2a5c"/></g>
+<g class="sign ear" fill="none" stroke="#ffd36e" stroke-width="4" stroke-linecap="round"><path d="M212 74 a20 20 0 0 1 0 32"/><path d="M222 64 a32 32 0 0 1 0 52"/></g>
+<text class="sign q" x="208" y="55" font-size="60" font-weight="900" fill="#ffd36e" font-family="system-ui,sans-serif">?</text>
+<text class="sign zz" x="200" y="45" font-size="34" font-weight="800" fill="#d9ecff" font-family="system-ui,sans-serif">z z</text>
+<path class="sign heart" d="M250 55 C220 30 230 0 250 17 C270 0 280 30 250 55z" fill="#ff8fa3"/>
+</g></svg>`;
+document.body.append(btn);
+const $=id=>btn.querySelector('#'+id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---- Sounds: bird chirps made on the fly (same recipes as tool/make_sounds.py) ----
+let ac=null;
+function ctx(){ try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==='suspended') ac.resume(); }catch(e){} return ac; }
+function tone(t0,f0,f1,dur,vol=.5,vib=0,vibHz=0){
+  const a=ac, o=a.createOscillator(), o2=a.createOscillator(), g=a.createGain(), g2=a.createGain();
+  o.frequency.setValueAtTime(f0,t0); o.frequency.exponentialRampToValueAtTime(f1,t0+dur);
+  o2.frequency.setValueAtTime(f0*2,t0); o2.frequency.exponentialRampToValueAtTime(f1*2,t0+dur); g2.gain.value=.18;
+  if(vib){ const l=a.createOscillator(), lg=a.createGain(); l.frequency.value=vibHz; lg.gain.value=f0*vib; l.connect(lg); lg.connect(o.frequency); l.start(t0); l.stop(t0+dur); }
+  g.gain.setValueAtTime(0,t0); g.gain.linearRampToValueAtTime(vol*.6,t0+dur*.12); g.gain.exponentialRampToValueAtTime(.0005,t0+dur);
+  o.connect(g); o2.connect(g2); g2.connect(g); g.connect(a.destination);
+  o.start(t0); o2.start(t0); o.stop(t0+dur+.02); o2.stop(t0+dur+.02);
+  return t0+dur;
+}
+const SOUNDS={
+  chirp:t=>{t=tone(t,3200,4600,.09);tone(t+.04,3400,4800,.08)},
+  peep:t=>tone(t,5200,5000,.06,.4),
+  chirp_double:t=>{t=tone(t,4200,3000,.07);t=tone(t+.03,4400,3100,.07);tone(t+.05,3600,5000,.1)},
+  trill:t=>{for(let i=0;i<9;i++) t=tone(t,3700+Math.random()*400,4500,.045,.4)+.015},
+  tweet_up:t=>tone(t,2200,5200,.28,.5,.03,28),
+  wheee:t=>tone(t,1500,3800,.75,.45,.04,7),
+  giggle:t=>{for(let i=0;i<6;i++) t=tone(t,3600-180*i,3300-180*i,.06,.5)+.05},
+  puff:t=>{t=tone(t,900,600,.18,.35);tone(t+.03,4000,4600,.06,.4)},
+  puzzled:t=>{t=tone(t,2400,2600,.12,.45);tone(t+.06,2600,3600,.2,.45)},
+  sleepy:t=>{t=tone(t,2600,1800,.35,.35);tone(t+.08,1900,1300,.45,.3)},
+  soft_chirp:t=>{t=tone(t,3600,4200,.07,.25);tone(t+.05,3800,4300,.06,.2)},
+  finale:t=>{t=tone(t,2000,3000,.12);t=tone(t,3000,4000,.12);t=tone(t,4000,5200,.12)+.05;for(let i=0;i<5;i++)t=tone(t,4800,5400,.05,.4)+.02;tone(t,5200,3000,.3)}
+};
+let micOn=false;
+function play(n){ if(micOn) return; const a=ctx(); if(!a||!SOUNDS[n]) return; try{ SOUNDS[n](a.currentTime+.01); }catch(e){} }
+
+// ---- Moods, from what the page is doing ----
+let mood='idle', flash=null, flashT=0;
+const mic=document.getElementById('mic'), status=document.getElementById('status');
+function pageMood(){
+  micOn=!!(mic&&mic.classList.contains('on'));
+  if(micOn) return 'listening';
+  if(stage.classList.contains('talking')) return /talk to a grown-up|ಹಿರಿಯ|ದೊಡ್ಡವ/i.test(status?.textContent||'')?'worry':'talking';
+  if(stage.classList.contains('listening')||/thinking|ಯೋಚಿಸ/i.test(status?.textContent||'')) return 'thinking';
+  return flash||'idle';
+}
+function feel(m){ flash=m; play(m); clearTimeout(flashT); flashT=setTimeout(()=>{flash=null},3000); }
+new MutationObserver(()=>{
+  const s=status.textContent||'';
+  if(/could not hear|couldn't hear|ಕೇಳಿಸಲಿಲ್ಲ|got stuck|try tapping again/i.test(s)) feel('puzzled');
+  else if(/nap|resting|ಮಲಗಿದೆ|ಧ್ವನಿ ಈಗ ಸಿಗುತ್ತಿಲ್ಲ/i.test(s)) feel('sleepy');
+}).observe(status,{childList:true,characterData:true,subtree:true});
+
+// ---- Tap moves ----
+const MOVES=['hop','flap','loop','spin','puff','shake','giggle'];
+const MOVE_SOUND={hop:()=>Math.random()<.5?'chirp':'peep',flap:()=>'chirp_double',loop:()=>'wheee',spin:()=>'tweet_up',puff:()=>'puff',shake:()=>'trill',giggle:()=>'giggle'};
+let move=null, moveStart=0, moveDur=800, last=null, taps=[], restUntil=0;
+window.gubbiTaps=0;
+function start(m){ move=m; moveStart=performance.now(); moveDur=(m==='loop'?1300:m==='giggle'?1100:800)*(reduce?.3:1); }
+btn.addEventListener('click',()=>{
+  ctx(); const now=performance.now();
+  if(now<restUntil) return;
+  if(mood!=='idle'&&mood!=='puzzled'&&mood!=='sleepy'){ window.gubbiTaps++; start('shake'); return; } // never disturbs an answer or the mic
+  if(move) return;
+  window.gubbiTaps++;
+  taps=taps.filter(t=>now-t<4000); taps.push(now);
+  if(taps.length>=5){ taps=[]; start('loop'); play('finale'); restUntil=now+4300; return; }
+  let m; do m=MOVES[Math.floor(Math.random()*MOVES.length)]; while(m===last); last=m;
+  start(m); play(MOVE_SOUND[m]());
+});
+
+// ---- Waiting: blink, glance, now and then a hop ----
+let shut=false, look=0;
+setInterval(()=>{
+  if(mood!=='idle'||move||document.hidden) return;
+  const r=Math.random();
+  if(r<.45){ shut=true; setTimeout(()=>shut=false,160); }
+  else if(r<.85) look=look?0:(Math.random()<.5?-1:1);
+  else { start('hop'); if(ac) play('soft_chirp'); }
+},3200);
+
+// ---- Draw every frame ----
+let k=0, flyT=0, prev=performance.now();
+function frame(now){
+  const dt=Math.min(64,now-prev); prev=now;
+  mood=pageMood(); btn.dataset.mood=mood;
+  const flying=mood==='talking';
+  k+=(flying?1:-1)*dt/700; k=Math.max(0,Math.min(1,k));
+  if(flying) flyT+=dt/9000;
+  const r=perch.getBoundingClientRect();
+  const W=r.width, H=r.width*260/300, vw=innerWidth, vh=innerHeight;
+  const fw=W*.7, t=flyT*2*Math.PI;
+  const sky=[(vw-fw)/2+Math.sin(t)*(vw-fw)*.42, vh*.34+Math.sin(2*t)*vh*.18-fw*.45];
+  const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+  let x=r.left+(sky[0]-r.left)*e, y=r.top+(sky[1]-r.top)*e;
+  const w=W+(fw-W)*e;
+  let ang=flying&&!move?Math.cos(t)*7:0, sc=1, wing=flying?(Math.sin(now/110)+1)/2:0;
+  if(move){
+    const p=Math.min(1,(now-moveStart)/moveDur);
+    switch(move){
+      case 'hop': y-=Math.sin(p*Math.PI)*H*.28; break;
+      case 'loop':{ const a=p*2*Math.PI; x+=Math.sin(a)*W*.55; y-=(1-Math.cos(a))*H*.55; ang=-Math.sin(a)*20; wing=(Math.sin(now/90)+1)/2; break; }
+      case 'spin': ang=(p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2)*360; y-=Math.sin(p*Math.PI)*H*.12; break;
+      case 'puff': sc=1+.22*Math.sin(p*Math.PI); break;
+      case 'shake': x+=Math.sin(p*Math.PI*8)*W*.04*(1-p); break;
+      case 'giggle': ang=Math.sin(p*Math.PI*6)*7*(1-p); y-=Math.abs(Math.sin(p*Math.PI*6))*H*.05; break;
+      case 'flap': wing=(Math.sin(p*Math.PI*8)+1)/2; break;
+    }
+    if(p>=1) move=null;
+  }
+  Object.assign(btn.style,{left:x+'px',top:y+'px',width:w+'px',height:(w*260/300)+'px',transform:`rotate(${ang}deg) scale(${sc})`});
+  $('wl').setAttribute('transform',`rotate(${wing*55} 98 140)`);
+  $('wr').setAttribute('transform',`rotate(${-wing*55-(mood==='listening'?65:0)} 202 140)`);
+  const tilt={puzzled:16,thinking:-10,sleepy:12}[mood]||0;
+  $('head').setAttribute('transform',`rotate(${tilt} 150 95)`);
+  const closed=shut||mood==='sleepy'||move==='giggle';
+  $('eyes').setAttribute('opacity',closed?0:1); $('shut').setAttribute('opacity',closed?1:0);
+  $('eyes').setAttribute('transform',`translate(${look*3} 0)`);
+  for(const el of btn.querySelectorAll('.eye')) el.setAttribute('ry',mood==='listening'?11:9);
+  const open=mood==='talking'?(Math.sin(now/70)+1)/2:0;
+  $('beakB').setAttribute('opacity',open>.3?1:0); $('beakB').setAttribute('transform',`translate(0 ${open*5})`);
+  $('feet').setAttribute('opacity',e>.5?0:1);
+  $('gbody').setAttribute('fill',mood==='worry'?'#c9987a':'#b9825a'); $('ghead').setAttribute('fill',mood==='worry'?'#c9987a':'#b9825a');
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+window.gubbiBird={feel,mood:()=>mood};
+})();
+</script>
 </body>
 </html>

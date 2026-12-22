@@ -80,6 +80,11 @@ void main() {
     await askTyped(t, 'Why is the sky blue?');
     expect(find.text('Why is the sky blue?'), findsWidgets);
     expect(find.text(ai.reply), findsOneWidget);
+    expect(find.byKey(const Key('hear-again')), findsOneWidget, reason: 'every answer has a Hear it again button');
+    expect(find.text('Hear it again'), findsOneWidget);
+    await t.tap(find.byKey(const Key('hear-again')));
+    await t.pumpAndSettle();
+    expect(t.takeException(), isNull);
     expect(ai.calls, hasLength(1));
     final sent = jsonDecode(ai.calls.single.body) as Map;
     expect(ai.calls.single.url.host, 'api.anthropic.com');

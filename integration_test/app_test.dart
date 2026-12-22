@@ -53,6 +53,7 @@ void main() {
 
     await ask('Why is the sky blue?');
     expect(find.textContaining('A rainbow happens'), findsOneWidget);
+    expect(find.text('Hear it again'), findsOneWidget, reason: 'a clear replay button under the answer');
     expect(calls, 1);
 
     await ask('Why is the sky blue?');
