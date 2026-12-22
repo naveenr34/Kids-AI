@@ -156,3 +156,18 @@ Uint8List wavFromPcm(Uint8List pcm, int rate) {
   h.setUint32(40, pcm.length, Endian.little);
   return Uint8List.fromList([...h.buffer.asUint8List(), ...pcm]);
 }
+
+/// Short lines Gubbi says when a child taps her. Made in the Google voice
+/// ahead of time (tool/make_voice_pack.dart); until then she chirps instead.
+const tapLinesEn = [
+  'Hee hee, that tickles.',
+  'I like flying round and round.',
+  'Chirp chirp. That is sparrow for hello.',
+  'Ask me a question. Tap the yellow button.',
+];
+const tapLinesKn = [
+  'ಹಿ ಹಿ, ಕಚಗುಳಿ ಆಗುತ್ತೆ.',
+  'ನನಗೆ ಹಾರೋದು ತುಂಬಾ ಇಷ್ಟ.',
+  'ಚಿಂವ್ ಚಿಂವ್. ಗುಬ್ಬಿ ಭಾಷೆಯಲ್ಲಿ ಇದು ಹಲೋ.',
+  'ಏನಾದರೂ ಕೇಳು. ಹಳದಿ ಬಟನ್ ಒತ್ತು.',
+];

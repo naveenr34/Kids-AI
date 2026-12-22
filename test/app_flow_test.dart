@@ -94,7 +94,7 @@ void main() {
     await askTyped(t, 'And what did he do next?');
     final second = jsonDecode(ai.calls.last.body) as Map;
     expect((second['messages'] as List).length, 3); // question, answer, follow-up
-    await t.tap(find.text('New chat'));
+    await t.tap(find.byTooltip('New chat'));
     await t.pumpAndSettle();
     expect(find.text('And what did he do next?'), findsNothing);
     await askTyped(t, 'Why do cats purr?');
@@ -210,8 +210,8 @@ void main() {
         await expectLater(t, meetsGuideline(androidTapTargetGuideline));
         await expectLater(t, meetsGuideline(labeledTapTargetGuideline));
         await expectLater(t, meetsGuideline(textContrastGuideline));
-        final talk = t.getSize(find.text('Talk to Gubbi').hitTestable().first);
-        expect(talk.height, greaterThan(10));
+        final talk = t.getSize(find.byKey(const Key('mic')).hitTestable().first);
+        expect(talk.height, greaterThanOrEqualTo(100)); // a big target for small hands
         handle.dispose();
       });
     }

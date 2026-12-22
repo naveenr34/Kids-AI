@@ -19,6 +19,8 @@ Future<void> main() async {
   final pack = jsonDecode(File('assets/knowledge/pack.json').readAsStringSync()) as Map<String, dynamic>;
   final texts = <String>[
     for (final e in pack['entries'] as List) ...[e['en'] as String, e['kn'] as String],
+    ...tapLinesEn,
+    ...tapLinesKn,
   ];
   final out = Directory('assets/voice')..createSync(recursive: true);
   final tmp = Directory.systemTemp.createTempSync('gubbi_voice');
@@ -32,7 +34,9 @@ Future<void> main() async {
     final wav = await geminiSpeech(text, apiKey: key);
     if (wav == null) {
       failed++;
-      stderr.writeln('No audio (${lastSpeechError ?? 'unknown'}): ${text.substring(0, 40)}...');
+      stderr.writeln(
+        'No audio (${lastSpeechError ?? 'unknown'}): ${text.substring(0, text.length < 40 ? text.length : 40)}...',
+      );
       if ((lastSpeechError ?? '').contains('limit')) break; // free limit used up: stop and keep what we have
       continue;
     }
